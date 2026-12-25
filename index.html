@@ -29,9 +29,18 @@ main{overflow-y:auto;overscroll-behavior:contain}
 <div class="app">
 <main id="main">
 <style>
-#today{height:100%;min-height:490px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:26px 24px 16px}
+#today{height:100%;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
 .head{text-align:center}
-.head p{font-size:17px}
+.head p{font-size:16px}#line{color:var(--mute)}
+#sky{display:flex;gap:6px;margin-top:10px}
+#sky button{flex:1 1 auto;height:44px;padding:0 6px;border-radius:12px;border:2px dashed #87a09a;color:var(--mute);font-weight:600;font-size:16px;white-space:nowrap}
+#sky [aria-pressed=true]{background:#dfe7e1;border:2px solid var(--ink);color:var(--ink);font-weight:800}
+#tip{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;column-gap:10px;padding:5px 4px 8px 12px;border-radius:12px;background:#e4e9e1}
+#tip svg{width:40px;height:36px}#tip b{font-size:17px;line-height:1.3}#tip .up{height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700}#tip .no{height:44px;font-size:22px;color:var(--mute)}
+#tip p{grid-column:1/-1;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute);padding-right:6px}#tip a,.ev a{color:inherit;text-underline-offset:3px}
+@media (max-height:760px){.out #date{display:none}}@media (max-height:600px){#line{display:none}#sky{margin-top:6px}}
+#shelf{margin-top:8px}.foot{padding-top:6px}
+.it.in{animation:drop .42s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
 h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
 h1 span{position:relative}
 h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0633e;right:-13px;top:-1px}
@@ -46,7 +55,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 .it.miss text{fill:var(--hot)}.it.miss .gap path{stroke:#f0633e;opacity:1}.it.miss .lead{stroke:#f0633e;stroke-dasharray:7 6}
 .it.lock{cursor:default}
 .foot{display:grid;gap:8px}
-#hint{text-align:center;color:var(--mute);font-size:15px;min-height:24px}
+#hint{text-align:center;color:var(--mute);font-size:15px}#hint:empty{display:none}
 #btns{display:flex;gap:12px}
 #live{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:12px;background:#e4e9e1;text-align:left;font-size:15px;line-height:1.35}
 #live span{flex:1}#live b{text-decoration:underline;text-underline-offset:4px;flex:none}
@@ -54,9 +63,10 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 @keyframes pl{50%{opacity:.25}}
 </style>
 <section id="today">
-  <div class="head"><p id="date"></p><h1><span id="title"></span></h1></div>
+  <div class="head"><p id="date"></p><h1><span id="title"></span></h1><p id="line">나갈 때 누르고, 돌아와서 빈자리 확인</p>
+    <div id="sky" role="group" aria-label="오늘 날씨와 귀가"><button data-c="rain">비</button><button data-c="cold">추위</button><button data-c="dry">건조</button><button data-c="sun">햇볕</button><button data-c="late">늦은 귀가</button></div></div>
   <svg id="shelf" viewBox="40 378 592 714" role="group" aria-label="현관 선반"></svg>
-  <div class="foot"><button id="live" hidden></button><p id="hint" role="status"></p><div id="btns"></div></div>
+  <div class="foot"><div id="tip" hidden></div><button id="live" hidden></button><p id="hint" role="status"></p><div id="btns"></div></div>
 </section>
 
 <style>
@@ -81,7 +91,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 .list{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid var(--ink)}
 .list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:72px}
 .list svg{width:50px;height:56px}
-.list b{font-size:17px;overflow-wrap:anywhere}
+.list b{font-size:17px;overflow-wrap:anywhere}.list .ev{grid-column:1/-1;margin:-6px 0 12px;font-size:14px;line-height:1.45;color:var(--mute)}
 select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 .x{width:44px;height:44px;font-size:22px;color:var(--mute)}
 .cond{margin-top:34px}
@@ -94,10 +104,11 @@ select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--in
   <h1>내 물건</h1><p class="sub">언제 챙길지 정해 두면 그날 아침 선반에 올라옵니다. 그림을 누르면 진짜 내 물건 사진으로 바꿀 수 있습니다.</p>
   <ul class="list" id="things"></ul>
   <div style="display:flex;margin-top:16px"><button class="b" id="addmine">물건 더하기</button></div>
-  <div class="cond"><h2>오늘 날씨와 귀가</h2><p class="sub">시험판이라 직접 고릅니다. 나중에는 날씨가 저절로 들어옵니다.</p>
+  <div class="cond"><h2>오늘 날씨와 귀가</h2><p class="sub">오늘 화면의 단추와 같습니다. 여기서는 시각까지 고릅니다.</p>
     <label>비 오는 때<select id="c-rain"><option value="">안 옴</option><option value="8">아침 8시</option><option value="14">낮 2시</option><option value="18">저녁 6시</option><option value="21">밤 9시</option></select></label>
     <label>건조함<input type="checkbox" id="c-dry"></label>
     <label>추움<input type="checkbox" id="c-cold"></label>
+    <label>햇볕<input type="checkbox" id="c-sun"></label>
     <label>돌아오는 시각<input type="time" id="c-home"></label></div>
   <div class="cond"><h2>지나온 길 기록</h2><p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 켜져 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다. 지도를 열면 보이는 구역의 지도 그림을 OpenStreetMap에서 받아 옵니다.</p>
     <label>위치 기록하기<input type="checkbox" id="g-on"></label>
@@ -256,7 +267,7 @@ function A(k){
     art:(p.hang?L('M0 0V26',3):'')+`<image href="${p.src}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,
     gap:p.pts.map(c=>c.map((v,i)=>i%2?(y+v*h).toFixed(1):(i?'L':'M')+(x+v*w).toFixed(1)).join(' ')+'Z').join('')}}
 const thumb=(k,w,h)=>{const a=A(k);return`<svg viewBox="${a.box.join(' ')}" ${w?`width="${w}" height="${h}"`:''} aria-hidden="true"><g transform="rotate(${a.rot||0})">${a.art}</g></svg>`};
-const WHEN={always:'매일',rain:'비 올 때',dry:'건조할 때',cold:'추울 때',late:'늦게 올 때'};
+const WHEN={always:'매일',rain:'비 올 때',dry:'건조할 때',cold:'추울 때',sun:'햇볕 셀 때',late:'늦게 올 때'};
 const NUM=['','한','두','세','네','다섯','여섯','일곱','여덟'];
 const cnt=n=>(NUM[n]||n)+' 개';
 
@@ -269,8 +280,8 @@ function fresh(){
   for(let i=1;i<=60;i++){if(i%17===0)continue;const d=new Date(t);d.setDate(d.getDate()-i);const ks=i%3?['lipbalm','battery']:['umbrella','lipbalm','battery'];if(lost[i]&&!ks.includes(lost[i]))ks.push(lost[i]);const it=k=>({n:ART[k].n,k});rec[key(d)]={items:ks.map(it),lost:lost[i]?[it(lost[i])]:[],where:lost[i]?['카페','카페','지하철'][i%3]:'',demo:1}}
   return{things:[{id:1,n:'우산',k:'umbrella',w:'rain'},{id:2,n:'립밤',k:'lipbalm',w:'dry'},{id:3,n:'보조배터리',k:'battery',w:'late'},{id:4,n:'장갑',k:'gloves',w:'cold'}],next:5,cond:{rain:'18',dry:true,cold:false,home:'22:00'},rec,day:null}}
 const hr=h=>{h=+h;const a=h<5||h>=21?'밤':h<12?'아침':h<18?'낮':'저녁';return a+' '+((h%12)||12)+'시'};
-const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,late:+st.cond.home.slice(0,2)>=21||+st.cond.home.slice(0,2)<5})[t.w];
-const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+' 비',dry:'건조함',cold:'추움',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
+const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,sun:st.cond.sun,late:+st.cond.home.slice(0,2)>=21||+st.cond.home.slice(0,2)<5})[t.w];
+const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+' 비',dry:'건조함',cold:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
 const pickToday=()=>st.things.filter(need).slice(0,7).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
 function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],where:'',tout:0,tback:0,seen:{},trail:[]};save()}
 /* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
@@ -282,6 +293,7 @@ const wood=n=>{let s=`<path d="M84 548H606V664L618 672V600L606 548Z" fill="#e2df
   s+=P('M84 618H588V664H84Z','#e4c498')+`<path d="M130 646q70-8 150 0M360 640q80 8 170 0" fill="none" stroke="#cfa676" stroke-width="2"/>`+P('M80 598H592V618H80Z','#f1dab8');
   for(const x of[151,245,337,428,522])s+=P(`M${x-5} 634Q${x} 628 ${x+5} 634V648H${x-5}Z`,'#d9b88b');
   return s+P('M69 548L98 534V678H84L69 626Z','#f1dab8')+P('M603 548L574 534V678H588L603 626Z','#f1dab8')};
+let came=[];
 function build(){
   const D=st.day,edit=D.ph==='out',flat=D.items.filter(t=>!A(t.k).hang),hang=D.items.filter(t=>A(t.k).hang).sort((a,b)=>(b.k==='umbrella')-(a.k==='umbrella'));
   const n=Math.max(1,flat.length+(edit?1:0)),sw=476/n,tight=sw<150;let s=wood(n);
@@ -291,9 +303,10 @@ function build(){
   if(edit){const w=Math.min(104,sw-22),x=98+sw*(flat.length+.5);s+=`<g class="it" id="plus" tabindex="0" role="button" aria-label="오늘 물건 더하기"><rect class="hit" x="${x-w/2}" y="452" width="${w}" height="136" rx="10" fill="#f6f4ee" stroke="${I}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${x-19} 520h38M${x} 501v38" stroke="${H}" stroke-width="5" stroke-linecap="round"/></g>`}
   const um=hang[0]?.k==='umbrella',hn=hang.length-(um?1:0),many=hn>(um?2:3),hx=um?[245,...(many?[0,1,2,3,4,5].map(i=>372+i*184/(hn-1)):[404,540])]:many?[0,1,2,3,4,5,6].map(i=>130+i*412/(hn-1)):[170,337,504];
   let ly=0;hang.forEach((t,i)=>{const x=hx[i],y=648,a=A(t.k);let dn=0;if(many&&t.k!=='umbrella'){if(ly&&Math.abs(a.h-ly)<58)dn=ly+62-a.h;ly=a.h+dn}
-    s+=t.k==='umbrella'?one(t,x,y,`<path class="lead" d="M206 960H254" stroke="${I}" stroke-width="2.4"/>`+txt(264,963,t,'start'),[158,634,130,450])
+    s+=t.k==='umbrella'?one(t,x,y,`<path class="lead" d="M219 834H254" stroke="${I}" stroke-width="2.4"/>`+txt(264,837,t,'start'),[158,634,130,280],.62)
      :one(t,x,y,txt(x,y+a.h+36+dn,t,'middle'),[x-(many?40:62),634,many?80:124,a.h+92+dn])});
-  $('shelf').innerHTML=s;paint()}
+  const low=hang.length?Math.max(...hang.map(t=>t.k==='umbrella'?912:648+A(t.k).h+82+(many?62:0))):690,up=tight&&flat.length?374:438;
+  $('shelf').setAttribute('viewBox',`40 ${up} 592 ${low-up}`);$('shelf').innerHTML=s;for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
 function paint(){
   const D=st.day,n=D.items.length,r=n-D.off.length,back=D.ph==='back';
   for(const g of $('shelf').querySelectorAll('[data-id]')){const id=+g.dataset.id,t=D.items.find(x=>x.id===id),has=D.off.includes(id);
@@ -303,12 +316,12 @@ function paint(){
     g.setAttribute('aria-pressed',!gone);g.setAttribute('aria-label',t.n+', '+t.y+(gone?', 선반에 없음':', 선반에 있음'))}
   const [y,m,d]=D.date.split('-').map(Number);$('date').textContent=`${m}월 ${d}일 ${'일월화수목금토'[new Date(y,m-1,d).getDay()]}요일`;
   let t,h='',b;const btn=(id,x,on)=>`<button class="b${on?' on':''}" id="${id}">${x}</button>`,miss=r===1?'하나가 비었어요':(NUM[r]||r)+' 개가 비었어요';
-  if(D.ph==='out'){t=!n?'오늘은 빈손':!D.off.length?'오늘은 '+cnt(n):r?cnt(r)+' 남았어요':'다 챙겼네요';h=n?(!D.off.length&&habit(D))||'챙긴 물건을 누르면 선반에서 빠집니다.':'더하기를 눌러 물건을 올려 보세요.';b=n?btn('b-go',r?'다 챙겼어요':'나가기',1):''}
+  if(D.ph==='out'){t=!n?'오늘은 빈손':!D.off.length?'챙길 물건 '+cnt(n):r?cnt(r)+' 남았어요':'다 챙겼네요';h=n?(!D.off.length&&habit(D))||'':'더하기를 눌러 물건을 올려 보세요.';b=n?btn('b-go',r?'다 챙겼어요':'나가기',1):''}
   if(D.ph==='away'){const l=Math.max(0,...Object.values(D.seen||{}));t=cnt(n)+' 들고 나갔어요';h=l?tf(l)+'에 다 있는 것을 확인했습니다.':'자리에서 일어날 때마다 눌러 두면 찾기 쉬워집니다.';b=btn('b-seen','지금 다 있어요')+btn('b-back','돌아왔어요',1)}
   if(back){if(D.off.length||n===1){t=n===1&&!D.off.length?'가져왔나요?':miss;h='';b=btn('b-lost','두고 왔어요')+btn('b-all','찾았어요',1)}else{t='다 가져왔나요?';h='가져온 물건을 누르면 선반에 돌아옵니다.';b=btn('b-all','다 있어요',1)}}
   if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?(D.where?D.where+'에 둔 것으로 적었습니다.':'찾기 카드에 시간과 지나온 곳을 모아 두었습니다.'):'오늘 기록에 남겼습니다.';b=btn('b-re','다시 하기')+(r?btn('b-card','찾기 카드',1):'')}
   $('title').textContent=t;$('btns').innerHTML=b;
-  $('hint').textContent=h;live()}
+  $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);for(const b of $('sky').children)b.setAttribute('aria-pressed',!!need({w:b.dataset.c}));tip();if(offer)$('hint').textContent='';live()}
 function finish(){const D=st.day;D.ph='done';const sh=t=>({n:t.n,k:t.k});st.rec[D.date]={items:D.items.map(sh),lost:D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),where:D.where,tout:D.tout,tback:D.tback,trail:D.trail||[],sim:D.sim};save();paint();if(D.off.length===D.items.length)say('모두 가져왔습니다.')}
 $('btns').onclick=e=>{const D=st.day,id=e.target.id;
   if(id==='b-go'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track();say(cnt(D.items.length)+' 챙겼습니다. 다녀오세요.')}
@@ -561,7 +574,7 @@ function choose(today){
     if(b.dataset.i)put(st.things.find(t=>t.id===+b.dataset.i),today);else if(b.dataset.k)make(ART[b.dataset.k].n,b.dataset.k,today);
     else if('n'in b.dataset){const v=$('nn').value.trim();v?make(v,guess(v),today):$('nn').focus()}else sheet.close()};
   if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
-function put(t,today){if(today){const D=st.day;if(D.items.length<7)D.items.push({id:t.id,n:t.n,k:t.k,y:need(t)?why(t):'오늘만'})}else resync();save();build();things();sheet.close()}
+function put(t,today){if(today){const D=st.day;if(D.items.length<7)came=[t.id],D.items.push({id:t.id,n:t.n,k:t.k,y:need(t)?why(t):'오늘만',own:1})}else resync();save();build();things();sheet.close()}
 function make(n,k,today){const t={id:st.next++,n,k,w:'always'};st.things.push(t);put(t,today)}
 
 /* 사진에서 물건만 오려 내기. 모두 이 기기 안에서 한다. */
@@ -627,27 +640,46 @@ async function photo(f,o){
     if('ok'in b.dataset){if(o.id){const t=st.things.find(x=>x.id===o.id);t.k=id;for(const q of st.day.items)if(q.id===o.id)q.k=id;save();build();things();sheet.close()}
       else{const n=$('nn').value.trim();if(!n)return $('nn').focus();make(n,id,o.today)}}}}
 /* 아직 나가기 전이면 바뀐 설정을 오늘 선반에 바로 반영 */
-function resync(){const D=st.day;if(D.ph!=='out')return;D.items=pickToday();D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
+function resync(){const D=st.day;if(D.ph!=='out')return;const old=D.items,ids=new Set(old.map(t=>t.id)),own=old.filter(t=>t.own&&st.things.some(x=>x.id===t.id)),p=pickToday(),
+    keep=old.filter(t=>p.some(x=>x.id===t.id)||own.includes(t)).map(t=>p.find(x=>x.id===t.id)?{...p.find(x=>x.id===t.id),own:t.own}:{...t,y:'오늘만'});
+  D.items=[...keep,...p.filter(t=>!ids.has(t.id))].slice(0,7);came=D.items.filter(t=>!ids.has(t.id)).map(t=>t.id);D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
 
-function things(){$('things').innerHTML=st.things.map(t=>`<li><label class="chg" title="사진으로 바꾸기">${thumb(t.k)}<input type="file" accept="image/*" data-p="${t.id}" aria-label="${esc(t.n)} 사진으로 바꾸기"></label><b>${esc(t.n)}</b><select id="w${t.id}" data-w="${t.id}" aria-label="${esc(t.n)} 챙길 때">${Object.entries(WHEN).map(([k,v])=>`<option value="${k}"${k===t.w?' selected':''}>${v}</option>`).join('')}</select><button class="x" data-x="${t.id}" aria-label="${esc(t.n)} 지우기">×</button></li>`).join('')||'<li style="display:block;padding:20px 0">아직 물건이 없습니다.</li>';
-  const c=st.cond;$('c-rain').value=c.rain;$('c-dry').checked=c.dry;$('c-cold').checked=c.cold;$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice}
+function things(){$('things').innerHTML=st.things.map(t=>`<li><label class="chg" title="사진으로 바꾸기">${thumb(t.k)}<input type="file" accept="image/*" data-p="${t.id}" aria-label="${esc(t.n)} 사진으로 바꾸기"></label><b>${esc(t.n)}</b><select id="w${t.id}" data-w="${t.id}" aria-label="${esc(t.n)} 챙길 때">${Object.entries(WHEN).map(([k,v])=>`<option value="${k}"${k===t.w?' selected':''}>${v}</option>`).join('')}</select><button class="x" data-x="${t.id}" aria-label="${esc(t.n)} 지우기">×</button>${told(t.k,t.w)?`<p class="ev">${told(t.k,t.w)}</p>`:''}</li>`).join('')||'<li style="display:block;padding:20px 0">아직 물건이 없습니다.</li>';
+  const c=st.cond;$('c-rain').value=c.rain;$('c-dry').checked=c.dry;$('c-cold').checked=c.cold;$('c-sun').checked=!!c.sun;$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice}
 /* GenRank.com 답변에서 센 것. 내 물건과 짝이 되는 카테고리만 보여 준다 */
 const G='https://www.genrank.com/ko-kr/',PAIR={battery:'battery',cable:'battery',earbuds:'earbuds',phone:'phone',lipbalm:'lipbalm',cream:'cream',glasses:'glasses',book:'book',wallet:'wallet',bag:'wallet',gloves:'hat',hat:'hat',scarf:'hat'},
  GN={battery:'충전기·보조배터리',earbuds:'이어폰·헤드폰',phone:'휴대폰 액세서리',lipbalm:'립 메이크업',cream:'선크림',glasses:'안경·선글라스',book:'전자책 리더기',wallet:'가방·지갑',hat:'패션 잡화'};
+/* 조건마다 챙길 만한 물건. 짝은 직접 정했고, 어느 것을 먼저 권할지는 그 조건을 말한 답변의 비율로 정한다. 10편이 안 되면 권하지 않는다 */
+const FIT={rain:['bag'],cold:['gloves','scarf','hat'],dry:['lipbalm','cream'],sun:['glasses','cream','hat'],late:['earbuds','battery','book','bag']},
+ TOLD={rain:'비, 방수',cold:'추운 날',dry:'건조한 날',sun:'햇볕, 자외선',late:'하루 종일, 출퇴근',always:'휴대'},NAME={glasses:'선글라스'};
+const topic=w=>w==='always'?'carry':w,dot=d=>+d.slice(5,7)+'.'+ +d.slice(8),span=()=>`${dot(ai.from)}~${dot(ai.to)} 주`,
+ told=(k,w)=>{const g=ai?.groups[PAIR[k]],c=g?.topics[topic(w)];return c?`AI의 ${GN[PAIR[k]]} 답변 ${g.answers}편 중 ${c}편에 ‘${TOLD[w]}’ 이야기. 출처 <a href="${G}c/${ai.categories[PAIR[k]]}" target="_blank" rel="noopener">GenRank.com</a>, ${span()}`:''};
+let last='',offer=null;
+function pickTip(){const D=st.day;if(!ai||D.ph!=='out'||D.items.length>6)return null;const have=new Set([...st.things,...D.items].map(t=>t.k)),l=[];
+  for(const t of st.things)have.add(guess(t.n));
+  for(const w in FIT)if(need({w})&&!D.asked?.includes(w))for(const k of FIT[w]){const g=ai.groups[PAIR[k]],c=g?.topics[w]||0;if(c>=10&&!have.has(k)&&!st.skip.includes(w+k))l.push({w,k,r:c/g.answers+(w===last?1:0)})}
+  return l.sort((a,b)=>b.r-a.r)[0]||null}
+function tip(){const o=offer=pickTip();$('tip').hidden=!o;if(!o)return;const n=NAME[o.k]||ART[o.k].n;
+  $('tip').innerHTML=`${thumb(o.k)}<b>${n}도 챙길까요?</b><button class="up">올리기</button><button class="no" aria-label="${n} 안 챙김">×</button><p>${told(o.k,o.w)}</p>`}
+$('tip').onclick=e=>{const o=offer,b=e.target.closest('button');if(!b||!o)return;(st.day.asked??=[]).push(o.w);if(b.className==='no')st.skip.push(o.w+o.k);else st.things.push({id:st.next++,n:NAME[o.k]||ART[o.k].n,k:o.k,w:o.w});save();resync();save()};
+$('sky').onclick=e=>{const w=e.target.closest('button')?.dataset.c,c=st.cond;if(!w)return;const on=!need({w});last=on?w:'';
+  if(w==='rain'){if(!on)c.rp=c.rain;c.rain=on?c.rp||'18':''}else if(w==='late'){if(!on)c.hp=c.home;c.home=on?c.hp||'22:00':'18:00'}else c[w]=on;
+  resync();save()};
+async function load(){if(!ai){const r=await fetch('data/genrank.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;ai=await r.json()}return ai}
 let ai=null;const wk=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`;
 async function facts(){
-  if(!ai)try{const r=await fetch('data/genrank.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;ai=await r.json()}catch{$('ai-s').textContent='지금은 자료를 불러오지 못했습니다. 물건 챙기기는 그대로 쓸 수 있습니다.';$('ai-l').innerHTML='';return}
+  try{await load()}catch{$('ai-s').textContent='지금은 자료를 불러오지 못했습니다. 물건 챙기기는 그대로 쓸 수 있습니다.';$('ai-l').innerHTML='';return}
   const n=x=>x.toLocaleString('ko'),mine=[...new Set(st.things.map(t=>PAIR[t.k]).filter(g=>ai.groups[g]))],T=ai.all.topics;
   $('ai-s').innerHTML=`AI 답변 ${n(ai.all.answers)}편 가운데 들고 다니기 좋다고 한 답은 ${n(T.carry)}편, 잃어버리는 일을 말한 답은 <b>${n(T.lost)}편</b>입니다.`;
   $('ai-l').innerHTML=mine.map(g=>{const x=ai.groups[g],t=x.topics;return`<li>${thumb(ART[g]?g:'tag')}<span><a href="${G}c/${ai.categories[g]}" target="_blank" rel="noopener">${GN[g]}</a> 답변 ${n(x.answers)}편. 휴대 ${n(t.carry)}편, 분실 <strong>${n(t.lost)}편</strong></span></li>`}).join('')||'<li style="display:block">아직 짝이 되는 자료가 없습니다. 이어폰이나 보조배터리를 더하면 나옵니다.</li>';
   $('ai-r').innerHTML=`출처 <a href="${G}" target="_blank" rel="noopener">GenRank.com</a>, ${wk(ai.from)} 주부터 ${wk(ai.to)} 주까지 측정. 답변에 나온 낱말로 셌습니다.`}
-$('things').onchange=e=>{if(e.target.dataset.p)return photo(e.target.files[0],{id:+e.target.dataset.p});const t=st.things.find(x=>x.id===+e.target.dataset.w);t.w=e.target.value;resync();save()};
+$('things').onchange=e=>{if(e.target.dataset.p)return photo(e.target.files[0],{id:+e.target.dataset.p});const t=st.things.find(x=>x.id===+e.target.dataset.w);t.w=e.target.value;resync();save();things()};
 $('things').onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;st.things=st.things.filter(t=>t.id!==+x.dataset.x);resync();save();things()};
 $('addmine').onclick=()=>choose(false);
 $('g-on').onchange=e=>{st.trk.on=e.target.checked;save();track()};$('g-gap').onchange=e=>{st.trk.gap=+e.target.value;save();track()};
 $('v-on').onchange=e=>{st.voice=e.target.checked;save();say('음성 안내를 켰습니다.')};
 $('g-del').onclick=e=>{for(const k in st.rec)delete st.rec[k].trail;st.day.trail=[];st.places=[];save();live();e.target.textContent='지웠습니다'};
-for(const i of['rain','dry','cold','home'])$('c-'+i).onchange=e=>{const v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(i==='home'&&!v)return;st.cond[i]=v;resync();save()};
+for(const i of['rain','dry','cold','sun','home'])$('c-'+i).onchange=e=>{const v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(i==='home'&&!v)return;st.cond[i]=v;resync();save()};
 
 /* 기록 */
 const mini=h=>h?`<svg viewBox="0 0 54 18"><path d="M3 3H51V9H3ZM11 9V15M43 9V15" fill="none" stroke="${H}" stroke-width="2.4" stroke-dasharray="5 3"/></svg>`:`<svg viewBox="0 0 54 18"><path d="M2 2H52V10H45V17H39V10H15V17H9V10H2Z" fill="${I}"/></svg>`;
@@ -673,11 +705,11 @@ $('daycard').onclick=()=>card(sel);
 $('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
 
 function show(t){if(t!=='mapv')navStop();tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(t==='mapv')mapShow();if(t==='mine'){things();facts()}if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+  if(t==='mapv')mapShow();if(t==='mine'){things();facts().then(()=>ai&&things())}if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
-function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track()}
+function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.skip??=[];st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track();load().then(()=>st.day.ph==='out'&&paint(),()=>{})}
 addEventListener('hashchange',()=>{if(st&&readLink()){send=adding=pick=null;show('mapv')}});
 self.claude?.hot?.snapshot(()=>({st,tab}));
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});
