@@ -110,6 +110,13 @@ async function main() {
   const names = (await readdir(CACHE)).filter(f => /^\d{4}-/.test(f)), files = (await Promise.all(names.map(f => read(`${CACHE}/${f}`)))).filter(f => f && !f.none);
   if (!files.length) throw new Error('받은 답변이 없습니다. ' + note);
   const owner = Object.fromEntries(Object.entries(plan.q).flatMap(([g, l]) => l.map(s => [s, g]))), c = count(files, s => owner[s]);
+  if (process.env.GENRANK_REVIEW) for (const id of process.env.GENRANK_REVIEW.split(',')) {   // 사람이 읽고 확인할 문장
+    const re = TOPICS.find(t => t[0] === id)[2];
+    for (const f of files) for (const r of f.responses || []) if (r.status === 'ok' && re.test(r.response_text || '')) {
+      const l = r.response_text.split(/\n+|(?<=[.!?])\s+/).filter(x => re.test(x)).map(x => x.replace(/\s+/g, ' ').trim().slice(0, 170));
+      console.log('@@', [id, owner[f.question.slug], f.week_start, r.model_id, f.question.slug, l.join(' // ').slice(0, 420)].join(' | '));
+    }
+  }
   const weeks = [...new Set(files.map(f => f.week_start))].sort();
   const out = { source: 'GenRank.com', updated: new Date().toISOString(), from: weeks[0], to: weeks.at(-1), weeks: weeks.length, complete: !note, categories: plan.cats, topics: Object.fromEntries(TOPICS.map(t => [t[0], t[1]])), ...c };
   await writeFile(OUT, JSON.stringify(out, null, 1));
