@@ -17,8 +17,7 @@ h1,h2,p{margin:0}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-.app{height:100%;max-width:480px;margin:auto;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
-#lv{display:flex;align-items:center;gap:12px;min-height:54px;padding:4px 8px 4px 18px;background:#d94c28;color:#fff;font-weight:700;font-size:16px;line-height:1.3}#lv span{flex:1}#lv i{width:12px;height:12px;border-radius:50%;background:#fff;flex:none;animation:pl 1.8s infinite}#lv button{min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:10px;font-weight:700}
+.app{height:100%;max-width:480px;margin:auto;display:grid;grid-template-rows:minmax(0,1fr) auto}
 main{overflow-y:auto;overscroll-behavior:contain}
 .b{min-height:58px;border-radius:12px;font-weight:700;font-size:18px;border:2px solid var(--ink);flex:1;padding:6px 12px}
 .b.on{background:var(--ink);color:var(--bg)}
@@ -66,7 +65,6 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 #cross{position:absolute;z-index:2;left:50%;top:calc((100% - var(--mh))/2);width:44px;height:44px;margin:-22px;pointer-events:none;color:var(--hot)}#cross svg{width:44px;height:44px}
 .pr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;border-top:1px solid var(--line);text-align:left}.pr svg{width:44px;height:48px}.pr b{font-size:17px;overflow-wrap:anywhere}.pr span span{display:block;color:var(--mute);font-size:15px}.pr em{font-style:normal;font-weight:800;color:var(--hot);font-size:17px}
 #mapv .say{position:static;padding:10px 0 4px}#mapv .say button{box-shadow:none;border:1.5px solid var(--line)}#mapv .b:disabled{opacity:.45}.got i{border-color:var(--ink)}.got i svg{width:30px;height:30px;color:var(--ink)}.pn.got b{background:var(--ink)}
-#mapv .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}#mapv .sg .b{min-height:46px;font-size:16px;border-color:var(--line);font-weight:600}#mapv .sg .pick{border-color:var(--ink);background:#e4e9e1;font-weight:700}
 #mapv .mw{padding-bottom:12px}#mapv .two{margin:4px 0 10px}#mapv .two .b{min-height:50px}
 </style>
 <section id="mapv" hidden>
@@ -101,7 +99,7 @@ select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--in
     <label>건조함<input type="checkbox" id="c-dry"></label>
     <label>추움<input type="checkbox" id="c-cold"></label>
     <label>돌아오는 시각<input type="time" id="c-home"></label></div>
-  <div class="cond"><h2>지나온 길 기록</h2><p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 켜져 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다. 위치 공유를 직접 눌렀을 때만 밖으로 나갑니다. 지도를 열면 보이는 구역의 지도 그림을 OpenStreetMap에서 받아 옵니다.</p>
+  <div class="cond"><h2>지나온 길 기록</h2><p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 켜져 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다. 지도를 열면 보이는 구역의 지도 그림을 OpenStreetMap에서 받아 옵니다.</p>
     <label>위치 기록하기<input type="checkbox" id="g-on"></label>
     <label>기록 간격<select id="g-gap"><option value="1">1분마다</option><option value="5">5분마다</option><option value="10">10분마다</option><option value="30">30분마다</option></select></label>
     <button class="lk" id="g-del">위치 기록 모두 지우기</button></div>
@@ -184,7 +182,6 @@ a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
 .prog{height:10px;border-radius:5px;background:var(--line);margin:18px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
 .chg{position:relative;cursor:pointer;border-radius:10px}.chg::after{content:"";position:absolute;right:-3px;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 6.5h2l1-1.5h4l1 1.5h2v6.500H4z' fill='none' stroke='%23f6f4ee' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9.500' r='1.700' fill='%23f6f4ee'/%3E%3C/svg%3E") center/18px}
 </style>
-<div id="lv" hidden role="status"><i></i><span id="lvt"></span><button id="lvx">끄기</button></div>
 <nav class="tab" aria-label="메뉴"><button data-t="today">오늘</button><button data-t="mapv">지도</button><button data-t="mine">내 물건</button><button data-t="log">기록</button></nav>
 </div>
 <dialog id="sheet"></dialog>
@@ -433,10 +430,8 @@ let mv,mg,here,pick=null,adding=null,isEx=false,send=null,got=null;
 const SAY=['지금 여기 있어요','여기서 만나요','여기에 두고 왔어요'],SITE=self.claude?'https://sjw848.github.io/deullak/':location.origin+location.pathname;
 const sendAt=()=>{if(send.la!=null)return send;const c=mv?.containerPointToLatLng(mid());return c?{...send,la:c.lat,ln:c.lng,a:0,t:Date.now()}:null};
 const link=(s,m)=>`${SITE}#s=${s.la.toFixed(5)},${s.ln.toFixed(5)},${Math.round(s.t/6e4).toString(36)},${Math.round(s.a||0)},${encodeURIComponent(m)}`;
-function readLink(){const y=/^#l=([0-9a-f]{32}),([\w-]{22}),([0-9a-z]{1,8}),(.{0,600})$/.exec(location.hash);if(y){const exp=parseInt(y[3],36)*1e3;if(exp-Date.now()>37e5)return false;ungot();got={live:1,id:y[1],k:y[2],exp,m:words(y[4])};history.replaceState(null,'',location.pathname+location.search);return true}
-  const x=/^#s=(-?\d{1,2}\.\d{1,6}),(-?\d{1,3}\.\d{1,6}),([0-9a-z]{1,8}),(\d{1,6}),(.{0,600})$/.exec(location.hash);if(!x)return false;
+function readLink(){const x=/^#s=(-?\d{1,2}\.\d{1,6}),(-?\d{1,3}\.\d{1,6}),([0-9a-z]{1,8}),(\d{1,6}),(.{0,600})$/.exec(location.hash);if(!x)return false;let m='';try{m=decodeURIComponent(x[5])}catch{}
   const la=+x[1],ln=+x[2];if(Math.abs(la)>85||Math.abs(ln)>180)return false;ungot();got={la,ln,t:parseInt(x[3],36)*6e4,a:+x[4],m:words(x[5])};history.replaceState(null,'',location.pathname+location.search);return true}
-const words=s=>{let m='';try{m=decodeURIComponent(s)}catch{}return[...m.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ')].slice(0,40).join('').trim()||'위치를 보냈어요'};
 const ago=t=>{const d=Date.now()-t;return d>36e5?`${d<864e5?Math.floor(d/36e5)+'시간':Math.floor(d/864e5)+'일'} 전 위치라 지금은 다를 수 있습니다.`:''};
 /* 앱 안에서 찾아가기: 내 위치와 목적지의 직선 거리와 방향만 폰 안에서 계산한다. 어디로도 보내지 않는다 */
 let nav=null,nw=null;
@@ -451,43 +446,7 @@ function navGo(q){navStop();adding=send=pick=null;ungot();big(false);here=null;c
     if(first)say(`${nav.n}까지. ${navSay()}`);if(g.d<30&&!nav.hit){nav.hit=1;say('거의 다 왔습니다. 주변을 살펴보세요.')}},
    e=>{if(nav!==me||here)return;nav.err=e.code===1?'위치 사용이 막혀 있습니다. 브라우저 설정에서 허용해 주세요.':'위치를 찾지 못했습니다. 밖에서 더 잘 됩니다.';mapDraw()},{enableHighAccuracy:true,maximumAge:3000})}
 
-/* 실시간 공유. 켠 사람의 앱이 화면에 떠 있는 동안만 보내고, 정한 시간이 지나면 저절로 멈춘다.
-   좌표는 AES-GCM으로 잠가 보내고 열쇠는 링크의 # 뒤에만 있어서, 서버에는 풀 수 없는 글자와 끝나는 시각만 놓인다. 새 위치가 앞 위치를 덮어쓴다 */
-const LIVE='';
-let cast=null,watch=null,beat=null,lock=null,es=null,vt=null,gm=null;
-const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-const ckey=k=>crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['encrypt','decrypt']),te=new TextEncoder();
-async function seal(l,o){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(l.id)},await ckey(l.k),te.encode(JSON.stringify(o)))),a=new Uint8Array(12+c.length);a.set(iv);a.set(c,12);return b64(a)}
-async function unseal(l,s){const a=ub(s);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12),additionalData:te.encode(l.id)},await ckey(l.k),a.slice(12))))}
-const spotURL=l=>`${LIVE}/live/${l.id}.json`,leftMin=l=>Math.max(1,Math.ceil((l.exp-Date.now())/6e4));
-function liveBar(){$('lv').hidden=!cast;if(cast)$('lvt').textContent=cast.err||(cast.p?`실시간 위치 공유 중, ${leftMin(cast)}분 남음`:'내 위치를 찾는 중입니다')}
-async function push(){
-  const l=cast,p=l?.p,n=Date.now();if(!p||l.busy||n-(l.sent||0)<4000)return;if(l.at&&far([0,...l.at],[0,p.la,p.ln])<8&&n-l.sent<20000)return;
-  l.busy=true;try{const q=await fetch(spotURL(l),{method:'PUT',body:JSON.stringify({c:await seal(l,{la:+p.la.toFixed(5),ln:+p.ln.toFixed(5),a:Math.round(p.a),s:n}),x:l.exp}),signal:AbortSignal.timeout(10000)});if(!q.ok)throw Error(q.status);l.sent=n;l.at=[p.la,p.ln];l.err=''}
-  catch(e){l.sent=n;l.err=e.message==='401'?'서버가 위치를 받지 않습니다. 껐다가 다시 켜 주세요.':'인터넷이 끊겨 다시 보내는 중입니다'}
-  l.busy=false;if(cast===l)liveBar();else fetch(spotURL(l),{method:'DELETE'}).catch(()=>{})}
-const awake=()=>{if(cast&&!document.hidden)navigator.wakeLock?.request('screen').then(x=>{cast?lock=x:x.release()}).catch(()=>{})};
-function liveRun(){st.live={id:cast.id,k:cast.k,exp:cast.exp};save();liveBar();awake();
-  watch=navigator.geolocation.watchPosition(p=>{if(!cast)return;cast.p={la:p.coords.latitude,ln:p.coords.longitude,a:p.coords.accuracy};here=[cast.p.la,cast.p.ln];push();liveBar()},e=>{if(!cast)return;if(e.code===1){liveStop();note('위치 사용이 막혀 있어 실시간 공유를 껐습니다.')}else if(!cast.p){cast.err='위치를 찾지 못했습니다. 밖에서 더 잘 됩니다';liveBar()}},{enableHighAccuracy:true,maximumAge:5000});
-  beat=setInterval(()=>{if(!cast)return;if(Date.now()>=cast.exp)return liveStop();push();liveBar()},5000)}
-function liveStop(){const l=cast;if(!l)return;cast=null;navigator.geolocation.clearWatch(watch);clearInterval(beat);lock?.release().catch(()=>{});lock=null;delete st.live;save();liveBar();if(!l.busy)fetch(spotURL(l),{method:'DELETE',keepalive:true}).catch(()=>{});if(tab==='mapv'){mapDraw();note('실시간 공유를 껐습니다. 받은 사람도 더는 볼 수 없습니다.')}}
-$('lvx').onclick=liveStop;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cast){if(Date.now()>=cast.exp)return liveStop();awake();push()}});
-function liveGo(m,min){if(cast)liveStop();const h=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
-  cast={id:h,k:b64(crypto.getRandomValues(new Uint8Array(16))),exp:Date.now()+min*6e4};if(send.la!=null)cast.p={la:send.la,ln:send.ln,a:send.a};const u=`${SITE}#l=${cast.id},${cast.k},${Math.floor(cast.exp/1e3).toString(36)},${encodeURIComponent(m)}`;liveRun();push();return u}
-/* 받는 쪽 */
-const ungot=()=>{es?.close();es=null;clearInterval(vt);gm=null;got=null};
-function liveSay(){const g=got;if(!g?.live)return'';if(g.off)return g.off;const s=Math.round((Date.now()-g.s)/1e3),w=!g.s?'':s<25?'방금':s<90?s+'초 전':Math.round(s/60)+'분 전';
-  if(g.end)return g.s?`공유가 끝났습니다. 마지막 위치는 ${tf(g.s)}입니다.`:'공유가 끝났습니다.';
-  return!g.s?(Date.now()-(g.t0??=Date.now())<20000?'상대 위치를 기다리는 중입니다.':'아직 위치가 오지 않았습니다. 공유를 껐거나 상대 앱 화면이 꺼졌을 수 있습니다.'):(g.demo?'예시입니다. ':'')+`${w} 위치, 오차 ${g.a}m쯤. ${s>=60?'상대 앱 화면이 꺼졌을 수 있습니다.':leftMin(g)+'분 뒤 저절로 끝납니다.'}`}
-function liveSee(o){const g=got,first=g.la==null;Object.assign(g,o);if(first||!gm){mapDraw();if(mv)goTo(g.la,g.ln)}else{const e=gm.getElement();if(e){e.style.transition='transform .9s linear';clearTimeout(g.w);g.w=setTimeout(()=>e.style.transition='',950)}gm.setLatLng([g.la,g.ln]);mv.panInside([g.la,g.ln],{paddingTopLeft:[60,190],paddingBottomRight:[110,280]});const a=$('mvb').querySelector('[data-way]');if(a)a.href=way(g)}note(liveSay())}
-const way=g=>`https://map.kakao.com/link/to/${encodeURIComponent('받은 위치')},${g.la},${g.ln}`;
-function liveEnd(){if(!got?.live||got.end)return;got.end=true;es?.close();es=null;clearInterval(vt);mapDraw();note(liveSay())}
-function liveView(){const g=got;clearInterval(vt);vt=setInterval(()=>{if(got!==g)return;if(Date.now()>=g.exp)return liveEnd();note(liveSay())},5000);
-  if(g.demo){const P=[[37.5548,126.9222],[37.5552,126.9241],[37.5558,126.9262],[37.5564,126.9283],[37.5567,126.9304],[37.5566,126.9325],[37.5564,126.9344],[37.5562,126.9360]];let i=0;const go=()=>{if(got!==g||g.end)return;const k=i/6,a=P[Math.min(7,k|0)],b=P[Math.min(7,(k|0)+1)],f=k%1;liveSee({la:a[0]+(b[0]-a[0])*f,ln:a[1]+(b[1]-a[1])*f,a:12,s:Date.now()});i<42?(i++,setTimeout(go,1000)):liveEnd()};return go()}
-  if(!LIVE){g.off='이 앱에는 아직 실시간 서버가 연결되지 않았습니다.';return}if(Date.now()>=g.exp)return liveEnd();
-  es=new EventSource(spotURL(g));es.addEventListener('put',async e=>{if(got!==g)return;const d=JSON.parse(e.data);if(d.path!=='/')return;if(!d.data)return g.s?liveEnd():0;try{const o=await unseal(g,d.data.c);if(got===g&&!g.end&&Math.abs(o.la)<=85&&Math.abs(o.ln)<=180&&o.s>=(g.s||0))liveSee({la:+o.la,ln:+o.ln,a:+o.a||0,s:+o.s})}catch{note('위치를 풀지 못했습니다. 링크 전체를 다시 받아 주세요.')}});
-  es.addEventListener('cancel',liveEnd);es.onerror=()=>{if(got===g&&!g.end&&es?.readyState===2){es=null;if(Date.now()>=g.exp)liveEnd();else{note('연결이 끊겨 다시 잇는 중입니다.');setTimeout(()=>{if(got===g&&!g.end)liveView()},5000)}}}}
+let gm=null;const ungot=()=>{gm=null;got=null};
 
 function shareFrom(q){navStop();adding=null;big(false);send=q?{la:q.la,ln:q.ln,a:0,t:Date.now(),n:q.n,m:(mostK(q)&&ART[mostK(q)]?.n?ART[mostK(q)].n+', ':'')+'여기에 두고 온 것 같아요'}:{m:SAY[0],wait:true};pick=null;mapDraw();if(q)return goTo(q.la,q.ln);
   const no=x=>{if(send!==me)return;send.wait=false;mapDraw();note(x+' 지도를 움직여 십자 표시를 맞춘 뒤 보내세요.')},me=send;
@@ -503,23 +462,22 @@ const mostK=s=>Object.entries(s.k).sort((a,b)=>b[1]-a[1])[0]?.[0],pinIcon=(q)=>L
 const mid=()=>{const s=mv.getSize();return LM.point(s.x/2,(s.y-parseFloat(getComputedStyle($('mapv')).getPropertyValue('--mh')))/2)};
 const goTo=(la,ln,z=16,o)=>{z=Math.max(z,mv.getZoom());const s=mv.getSize();mv.setView(mv.unproject(mv.project([la,ln],z).add(s.divideBy(2).subtract(mid())),z),z,o)};
 function mapDraw(fit){
-  {const o=$('mapv').querySelector('.hd').getAttribute('aria-expanded')==='true',H=$('mapv').clientHeight;$('mapv').style.setProperty('--mh',o?H*.7+'px':(send?Math.min(send.n?326:384,H*.78):236)+'px');$('mvc').hidden=!!send}
+  {const o=$('mapv').querySelector('.hd').getAttribute('aria-expanded')==='true',H=$('mapv').clientHeight;$('mapv').style.setProperty('--mh',o?H*.7+'px':(send?Math.min(326,H*.66):236)+'px');$('mvc').hidden=!!send}
   const{all,none}=spots(),D=st.day,tr=D.trail||[];isEx=all.some(q=>q.sim);
   if(mv){mg.clearLayers();if(tr.length>1){const l=tr.map(p=>[p[1],p[2]]);LM.polyline(l,{color:'#fff',weight:10,interactive:false}).addTo(mg);LM.polyline(l,{color:'#3f8580',weight:6,interactive:false}).addTo(mg)}
     for(const q of all)LM.marker([q.la,q.ln],{icon:pinIcon(q),zIndexOffset:q.c*10,title:q.n,alt:q.n}).on('click',()=>{adding=send=null;navStop();ungot();pick=q.n;mapDraw();goTo(q.la,q.ln)}).addTo(mg);
     if(nav){if(here){const l=[here,[nav.la,nav.ln]];LM.polyline(l,{color:'#fff',weight:9,interactive:false}).addTo(mg);LM.polyline(l,{color:'#d94c28',weight:5,dashArray:'2 11',lineCap:'round',interactive:false}).addTo(mg)}if(!all.some(q=>q.n===nav.n))LM.marker([nav.la,nav.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pl">${esc(nav.n)}</div>`}),interactive:false}).addTo(mg)}
-    if(got?.la!=null)gm=LM.marker([got.la,got.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pn got"><i>${ic('here')}</i><b>${got.live?'실시간':'받은 위치'}</b></div>`}),zIndexOffset:950,interactive:false}).addTo(mg);
+    if(got)LM.marker([got.la,got.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pn got"><i>${ic('here')}</i><b>받은 위치</b></div>`}),zIndexOffset:950,interactive:false}).addTo(mg);
     if(here)LM.marker(here,{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:900,interactive:false}).addTo(mg);
     if(fit){const l=[...all.map(q=>[q.la,q.ln]),...tr.map(p=>[p[1],p[2]])];l.length?mv.fitBounds(LM.latLngBounds(l),{paddingTopLeft:[60,200],paddingBottomRight:[110,290],maxZoom:16,animate:false}):mv.setView([37.5665,126.978],12)}}
   $('mvs').textContent=(isEx?all.every(q=>q.sim)?'예시, ':'예시 포함, ':'')+(all.length?`장소 ${all.length}곳`:'');$('cross').hidden=!(adding||send&&send.la==null&&!send.wait);
   $('mvc').innerHTML=all.map(q=>`<button data-p="${esc(q.n)}"${q.n===pick?' class="hot"':''}>${esc(q.n)}</button>`).join('');
   $('mvr').innerHTML=(send?['here']:['here','add','fit']).map(k=>`<button data-z="${k}" aria-label="${{here:'내 위치',add:'장소 더하기',fit:'모두 보기'}[k]}"${k==='add'?` aria-pressed="${!!adding}"`:''}>${ic(k)}</button>`).join('');
   const s=all.find(q=>q.n===pick),top=all.find(q=>q.c),left=Object.entries(none).sort((a,b)=>b[1]-a[1]);let b;
-  if(send)b=`<h2 class="mh">${send.n?esc(send.n)+' 위치 보내기':'현장 위치 보내기'}</h2><p class="sub" id="mvn">${send.wait?'지금 있는 곳을 찾는 중입니다.':send.la!=null?`${send.n?'지도에 저장한 위치입니다.':`${tf(send.t)} 위치, 오차 ${Math.round(send.a)}m쯤.`} ${send.live?'앱 화면이 켜져 있는 동안, 링크를 가진 사람에게 움직이는 위치가 보입니다.':'이 위치 한 번만 보냅니다.'}`:send.live?'위치 사용을 허용해야 실시간으로 보낼 수 있습니다.':'지도를 움직여 십자 표시를 맞춘 뒤 보내세요.'}</p>
-    ${send.n?'':`<div class="sg" style="margin-top:10px"><button class="b${send.live?'':' pick'}" data-md="0">한 번만</button><button class="b${send.live?' pick':''}" data-md="1">실시간</button></div>`}<input type="text" id="sm" maxlength="40" aria-label="함께 보낼 말" value="${esc(send.m)}" style="width:100%;margin:${send.n?12:0}px 0 0;height:50px">${send.live?`<div class="sg" style="margin-top:10px">${[15,60].map(x=>`<button class="b${send.live===x?' pick':''}" data-mn="${x}">${x===60?'1시간':x+'분'}</button>`).join('')}</div>`:`<div class="mc say">${SAY.map(x=>`<button data-sy="${x}">${x}</button>`).join('')}</div>`}
-    <div class="two"><button class="b on" data-go${send.wait||send.live&&LIVE&&send.la==null?' disabled':''}>${send.live&&!LIVE?'예시로 보기':'보내기'}</button><button class="b" data-cl${send.wait||send.live&&(!LIVE||send.la==null)?' disabled':''}>링크 복사</button></div><button class="lk" data-no>그만두기</button>`;
+  if(send)b=`<h2 class="mh">${send.n?esc(send.n)+' 위치 보내기':'현장 위치 보내기'}</h2><p class="sub" id="mvn">${send.wait?'지금 있는 곳을 찾는 중입니다.':send.la!=null?`${send.n?'지도에 저장한 위치입니다.':`${tf(send.t)} 위치, 오차 ${Math.round(send.a)}m쯤.`} 이 위치 한 번만 보냅니다.`:'지도를 움직여 십자 표시를 맞춘 뒤 보내세요.'}</p>
+    <input type="text" id="sm" maxlength="40" aria-label="함께 보낼 말" value="${esc(send.m)}" style="width:100%;margin:12px 0 0;height:50px"><div class="mc say">${SAY.map(x=>`<button data-sy="${x}">${x}</button>`).join('')}</div>
+    <div class="two"><button class="b on" data-go${send.wait?' disabled':''}>보내기</button><button class="b" data-cl${send.wait?' disabled':''}>링크 복사</button></div><button class="lk" data-no>그만두기</button>`;
   else if(nav)b=`<h2 class="mh">${esc(nav.n)}까지</h2><p class="sub" id="mvn" role="status" style="font-size:18px;color:var(--ink);font-weight:600">${navSay()}</p><div class="two"><button class="b on" data-nx>그만 찾기</button><a class="b" href="https://map.kakao.com/link/to/${encodeURIComponent(nav.n)},${nav.la},${nav.ln}" target="_blank" rel="noopener">카카오맵으로</a></div><p class="sub">직선으로 잰 거리입니다. 골목과 횡단보도까지 보려면 카카오맵을 여세요.</p>`;
-  else if(got?.live)b=`<h2 class="mh">${esc(got.m)}</h2><p class="sub" id="mvn">${liveSay()}</p><div class="two">${got.la!=null?`<a class="b on" data-way href="${way(got)}" target="_blank" rel="noopener">카카오맵으로</a>`:''}<button class="b" data-gx>그만 보기</button></div>`;
   else if(got)b=`<h2 class="mh">${esc(got.m)}</h2><p class="sub">${md(key(new Date(got.t)))} ${tf(got.t)}에 보낸 위치${got.a?`, 오차 ${got.a}m쯤`:''}. ${ago(got.t)}</p><p class="sub" id="mvn"></p><div class="two"><button class="b on" data-nv>찾아가기</button><button class="b" data-gs>내 장소로 저장</button></div><button class="lk" data-gx>닫기</button>`;
   else if(adding)b=`<h2 class="mh">여기를 장소로 저장</h2><p class="sub">지도를 움직여 십자 표시를 맞추세요.</p>${left.length?`<div class="mc" style="position:static;padding:8px 0">${left.map(([n,c])=>`<button data-nm="${esc(n)}">${esc(n)} ${c}번</button>`).join('')}</div>`:''}<div class="newr"><input type="text" id="pn" maxlength="12" placeholder="예: 단골 카페" aria-label="장소 이름" value="${esc(adding.n||'')}"><button class="b on" data-sv style="flex:none;min-height:54px;padding:0 20px">저장</button></div><button class="lk" data-no>그만두기</button>`;
   else if(s)b=`<div class="mw">${s.c?thumb(mostK(s)):''}<div><h2>${esc(s.n)}</h2><p class="sub">${s.c?`${s.c}번 두고 옴. 마지막은 ${md(s.last)}`:'아직 두고 온 적 없음'}</p></div></div><div class="two"><button class="b on" data-nv>찾아가기</button><button class="b" data-sp>이 위치 보내기</button></div>${s.c?`<p class="sub">두고 온 물건: ${Object.entries(s.k).map(([k,c])=>`${esc(ART[k]?.n||'내 물건')} ${c}번`).join(', ')}</p>`:''}<button class="lk" data-all>목록으로</button>${s.sim?'':' <button class="lk" data-del style="margin-left:16px">이 장소 지우기</button>'}`;
@@ -529,11 +487,11 @@ function mapDraw(fit){
   $('mvb').innerHTML=b;$('mvb').scrollTop=0}
 const note=x=>{const n=$('mvn');if(n)n.textContent=x};
 function mapShow(){
-  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx,()=>note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick&&!got&&!send&&!nav);if(got?.la!=null)goTo(got.la,got.ln);if(got?.live&&!es&&!got.end&&!got.on){got.on=1;liveView();note(liveSay())}}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
+  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx,()=>note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick&&!got&&!send&&!nav);if(got)goTo(got.la,got.ln)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
 const big=o=>{$('mapv').querySelector('.hd').setAttribute('aria-expanded',o)};
 $('mapv').oninput=e=>{if(e.target.id==='sm'&&send)send.m=e.target.value};
 $('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,startAdd=n=>{navStop();adding={n};pick=send=null;big(false);mapDraw()};
-  if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';big(o);$('mapv').style.setProperty('--mh',o?$('mapv').clientHeight*.7+'px':(send?Math.min(send.n?326:384,$('mapv').clientHeight*.78):236)+'px')}
+  if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';big(o);$('mapv').style.setProperty('--mh',o?$('mapv').clientHeight*.7+'px':(send?Math.min(326,$('mapv').clientHeight*.66):236)+'px')}
   else if('p'in d){pick=d.p;adding=send=null;navStop();ungot();big(false);mapDraw();const q=spots().all.find(q=>q.n===pick);if(mv&&q)goTo(q.la,q.ln)}
   else if('nv'in d)navGo(got?{n:'받은 위치',la:got.la,ln:got.ln}:spots().all.find(q=>q.n===pick));
   else if('nx'in d){const n=nav.n;navStop();pick=spots().all.some(q=>q.n===n)?n:null;mapDraw(!pick)}
@@ -547,11 +505,6 @@ $('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
   else if('sh'in d)shareFrom();
   else if('sp'in d)shareFrom(spots().all.find(q=>q.n===pick));
   else if('sy'in d){$('sm').value=send.m=d.sy}
-  else if(d.md){send.live=+d.md?15:0;mapDraw();if(send.live&&!LIVE)note('실시간 서버를 연결하면 쓸 수 있습니다. 지금은 받는 사람 화면을 예시로 보여 줍니다.')}
-  else if(d.mn){send.live=+d.mn;mapDraw()}
-  else if(send?.live&&('go'in d||'cl'in d)){const m=$('sm').value.trim()||SAY[0];if(!LIVE){send=null;ungot();got={live:1,demo:1,on:1,exp:Date.now()+9e5,m};liveView();return}
-    const u=liveGo(m,send.live),done=x=>{send=null;mapDraw();note(x)},copy=()=>navigator.clipboard.writeText(`${m}\n${u}`).then(()=>done('링크를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.')).catch(()=>{const i=$('sm');i.maxLength=2000;i.value=u;i.select();note('위 칸의 링크를 길게 눌러 복사하세요.')});
-    if('cl'in d||!navigator.share)return copy();navigator.share({title:'들락날락',text:m,url:u}).then(()=>done('보냈습니다. 앱 화면을 켜 두세요.')).catch(e=>{if(e.name==='AbortError'){liveStop();note('보내지 않아서 실시간 공유를 켜지 않았습니다.')}else copy()})}
   else if('go'in d||'cl'in d){const s=sendAt(),m=$('sm').value.trim()||SAY[0];if(!s)return note('지도가 열린 뒤에 다시 눌러 주세요.');const u=link(s,m),copy=()=>navigator.clipboard.writeText(`${m}\n${u}`).then(()=>note('복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.')).catch(()=>{const i=$('sm');i.maxLength=2000;i.value=u;i.select();note('위 칸의 링크를 길게 눌러 복사하세요.')});
     if('cl'in d||!navigator.share)return copy();navigator.share({title:'들락날락',text:m,url:u}).then(()=>{send=null;mapDraw();note('보냈습니다.')}).catch(e=>{if(e.name!=='AbortError')copy()})}
   else if('gx'in d){ungot();mapDraw(true)}
@@ -721,7 +674,7 @@ function show(t){if(t!=='mapv')navStop();tab=t;for(const x of['today','mapv','mi
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
-function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.live&&st.live.exp>Date.now()&&LIVE&&navigator.geolocation){cast={...st.live};setTimeout(liveRun)}else delete st.live;if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track()}
+function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track()}
 addEventListener('hashchange',()=>{if(st&&readLink()){send=adding=pick=null;show('mapv')}});
 self.claude?.hot?.snapshot(()=>({st,tab}));
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});
