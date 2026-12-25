@@ -432,6 +432,7 @@ const sendAt=()=>{if(send.la!=null)return send;const c=mv?.containerPointToLatLn
 const link=(s,m)=>`${SITE}#s=${s.la.toFixed(5)},${s.ln.toFixed(5)},${Math.round(s.t/6e4).toString(36)},${Math.round(s.a||0)},${encodeURIComponent(m)}`;
 function readLink(){const x=/^#s=(-?\d{1,2}\.\d{1,6}),(-?\d{1,3}\.\d{1,6}),([0-9a-z]{1,8}),(\d{1,6}),(.{0,600})$/.exec(location.hash);if(!x)return false;let m='';try{m=decodeURIComponent(x[5])}catch{}
   const la=+x[1],ln=+x[2];if(Math.abs(la)>85||Math.abs(ln)>180)return false;ungot();got={la,ln,t:parseInt(x[3],36)*6e4,a:+x[4],m:words(x[5])};history.replaceState(null,'',location.pathname+location.search);return true}
+const words=s=>{let m='';try{m=decodeURIComponent(s)}catch{}return[...m.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ')].slice(0,40).join('').trim()||'위치를 보냈어요'};
 const ago=t=>{const d=Date.now()-t;return d>36e5?`${d<864e5?Math.floor(d/36e5)+'시간':Math.floor(d/864e5)+'일'} 전 위치라 지금은 다를 수 있습니다.`:''};
 /* 앱 안에서 찾아가기: 내 위치와 목적지의 직선 거리와 방향만 폰 안에서 계산한다. 어디로도 보내지 않는다 */
 let nav=null,nw=null;
@@ -448,7 +449,9 @@ function navGo(q){navStop();adding=send=pick=null;ungot();big(false);here=null;c
 
 let gm=null;const ungot=()=>{gm=null;got=null};
 
-function shareFrom(q){navStop();adding=null;big(false);send=q?{la:q.la,ln:q.ln,a:0,t:Date.now(),n:q.n,m:(mostK(q)&&ART[mostK(q)]?.n?ART[mostK(q)].n+', ':'')+'여기에 두고 온 것 같아요'}:{m:SAY[0],wait:true};pick=null;mapDraw();if(q)return goTo(q.la,q.ln);
+/* 오늘 아직 돌아오지 않은 물건 이름 */
+const gone=()=>{const D=st.day;return D.ph==='done'||D.ph==='back'&&D.off.length?D.items.filter(t=>!D.off.includes(t.id)).map(t=>t.n).join(', '):''};
+function shareFrom(q){navStop();adding=null;big(false);send=q?{la:q.la,ln:q.ln,a:0,t:Date.now(),n:q.n,m:(gone()||(mostK(q)&&ART[mostK(q)]?.n)||'').slice(0,20).replace(/(.+)/,'$1, ')+'여기에 두고 온 것 같아요'}:{m:SAY[0],wait:true};pick=null;mapDraw();if(q)return goTo(q.la,q.ln);
   const no=x=>{if(send!==me)return;send.wait=false;mapDraw();note(x+' 지도를 움직여 십자 표시를 맞춘 뒤 보내세요.')},me=send;
   if(!navigator.geolocation)return no('이 화면에서는 위치를 쓸 수 없습니다.');
   navigator.geolocation.getCurrentPosition(p=>{if(send!==me)return;here=[p.coords.latitude,p.coords.longitude];Object.assign(send,{la:here[0],ln:here[1],a:p.coords.accuracy,t:Date.now(),wait:false});mapDraw();if(mv)goTo(...here,16)},e=>no(e.code===1?'위치 사용이 막혀 있습니다.':'위치를 찾지 못했습니다.'),{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
