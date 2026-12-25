@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>들락날락 시험판</title>
+<meta name="claude:search" content="나갈 때 챙긴 물건을 돌아올 때 그대로 가져왔는지 확인하는 생활 앱 시험판. 현관 선반에 걸린 우산, 립밤, 보조배터리를 눌러 챙기면 빈자리가 남고, 돌아와서 다시 채운다. 내 물건을 찍으면 배경을 지우고 진짜 모습으로 선반에 놓는다. 외출 중 지나온 길을 시간 간격으로 기록하고, 두고 온 물건의 찾기 카드를 만든다. 달력에 매일의 결과가 쌓인다. 따뜻한 흰 바탕에 짙은 청록과 산호색을 쓴 소지품 체크, 분실 방지 앱.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+/* 바탕, 청록, 산호 세 가지. 물건은 선반에 있거나, 빈자리로 남거나 둘 중 하나다. */
+:root{color-scheme:light;--bg:#f6f4ee;--ink:#0f4c4a;--hot:#d94c28;--mute:#5b6d69;--line:#cfd3cb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.app{height:100%;max-width:480px;margin:auto;display:grid;grid-template-rows:minmax(0,1fr) auto}
+main{overflow-y:auto;overscroll-behavior:contain}
+.b{min-height:58px;border-radius:12px;font-weight:700;font-size:18px;border:2px solid var(--ink);flex:1;padding:6px 12px}
+.b.on{background:var(--ink);color:var(--bg)}
+.lk{min-height:44px;text-decoration:underline;text-underline-offset:5px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<main id="main">
+<style>
+#today{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:26px 24px 16px}
+.head{text-align:center}
+.head p{font-size:17px}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
+h1 span{position:relative}
+h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0633e;right:-13px;top:-1px}
+#shelf{display:block;width:100%;height:100%;max-height:62vh;min-height:300px;touch-action:manipulation}
+.it{cursor:pointer;outline:none}.it:focus-visible .hit{stroke:var(--hot);stroke-width:4}
+.it .art,.it .gap{transition:opacity .28s,transform .34s cubic-bezier(.3,1.3,.5,1)}
+.it .gap{opacity:0}
+.it.off .art{opacity:0;transform:translateY(46px) scale(.86)}
+.it.off .gap{opacity:1}
+.it text{fill:var(--ink)}.it .why{fill:var(--mute)}
+.it .gap path{fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-dasharray:9 7;stroke-linejoin:round;opacity:.65}
+.it.miss text{fill:var(--hot)}.it.miss .gap path{stroke:#f0633e;opacity:1}.it.miss .lead{stroke:#f0633e;stroke-dasharray:7 6}
+.it.lock{cursor:default}
+.foot{display:grid;gap:8px}
+#hint{text-align:center;color:var(--mute);font-size:15px;min-height:24px}
+#btns{display:flex;gap:12px}
+#live{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:12px;background:#e4e9e1;text-align:left;font-size:15px;line-height:1.35}
+#live span{flex:1}#live b{text-decoration:underline;text-underline-offset:4px;flex:none}
+#live i{width:10px;height:10px;border-radius:50%;background:#f0633e;flex:none;animation:pl 1.8s infinite}#live i.no{background:#9aa8a2;animation:none}
+@keyframes pl{50%{opacity:.25}}
+</style>
+<section id="today">
+  <div class="head"><p id="date"></p><h1><span id="title"></span></h1></div>
+  <svg id="shelf" viewBox="40 378 592 714" role="group" aria-label="현관 선반"></svg>
+  <div class="foot"><button id="live" hidden></button><p id="hint" role="status"></p><div id="btns"></div></div>
+</section>
+
+<style>
+#mine,#log{padding:30px 24px 28px}
+#mine h1,#log h1{font-size:clamp(31px,9vw,40px)}
+.sub{color:var(--mute);margin-top:6px}
+.list{list-style:none;margin:20px 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.list li{display:grid;grid-template-columns:54px minmax(0,1fr) auto 44px;gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:72px}
+.list svg{width:50px;height:56px}
+.list b{font-size:17px;overflow-wrap:anywhere}
+select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
+.x{width:44px;height:44px;font-size:22px;color:var(--mute)}
+.cond{margin-top:34px}
+.cond h2,.often h2{font-size:18px;font-weight:700}
+.cond label{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line)}
+.cond input[type=checkbox]{width:26px;height:26px;accent-color:var(--ink)}
+</style>
+<section id="mine" hidden>
+  <h1>내 물건</h1><p class="sub">언제 챙길지 정해 두면 그날 아침 선반에 올라옵니다. 그림을 누르면 진짜 내 물건 사진으로 바꿀 수 있습니다.</p>
+  <ul class="list" id="things"></ul>
+  <div style="display:flex;margin-top:16px"><button class="b" id="addmine">물건 더하기</button></div>
+  <div class="cond"><h2>오늘 날씨와 귀가</h2><p class="sub">시험판이라 직접 고릅니다. 나중에는 날씨가 저절로 들어옵니다.</p>
+    <label>비 오는 때<select id="c-rain"><option value="">안 옴</option><option value="8">아침 8시</option><option value="14">낮 2시</option><option value="18">저녁 6시</option><option value="21">밤 9시</option></select></label>
+    <label>건조함<input type="checkbox" id="c-dry"></label>
+    <label>추움<input type="checkbox" id="c-cold"></label>
+    <label>돌아오는 시각<input type="time" id="c-home"></label></div>
+  <div class="cond"><h2>지나온 길 기록</h2><p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 켜져 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다.</p>
+    <label>위치 기록하기<input type="checkbox" id="g-on"></label>
+    <label>기록 간격<select id="g-gap"><option value="1">1분마다</option><option value="5">5분마다</option><option value="10">10분마다</option><option value="30">30분마다</option></select></label>
+    <button class="lk" id="g-del">위치 기록 모두 지우기</button></div>
+</section>
+
+<style>
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.nav{display:flex;flex:none}.nav button{width:44px;height:44px;font-size:26px;line-height:1}.nav button:disabled{opacity:.25}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;text-align:center}
+.cal span{font-size:15px;color:var(--mute);padding-bottom:6px}
+.cal button{height:54px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:17px;font-variant-numeric:tabular-nums;border-radius:10px;border:2px solid transparent}
+.cal button:disabled{color:#87938e;cursor:default}
+.cal svg{width:27px;height:9px;display:block}
+.cal .lost{border:2px dashed #f0633e;color:var(--hot);font-weight:700}
+.cal [aria-pressed=true]{background:#e4e9e1}
+#dayinfo{margin-top:12px;min-height:48px;padding:10px 0;border-block:1px solid var(--line)}
+.often{margin-top:22px}
+.often div{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:10px}
+.often figure{margin:0;text-align:center;font-size:15px}.often svg{display:block;margin:0 auto 4px;max-width:100%}
+.demo{margin-top:20px;color:var(--mute);font-size:15px}
+</style>
+<section id="log" hidden>
+  <div class="top"><h1 id="lt"></h1><div class="nav"><button id="prev" aria-label="이전 달">‹</button><button id="nxt" aria-label="다음 달">›</button></div></div>
+  <div class="cal" id="cal"></div>
+  <p id="dayinfo" role="status"></p><button class="lk" id="daycard" hidden>찾기 카드 보기</button>
+  <div class="often" id="often"></div><div class="often" id="habits"></div>
+  <p class="demo" id="demo">지금은 예시 기록이 들어 있습니다. <button class="lk" id="wipe">예시 지우기</button></p>
+</section>
+</main>
+
+<style>
+nav.tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--line);padding:0 24px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tab button{position:relative;height:62px;font-size:17px;color:var(--mute)}
+nav.tab [aria-current]{color:var(--ink);font-weight:800}
+nav.tab [aria-current]::before{content:"";position:absolute;inset:-3px 6px auto;height:5px;border-radius:3px;background:var(--ink)}
+nav.tab [aria-current]::after{content:"";position:absolute;left:50%;bottom:7px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#f0633e}
+dialog{border:0;padding:24px 24px 28px;background:var(--bg);color:var(--ink);width:100%;max-width:480px;margin:auto auto 0;border-radius:20px 20px 0 0;max-height:85%}
+dialog::backdrop{background:rgb(15 76 74/.45)}
+dialog h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.pickg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.pickg button{min-height:104px;border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;font-size:15px;font-weight:600;display:grid;justify-items:center;align-content:center;gap:6px;overflow-wrap:anywhere}
+.pickg svg{height:52px;width:60px}
+.pickg.txt button{min-height:56px;font-size:17px}
+.newr{display:flex;gap:12px;align-items:center;margin:14px 0 8px}.newr input{flex:1;height:54px;font-size:18px}
+#pv{width:76px;height:76px;flex:none;display:grid;place-items:center;border:2px dashed var(--ink);border-radius:12px}#pv svg{width:58px;height:58px}
+.two{display:flex;gap:10px;margin:14px 0 6px}.two .b{font-size:17px;min-height:54px;display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center}
+label input[type=file]{position:absolute;opacity:0;width:1px;height:1px}label:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.seg .b{border-color:var(--line);font-weight:600}.seg .pick{border-color:var(--ink);background:#e4e9e1}
+dialog h2.sm{font-size:17px;margin-top:22px}.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.four button{min-height:92px;font-size:14px}.four svg{height:44px;width:48px}
+#big{height:230px;margin-top:14px;border-radius:14px;background:#e9cda6;display:grid;place-items:center}#big svg{height:200px;width:84%}
+.cand{display:grid;gap:8px;margin:14px 0}.cand button{display:grid;text-align:left;border:1.5px solid var(--ink);border-radius:12px;padding:11px 14px}.cand button:first-child{background:#fbe6de;border-color:#f0633e}.cand b{font-size:18px}.cand span{color:var(--mute);font-size:15px}
+.road{display:block;width:100%;background:#eef0e9;border-radius:14px;margin:14px 0 6px}
+.tl,.pts,.cs{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}.tl div{flex:1}.tl time,.pts time{width:6.2em;flex:none;font-variant-numeric:tabular-nums}.tl span,.pts span{color:var(--mute);font-size:15px}.tl .mv b{font-weight:500}.tl input{flex:1}.tl .b{flex:none;min-height:46px;font-size:16px;padding:0 18px}
+summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:5px}.pts li{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0;font-size:15px}.pts a{color:inherit;flex:1}
+.fc{border:2px solid var(--ink);border-radius:16px;padding:18px 18px 14px}.fc .pic{height:150px;border-radius:10px;background:#e9cda6;display:flex;justify-content:center;gap:10px;align-items:center;margin-bottom:14px}.fc .pic svg{height:128px;max-width:88%;flex:0 1 auto}
+.win{display:flex;align-items:center;gap:12px;margin-top:16px}.win div{display:grid}.win time{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}.win i{flex:1;border-top:3px dashed #f0633e}.win .no{text-align:right;color:var(--hot)}.mid{text-align:center;font-weight:600;margin-top:6px}
+.at{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.lb{display:block;font-weight:700;margin:16px 0 6px}.cs li{display:grid;padding:7px 0;border-top:1px solid var(--line)}.cs span{color:var(--mute);font-size:15px}
+a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
+.wk{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px!important;text-align:center;font-size:15px}.wk span{display:grid;justify-items:center;gap:4px}.wk i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--line)}.wk .h{background:#fbe6de;border:2px solid #f0633e;color:var(--hot);font-weight:800}
+.prog{height:10px;border-radius:5px;background:var(--line);margin:18px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.chg{position:relative;cursor:pointer;border-radius:10px}.chg::after{content:"";position:absolute;right:-3px;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 6.5h2l1-1.5h4l1 1.5h2v6.500H4z' fill='none' stroke='%23f6f4ee' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9.500' r='1.700' fill='%23f6f4ee'/%3E%3C/svg%3E") center/18px}
+</style>
+<nav class="tab" aria-label="메뉴"><button data-t="today">오늘</button><button data-t="mine">내 물건</button><button data-t="log">기록</button></nav>
+</div>
+<dialog id="sheet"></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const I='#0f4c4a',T='#3f7f78',H='#f0633e',W='#fffdf8',K='#e9cda6';
+const P=(d,f,o='')=>`<path d="${d}" fill="${f}" stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" ${o}/>`;
+const L=(d,w=2)=>`<path d="${d}" fill="none" stroke="${I}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+/* 물건 그림. hang은 고리에 거는 것(0,0이 고리), 나머지는 선반에 놓는 것(0,0이 바닥 가운데). gap은 빈자리 윤곽. */
+const ART={
+ umbrella:{n:'우산',hang:1,h:418,box:[-335,-34,392,336],rot:38,
+  art:P('M-73 372L-77 416',H,'stroke-width="13"')+`<path d="M-73 374L-77 414" stroke="${H}" stroke-width="7" stroke-linecap="round"/>`+P('M-57 170C-72 230-82 310-80 372L-64 374C-52 320-33 240-27 170Z',T)+L('M-46 176C-54 240-66 310-72 366M-36 176C-42 230-54 290-62 340')+P('M-68 114C-56 106-48 96-45 80L-28 82C-26 98-16 110-3 120C-14 138-22 152-27 164L-57 164C-60 148-62 130-68 114Z',T)+L('M-42 84C-44 116-46 140-48 162M-31 86C-30 118-32 140-34 162')+`<path d="M26 40C31 10 14-4-2-4C-20-4-28 12-30 30L-37 82" fill="none" stroke="${I}" stroke-width="19" stroke-linecap="round"/><path d="M26 40C31 10 14-4-2-4C-20-4-28 12-30 30L-37 80" fill="none" stroke="${H}" stroke-width="13" stroke-linecap="round"/>`+P('M-59 160L-25 162L-26 175L-60 173Z',H),
+  gap:'M35 40C40 4 18-13-2-13C-26-13-36 8-39 28L-46 80C-48 96-56 106-68 114C-62 130-60 148-59 166C-72 230-82 310-81 372L-83 416H-70L-64 374C-52 320-33 240-26 166C-22 152-14 138-3 120C-16 110-26 98-27 82L-21 32C-19 16-14 5-2 5C10 5 21 14 17 38Z'},
+ lipbalm:{n:'립밤',h:84,box:[-30,-92,76,98],
+  art:P('M-12-66H12V0H-12Z',W)+P('M-12-28H12V0H-12Z',W)+P('M-11-80Q0-88 11-80V-62H-11Z',H)+P('M20-32Q30-38 40-32V0H20Z',H)+L('M20-24H40'),gap:'M-12-80Q0-90 12-80V-34H20Q30-40 40-32V0H-12Z'},
+ battery:{n:'보조배터리',h:50,box:[-52,-54,106,60],
+  art:P('M-44-28L6-46L46-34L-4-14Z',W)+P('M-44-28V-14L-4 0V-14Z',W)+P('M-4-14V0L46-20V-34Z','#dfe7e1')+`<path d="M-36-21l10 3.6v5l-10-3.6z" fill="${I}"/><circle cx="-17" cy="-12" r="2.2" fill="${H}"/>`,gap:'M-44-28L6-46L46-34V-20L-4 0L-44-14Z'},
+ wallet:{n:'지갑',h:50,box:[-48,-56,96,62],
+  art:P('M-40-46Q-40-50-35-50H35Q40-50 40-46V0H-40Z',T)+L('M-40-38H40')+P('M14-32H40V-14H14Q8-23 14-32Z',H),gap:'M-40-46Q-40-50-35-50H35Q40-50 40-46V0H-40Z'},
+ tumbler:{n:'텀블러',h:92,box:[-32,-98,64,104],
+  art:P('M-20-78L-15 0H15L20-78Z',W)+P('M-18-52L-16-20H16L18-52Z',T)+P('M-24-92H24V-78H-24Z',H),gap:'M-24-92H24V-78H20L15 0H-15L-20-78H-24Z'},
+ earbuds:{n:'이어폰',h:46,box:[-38,-52,76,58],
+  art:P('M-12-44H12Q30-44 30-24V-18Q30 0 12 0H-12Q-30 0-30-18V-24Q-30-44-12-44Z',W)+L('M-30-27H30')+`<circle cx="0" cy="-15" r="3.4" fill="${H}"/>`,gap:'M-12-44H12Q30-44 30-24V-18Q30 0 12 0H-12Q-30 0-30-18V-24Q-30-44-12-44Z'},
+ gloves:{n:'장갑',hang:1,h:112,box:[-52,-4,100,124],
+  art:L('M0 0V10',3)+`<g transform="rotate(-10 0 10)">`+P('M4 32C2 56 0 84 6 100Q22 114 36 98C42 80 40 54 38 32Z',W)+P('M4 12H38V34H4Z',H)+`</g>`+P('M-38 34C-42 58-42 84-36 102Q-20 116-6 100C-2 88-2 80-2 74C10 80 16 72 12 62C8 54 0 50-4 34Z',W)+P('M-40 12H-2V36H-40Z',H),gap:'M-40 12H34L44 90Q34 112 14 106L-6 100Q-20 116-36 102C-42 84-42 58-40 34Z'},
+ keys:{n:'열쇠',hang:1,h:104,box:[-36,-4,72,116],
+  art:`<circle cx="0" cy="16" r="15" fill="none" stroke="${I}" stroke-width="4"/>`+`<g transform="rotate(16 0 28)">`+P('M-5 58H5V104L0 109L-5 104V96H-12V88H-5Z',K)+P('M-15 44A15 15 0 1 1 15 44A15 15 0 1 1-15 44Z',K)+`</g><g transform="rotate(-14 0 28)">`+P('M-5 58H5V100L0 105L-5 100V92H-12V84H-5Z',W)+P('M-15 44A15 15 0 1 1 15 44A15 15 0 1 1-15 44Z',H)+`<circle cx="0" cy="38" r="4" fill="${W}"/></g>`,gap:'M0 0A16 16 0 0 1 15 24C26 38 22 54 12 62L22 100L-2 112L-26 98L-14 62C-24 52-26 38-15 24A16 16 0 0 1 0 0Z'},
+ scarf:{n:'목도리',hang:1,h:172,box:[-40,-8,90,188],
+  art:P('M10 4C18 46 22 94 22 136H44C44 88 36 36 14-2Z',T)+P('M22 118H44V136H22Z',H)+P('M-14-2C-30 56-32 120-30 172H-4C-4 120 4 60 14 4Q2-8-14-2Z',T)+P('M-31 150H-4V172H-30Z',H)+L('M-29 138H-4'),gap:'M-14-2Q2-8 14-2C36 36 44 88 44 136H22L8 60C0 100-4 130-4 172H-30C-32 120-30 56-14-2Z'},
+ shoes:{n:'신발',h:46,box:[-48,-50,96,56],
+  art:P('M-41-8V-38Q-30-32-20-42Q-12-32-2-26L18-20Q40-18 42-8Z',W)+P('M-43-8H43Q44 0 36 0H-36Q-44 0-43-8Z',H)+L('M-12-34L-4-40M-4-29L4-35M5-25L12-31M-41-26Q-30-22-26-10'),gap:'M-41-38Q-30-32-20-42Q-12-32-2-26L18-20Q40-18 43-8Q44 0 36 0H-36Q-44 0-43-8Z'},
+ laptop:{n:'노트북',h:60,box:[-50,-62,100,68],
+  art:P('M-34-56H34V-10H-34Z',T)+P('M-27-49H27V-17H-27Z',W)+P('M-46-10H46L42 0H-42Z',W),gap:'M-34-56H34V-10H46L42 0H-42L-46-10H-34Z'},
+ book:{n:'책',h:70,box:[-38,-72,76,78],
+  art:P('M-26-66H22Q28-66 28-60V0H-26Q-32 0-32-6V-60Q-32-66-26-66Z',T)+P('M-32-6Q-32-12-26-12H28V0H-26Q-32 0-32-6Z',W)+P('M-14-52H14V-34H-14Z',H),gap:'M-26-66H22Q28-66 28-60V0H-26Q-32 0-32-6V-60Q-32-66-26-66Z'},
+ glasses:{n:'안경',h:36,box:[-48,-40,96,46],
+  art:P('M-42-30H-8V-16Q-10 0-25 0Q-42 0-42-18Z','#dfe7e1')+P('M42-30H8V-16Q10 0 25 0Q42 0 42-18Z','#dfe7e1')+L('M-8-23Q0-30 8-23',4)+L('M-34-22L-26-10M18-22L26-10'),gap:'M-42-30H-8Q0-32 8-30H42V-18Q42 0 25 0Q10 0 8-14Q0-20-8-14Q-10 0-25 0Q-42 0-42-18Z'},
+ mask:{n:'마스크',h:48,box:[-54,-52,108,58],
+  art:L('M-33-34C-54-40-54-8-33-12M33-34C54-40 54-8 33-12',3)+P('M-34-36Q0-50 34-36V-12Q20 0 0 0Q-20 0-34-12Z',W)+L('M-33-26Q0-34 33-26M-33-15Q0-20 33-15'),gap:'M-34-36Q0-50 34-36C54-40 54-8 34-12Q20 0 0 0Q-20 0-34-12C-54-8-54-40-34-36Z'},
+ card:{n:'카드',h:56,box:[-46,-58,92,64],
+  art:P('M-34-52H34Q40-52 40-46V-6Q40 0 34 0H-34Q-40 0-40-6V-46Q-40-52-34-52Z',T)+P('M-30-36H-12V-22H-30Z',H)+L('M-30-10H8M22-10H30M4-38H30',3),gap:'M-34-52H34Q40-52 40-46V-6Q40 0 34 0H-34Q-40 0-40-6V-46Q-40-52-34-52Z'},
+ cable:{n:'충전기',h:58,box:[-44,-60,88,66],
+  art:L('M-28-54V-44M-10-54V-44',5)+`<path d="M0-22H14Q34-22 34-11Q34-2 18-2" fill="none" stroke="${I}" stroke-width="8" stroke-linecap="round"/><path d="M0-22H14Q34-22 34-11Q34-2 18-2" fill="none" stroke="${H}" stroke-width="3.6" stroke-linecap="round"/>`+P('M-36-44H0V0H-36Z',W)+L('M-18-30L-23-20H-14L-19-11',3),gap:'M-36-54H0V-26H14Q39-26 39-11Q39 0 18 0H-36Z'},
+ pills:{n:'약',h:70,box:[-30,-72,60,78],
+  art:P('M-20-50H20V-4Q20 0 16 0H-16Q-20 0-20-4Z',H)+P('M-24-66H24V-50H-24Z',W)+P('M-20-40H20V-12H-20Z',W)+L('M0-34V-18M-8-26H8',4),gap:'M-24-66H24V-50H20V0H-20V-50H-24Z'},
+ cream:{n:'선크림',h:88,box:[-28,-90,56,96],
+  art:P('M-14-16L-22-76H22L14-16Z',W)+P('M-22-84H22V-75H-22Z',T)+P('M-14-16H14V0H-14Z',H)+`<circle cx="0" cy="-50" r="8" fill="${H}" stroke="${I}" stroke-width="2"/>`,gap:'M-22-84H22V-76L14-16V0H-14V-16L-22-76Z'},
+ phone:{n:'휴대폰',h:82,box:[-28,-84,56,90],
+  art:P('M-14-78H14Q20-78 20-72V-6Q20 0 14 0H-14Q-20 0-20-6V-72Q-20-78-14-78Z',T)+P('M-15-66H15V-12H-15Z',W)+L('M-4-72H4M-3-6H3'),gap:'M-14-78H14Q20-78 20-72V-6Q20 0 14 0H-14Q-20 0-20-6V-72Q-20-78-14-78Z'},
+ pencase:{n:'필통',h:38,box:[-50,-40,100,46],
+  art:P('M-36-34H36Q44-34 44-26V-6Q44 0 38 0H-38Q-44 0-44-6V-26Q-44-34-36-34Z',T)+`<path d="M-38-24H34" stroke="${W}" stroke-width="3" stroke-dasharray="5 4"/>`+P('M26-28H36V-10H26Z',H),gap:'M-36-34H36Q44-34 44-26V-6Q44 0 38 0H-38Q-44 0-44-6V-26Q-44-34-36-34Z'},
+ lunch:{n:'도시락',h:56,box:[-46,-58,92,64],
+  art:P('M-36-40H36V-6Q36 0 30 0H-30Q-36 0-36-6Z',W)+P('M-40-52H40V-40H-40Z',H)+P('M-8-46H8V-28H-8Z',T),gap:'M-40-52H40V-40H36V0H-36V-40H-40Z'},
+ hat:{n:'모자',hang:1,h:62,box:[-42,-4,104,72],
+  art:P('M-34 46C-34 16-16 6 0 6C18 6 34 18 34 46Z',T)+L('M0 6C-8 18-10 32-10 46M0 6C10 16 14 32 14 46')+P('M-35 46H34Q56 49 57 58Q30 63-4 57Q-30 55-35 46Z',H)+`<circle cx="0" cy="5" r="4" fill="${H}" stroke="${I}" stroke-width="2.4"/>`,gap:'M-34 46C-34 16-16 4 0 4C18 4 34 18 34 46Q56 49 57 58Q30 63-4 57Q-30 55-35 46Z'},
+ bag:{n:'가방',hang:1,h:124,box:[-48,-4,96,134],
+  art:`<path d="M-18 52C-18-4 18-4 18 52" fill="none" stroke="${I}" stroke-width="9"/><path d="M-18 52C-18-4 18-4 18 52" fill="none" stroke="${H}" stroke-width="4"/>`+P('M-38 48H38L42 122H-42Z',K)+P('M-16 74H16V98H-16Z',T),gap:'M-38 48H-21C-18-6 18-6 21 48H38L42 122H-42Z'},
+ tag:{n:'',hang:1,h:112,box:[-42,-4,84,122],
+  art:L('M0 0V34',3)+P('M-34 46L-16 24H16L34 46V112H-34Z',K)+`<circle cx="0" cy="36" r="5" fill="#f6f4ee" stroke="${I}" stroke-width="3"/>`,gap:'M-34 46L-16 24H16L34 46V112H-34Z'}
+};
+/* 이름을 쓰면 맞는 그림을 찾는다. 위에 있는 것이 먼저다. */
+const WORDS=[['umbrella',/우산|양산|우비/],['bag',/가방|에코백|백팩|장바구니|쇼핑백|크로스백/],['shoes',/신발|실내화|운동화|구두|슬리퍼|체육화/],['pencase',/필통|볼펜|연필|펜슬|^펜$|샤프/],['book',/책|공책|교재|다이어리|수첩|문제집/],['laptop',/노트북|맥북|태블릿|아이패드|패드/],['card',/카드|학생증|신분증|사원증|출입증|면허증|여권/],['battery',/배터리/],['cable',/충전|케이블|어댑터|멀티탭/],['earbuds',/이어폰|에어팟|버즈|헤드폰|헤드셋/],['phone',/휴대폰|핸드폰|스마트폰|아이폰|갤럭시/],['tumbler',/텀블러|물병|물통|보온병|컵|커피/],['lunch',/도시락|반찬/],['gloves',/장갑/],['scarf',/목도리|머플러|스카프/],['hat',/모자|볼캡|비니/],['glasses',/안경|선글라스|렌즈/],['mask',/마스크/],['cream',/선크림|크림|로션|선스틱|치약/],['lipbalm',/립/],['pills',/^약|약$|약통|영양제|비타민|유산균/],['wallet',/지갑/],['keys',/열쇠|차키|집키|^키$/]];
+const guess=n=>{n=n.replace(/\s/g,'');return WORDS.find(w=>w[1].test(n))?.[0]||'tag'};
+/* 사진으로 넣은 물건은 k가 'p숫자'다. 윤곽선 점은 0~1로 저장해 두고 크기에 맞춰 그린다. */
+function A(k){
+  const p=st?.pics?.[k];if(!p)return ART[k]||ART.tag;
+  const f=p.hang?Math.min(120/p.w,150/p.h):Math.min(96/p.w,90/p.h),w=p.w*f,h=p.h*f,x=-w/2,y=p.hang?18:-h;
+  return{n:'',hang:p.hang,h:p.hang?h+18:h,w,box:[x-5,(p.hang?0:y)-5,w+10,(p.hang?h+18:h)+10],
+    art:(p.hang?L('M0 0V26',3):'')+`<image href="${p.src}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,
+    gap:p.pts.map(c=>c.map((v,i)=>i%2?(y+v*h).toFixed(1):(i?'L':'M')+(x+v*w).toFixed(1)).join(' ')+'Z').join('')}}
+const thumb=(k,w,h)=>{const a=A(k);return`<svg viewBox="${a.box.join(' ')}" ${w?`width="${w}" height="${h}"`:''} aria-hidden="true"><g transform="rotate(${a.rot||0})">${a.art}</g></svg>`};
+const WHEN={always:'매일',rain:'비 올 때',dry:'건조할 때',cold:'추울 때',late:'늦게 올 때'};
+const NUM=['','한','두','세','네','다섯','여섯','일곱','여덟'];
+const cnt=n=>(NUM[n]||n)+' 개';
+
+/* 상태: 새벽 4시까지는 전날로 친다 */
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),now=()=>new Date(Date.now()-4*36e5);
+let st,tab='today',view,sel=null;
+const save=()=>{try{localStorage.setItem('deullak',JSON.stringify(st))}catch{}};
+function fresh(){
+  const rec={},t=now(),lost={7:'battery',31:'umbrella',38:'gloves',44:'umbrella',49:'battery',57:'umbrella'};
+  for(let i=1;i<=60;i++){if(i%17===0)continue;const d=new Date(t);d.setDate(d.getDate()-i);const ks=i%3?['lipbalm','battery']:['umbrella','lipbalm','battery'];if(lost[i]&&!ks.includes(lost[i]))ks.push(lost[i]);const it=k=>({n:ART[k].n,k});rec[key(d)]={items:ks.map(it),lost:lost[i]?[it(lost[i])]:[],where:lost[i]?['카페','카페','지하철'][i%3]:'',demo:1}}
+  return{things:[{id:1,n:'우산',k:'umbrella',w:'rain'},{id:2,n:'립밤',k:'lipbalm',w:'dry'},{id:3,n:'보조배터리',k:'battery',w:'late'},{id:4,n:'장갑',k:'gloves',w:'cold'}],next:5,cond:{rain:'18',dry:true,cold:false,home:'22:00'},rec,day:null}}
+const hr=h=>{h=+h;const a=h<5||h>=21?'밤':h<12?'아침':h<18?'낮':'저녁';return a+' '+((h%12)||12)+'시'};
+const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,late:+st.cond.home.slice(0,2)>=21||+st.cond.home.slice(0,2)<5})[t.w];
+const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+' 비',dry:'건조함',cold:'추움',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
+const pickToday=()=>st.things.filter(need).slice(0,7).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
+function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],where:'',tout:0,tback:0,seen:{},trail:[]};save()}
+/* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
+function check(){const k=key(now());if(!st.day||(st.day.date!==k&&!['away','back'].includes(st.day.ph))){newDay();return true}}
+
+/* 선반 */
+const wood=n=>{let s=`<path d="M84 548H606V664L618 672V600L606 548Z" fill="#e2dfd3"/>`+P('M84 540H588V600H84Z',K)+`<path d="M130 562q40-8 84 0M300 556q60 8 120 0M470 566q40-6 80 0" fill="none" stroke="#d3ab7c" stroke-width="2"/>`;
+  for(let i=1;i<n;i++){const x=98+476/n*i;s+=P(`M${x-7} 544L${x+7} 534V600H${x-7}Z`,'#f1dab8')}
+  s+=P('M84 618H588V664H84Z','#e4c498')+`<path d="M130 646q70-8 150 0M360 640q80 8 170 0" fill="none" stroke="#cfa676" stroke-width="2"/>`+P('M80 598H592V618H80Z','#f1dab8');
+  for(const x of[151,245,337,428,522])s+=P(`M${x-5} 634Q${x} 628 ${x+5} 634V648H${x-5}Z`,'#d9b88b');
+  return s+P('M69 548L98 534V678H84L69 626Z','#f1dab8')+P('M603 548L574 534V678H588L603 626Z','#f1dab8')};
+function build(){
+  const D=st.day,edit=D.ph==='out',flat=D.items.filter(t=>!A(t.k).hang),hang=D.items.filter(t=>A(t.k).hang).sort((a,b)=>(b.k==='umbrella')-(a.k==='umbrella'));
+  const n=Math.max(1,flat.length+(edit?1:0)),sw=476/n,tight=sw<150;let s=wood(n);
+  const one=(t,x,y,lab,hit,z=1)=>{const a=A(t.k);return`<g class="it" tabindex="0" role="button" data-id="${t.id}"><rect class="hit" x="${hit[0]}" y="${hit[1]}" width="${hit[2]}" height="${hit[3]}" rx="12" fill="transparent"/><g transform="translate(${x} ${y}) scale(${z})"><g class="gap"><path d="${a.gap}"/></g><g class="art">${a.art}${t.k==='tag'?`<text x="0" y="86" text-anchor="middle" font-size="25" font-weight="800">${esc([...t.n].slice(0,2).join(''))}</text>`:''}</g></g>${lab}</g>`};
+  const txt=(x,y,t,an)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="28" font-weight="800">${esc(t.n.length>7?t.n.slice(0,6)+'…':t.n)}</text><text class="why" x="${x}" y="${y+29}" text-anchor="${an}" font-size="24">${esc(t.y)}</text>`;
+  flat.forEach((t,i)=>{const x=98+sw*(i+.5),y0=tight&&i%2===0?404:470,a=A(t.k),z=Math.min(1,(sw-8)/a.box[2]),top=600-a.h*z;s+=one(t,x,600,txt(x,y0,t,'middle')+`<path class="lead" d="M${x} ${y0+39}V${Math.max(y0+41,top-4)}" stroke="${I}" stroke-width="2.4"/>`,[x-sw/2+4,y0-28,sw-8,600-y0+26],z)});
+  if(edit){const w=Math.min(104,sw-22),x=98+sw*(flat.length+.5);s+=`<g class="it" id="plus" tabindex="0" role="button" aria-label="오늘 물건 더하기"><rect class="hit" x="${x-w/2}" y="452" width="${w}" height="136" rx="10" fill="#f6f4ee" stroke="${I}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${x-19} 520h38M${x} 501v38" stroke="${H}" stroke-width="5" stroke-linecap="round"/></g>`}
+  const um=hang[0]?.k==='umbrella',hn=hang.length-(um?1:0),many=hn>(um?2:3),hx=um?[245,...(many?[0,1,2,3,4,5].map(i=>372+i*184/(hn-1)):[404,540])]:many?[0,1,2,3,4,5,6].map(i=>130+i*412/(hn-1)):[170,337,504];
+  let ly=0;hang.forEach((t,i)=>{const x=hx[i],y=648,a=A(t.k);let dn=0;if(many&&t.k!=='umbrella'){if(ly&&Math.abs(a.h-ly)<58)dn=ly+62-a.h;ly=a.h+dn}
+    s+=t.k==='umbrella'?one(t,x,y,`<path class="lead" d="M206 960H254" stroke="${I}" stroke-width="2.4"/>`+txt(264,963,t,'start'),[158,634,130,450])
+     :one(t,x,y,txt(x,y+a.h+36+dn,t,'middle'),[x-(many?40:62),634,many?80:124,a.h+92+dn])});
+  $('shelf').innerHTML=s;paint()}
+function paint(){
+  const D=st.day,n=D.items.length,r=n-D.off.length,back=D.ph==='back';
+  for(const g of $('shelf').querySelectorAll('[data-id]')){const id=+g.dataset.id,t=D.items.find(x=>x.id===id),has=D.off.includes(id);
+    /* off: 나갈 때는 챙긴 것, 돌아올 때는 아직 없는 것 */
+    const gone=D.ph==='out'?has:D.ph==='away'?true:D.ph==='back'?!has:!has;
+    g.classList.toggle('off',gone);g.classList.toggle('miss',gone&&(D.ph==='done'||back&&(D.off.length>0||n===1)));g.classList.toggle('lock',D.ph==='away'||D.ph==='done');
+    g.setAttribute('aria-pressed',!gone);g.setAttribute('aria-label',t.n+', '+t.y+(gone?', 선반에 없음':', 선반에 있음'))}
+  const [y,m,d]=D.date.split('-').map(Number);$('date').textContent=`${m}월 ${d}일 ${'일월화수목금토'[new Date(y,m-1,d).getDay()]}요일`;
+  let t,h='',b;const btn=(id,x,on)=>`<button class="b${on?' on':''}" id="${id}">${x}</button>`,miss=r===1?'하나가 비었어요':(NUM[r]||r)+' 개가 비었어요';
+  if(D.ph==='out'){t=!n?'오늘은 빈손':!D.off.length?'오늘은 '+cnt(n):r?cnt(r)+' 남았어요':'다 챙겼네요';h=n?(!D.off.length&&habit(D))||'챙긴 물건을 누르면 선반에서 빠집니다.':'더하기를 눌러 물건을 올려 보세요.';b=n?btn('b-go',r?'다 챙겼어요':'나가기',1):''}
+  if(D.ph==='away'){const l=Math.max(0,...Object.values(D.seen||{}));t=cnt(n)+' 들고 나갔어요';h=l?tf(l)+'에 다 있는 것을 확인했습니다.':'자리에서 일어날 때마다 눌러 두면 찾기 쉬워집니다.';b=btn('b-seen','지금 다 있어요')+btn('b-back','돌아왔어요',1)}
+  if(back){if(D.off.length||n===1){t=n===1&&!D.off.length?'가져왔나요?':miss;h='';b=btn('b-lost','두고 왔어요')+btn('b-all','찾았어요',1)}else{t='다 가져왔나요?';h='가져온 물건을 누르면 선반에 돌아옵니다.';b=btn('b-all','다 있어요',1)}}
+  if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?(D.where?D.where+'에 둔 것으로 적었습니다.':'찾기 카드에 시간과 지나온 곳을 모아 두었습니다.'):'오늘 기록에 남겼습니다.';b=btn('b-re','다시 하기')+(r?btn('b-card','찾기 카드',1):'')}
+  $('title').textContent=t;$('btns').innerHTML=b;
+  $('hint').textContent=h;live()}
+function finish(){const D=st.day;D.ph='done';const sh=t=>({n:t.n,k:t.k});st.rec[D.date]={items:D.items.map(sh),lost:D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),where:D.where,tout:D.tout,tback:D.tback,trail:D.trail||[],sim:D.sim};save();paint()}
+$('btns').onclick=e=>{const D=st.day,id=e.target.id;
+  if(id==='b-go'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track()}
+  if(id==='b-seen'){for(const t of D.items)D.seen[t.id]=tnow();if(st.trk.on&&!D.sim)point(true);save();paint()}
+  if(id==='b-card')card(D.date)
+  if(id==='b-back'){if(playing)return;if(st.trk.on&&!D.sim)point(true);D.ph='back';D.tback=tnow();D.off=[];save();build();track()}
+  if(id==='b-all'){D.off=D.items.map(t=>t.id);finish()}
+  if(id==='b-lost')where();
+  if(id==='b-re'){delete st.rec[D.date];newDay();build()}};
+function tapItem(e){const g=e.target.closest('.it');if(!g)return;const D=st.day;if(g.id==='plus')return choose(true);
+  if(D.ph!=='out'&&D.ph!=='back')return;const id=+g.dataset.id,i=D.off.indexOf(id);i<0?D.off.push(id):D.off.splice(i,1);
+  if(D.ph==='back'&&D.off.length===D.items.length)return finish();save();paint()}
+$('shelf').onclick=tapItem;$('shelf').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapItem(e)}};
+
+/* 아래에서 올라오는 창 */
+const sheet=$('sheet');sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
+function where(){
+  const D=st.day,miss=D.items.filter(t=>!D.off.includes(t.id)),from=Math.min(...miss.map(t=>D.seen?.[t.id]||D.tout)),c=cands(D.trail||[],from,D.tback);
+  sheet.innerHTML=`<h2>어디에 두고 왔을까요?</h2>${c.length?`<p class="sub">${tf(from)}까지는 있었습니다. 그 뒤에 지나온 곳입니다.</p><div class="cand">${c.map((x,i)=>`<button data-w="${esc(x.n)}"><b>${esc(x.n)}</b><span>${esc(x.y)}</span></button>`).join('')}</div><h2 class="sm">다른 곳</h2>`:''}<div class="pickg txt">${['지하철','버스','택시','학교','회사','카페','식당','친구 집','모르겠어요'].filter(w=>!c.some(x=>x.n===w)).map(w=>`<button data-w="${w}">${w}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
+  sheet.onclick=e=>{const b=e.target.closest('[data-w]');if(b){D.where=b.dataset.w==='모르겠어요'?'':b.dataset.w;sheet.close();finish();card(D.date)}else if(e.target===sheet||e.target.closest('[data-c]'))sheet.close()};sheet.showModal();sheet.scrollTop=0}
+
+/* 시각 */
+const tf=t=>{const d=new Date(t),h=d.getHours();return hr(h).replace('시','')+':'+pad(d.getMinutes())},dur=ms=>{const m=Math.round(ms/6e4),h=m/60|0;return(h?h+'시간 ':'')+(m%60||!h?m%60+'분':'')};
+const tnow=()=>st.day.sim&&st.day.trail.length?st.day.trail.at(-1)[0]:Date.now();
+const md=k=>{const[,m,d]=k.split('-');return+m+'월 '+ +d+'일'};
+
+/* 위치 기록: [시각, 위도, 경도, 오차m]. 켰을 때만, 정한 간격마다 한 점. 이 기기에만 둔다. */
+let tick=null,geo='',busy=false,playing=null;
+function track(){clearInterval(tick);tick=null;geo='';const D=st.day;if(st.trk.on&&D.ph==='away'&&!D.sim){tick=setInterval(()=>point(),10000);point()}live()}
+function point(force){
+  const D=st.day,l=D.trail.at(-1);if(busy||(!force&&l&&Date.now()-l[0]<st.trk.gap*6e4-3000))return;
+  if(!navigator.geolocation){geo='no';return live()}busy=true;
+  navigator.geolocation.getCurrentPosition(p=>{busy=false;geo='';if(D!==st.day)return;D.trail.push([Date.now(),+p.coords.latitude.toFixed(5),+p.coords.longitude.toFixed(5),Math.round(p.coords.accuracy)]);save();live()},
+    e=>{busy=false;geo=e.code===1?'no':'wait';live()},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
+function live(){
+  const D=st.day,b=$('live'),n=D.trail?.length||0;b.hidden=D.ph!=='away'&&!(n&&(D.ph==='back'||D.ph==='done'));if(b.hidden)return;
+  const gap=st.trk.gap+'분마다',row=(on,x,a)=>`<i class="${on?'':'no'}"></i><span>${x}</span><b>${a}</b>`;
+  b.innerHTML=D.sim?row(playing,`예시 길, ${gap} 기록 ${n}개`,'지나온 길'):D.ph!=='away'?row(0,`위치 기록 ${n}개`,'지나온 길')
+   :!st.trk.on?row(0,'지나온 길을 기록하면 찾기 쉬워집니다','켜기')
+   :geo==='no'?row(0,'이 화면에서는 위치를 쓸 수 없습니다','예시로 보기')
+   :geo==='wait'?row(0,'위치를 찾는 중입니다. 창가나 밖에서 더 잘 됩니다',n?'지나온 길':'')
+   :row(1,n?`${gap} 기록 중. 마지막 ${tf(D.trail.at(-1)[0])}`:'첫 위치를 찾는 중입니다',n?'지나온 길':'')}
+$('live').onclick=()=>{const D=st.day;if(D.trail?.length)return road(D);if(!st.trk.on){st.trk.on=true;save();return track()}if(geo==='no')simulate()};
+
+const far=(a,b)=>{const k=Math.PI/180,x=(b[2]-a[2])*k*Math.cos((a[1]+b[1])/2*k),y=(b[1]-a[1])*k;return Math.hypot(x,y)*6371000};
+/* 점을 머문 곳과 이동으로 나눈다 */
+function parts(tr){
+  const o=[];let i=0;const nm=(a,b)=>st.places.find(p=>far([0,p.lat,p.lng],[0,a,b])<130)?.n;
+  while(i<tr.length){let j=i,la=tr[i][1],ln=tr[i][2],c=1;while(j+1<tr.length&&far([0,la,ln],tr[j+1])<Math.max(90,Math.min(200,tr[j+1][3]||0))){j++;la=(la*c+tr[j][1])/(c+1);ln=(ln*c+tr[j][2])/(c+1);c++}
+    const t0=tr[i][0],t1=tr[j][0];
+    if(i===0||j>i&&t1-t0>=8*6e4||j===tr.length-1){o.push({stay:1,t0,t1,la,ln,n:nm(la,ln)||(i===0?'나선 곳':''),first:i===0});i=j+1}
+    else{const l=o.at(-1);if(l&&!l.stay){l.t1=t1;l.b=j}else o.push({t0,t1,a:i,b:j});i=j+1}}
+  let c=0;for(const[x,q]of o.entries()){if(q.stay){if(!q.n)q.n=o[0]&&x&&far([0,o[0].la,o[0].ln],[0,q.la,q.ln])<150?o[0].n:'머문 곳 '+ ++c;continue}
+    const a=Math.max(0,q.a-1),b=Math.min(tr.length-1,q.b+1);let m=0;for(let z=a;z<b;z++)m+=far(tr[z],tr[z+1]);q.t0=tr[a][0];q.t1=tr[b][0];q.kmh=m/1000/Math.max(.02,(q.t1-q.t0)/36e5);q.km=m/1000;q.a=a;q.b=b;q.n=q.kmh>11?'타고 이동한 구간':'걸은 구간'}
+  return o}
+const lostAt=(n,to)=>{const k=key(new Date(to-4*36e5));return Object.entries(st.rec).filter(([d,r])=>d<k&&r.lost.length&&r.where===n).length};
+/* 두고 왔을 만한 곳: 마지막 확인 뒤에 지나온 곳만. 오래 머문 곳, 탈것, 전에도 두고 온 곳을 앞에 둔다 */
+function cands(tr,from,to){
+  const ps=parts(tr),home=ps[0]?.n;return ps.filter(q=>q.t1>from&&q.t0<to&&!(q.stay&&q.n===home)).map(q=>{const a=Math.max(q.t0,from),d=q.t1-a,h=q.stay?lostAt(q.n,to):0;
+    return{n:q.n,s:h*2+(q.stay?1+Math.min(2,d/36e5):q.kmh>11?1.6:.3),y:`${tf(a)}~${tf(q.t1)}, ${q.stay?dur(d)+' 머묾':'시속 '+Math.round(q.kmh)+'km쯤. '+(q.kmh>11?'지하철이나 버스일 수 있음':dur(d))}${h?`. 전에도 ${h}번 두고 옴`:''}`}})
+    .sort((a,b)=>b.s-a.s).filter((x,i,l)=>l.findIndex(y=>y.n===x.n)===i).slice(0,4)}
+
+/* 지나온 길: 지도 그림이 아니라 실제 좌표만 찍는다 */
+function plot(tr,from){
+  const w=342,h=230,pd=42,la=tr.map(p=>p[1]),ln=tr.map(p=>p[2]),a0=Math.min(...la),a1=Math.max(...la),b0=Math.min(...ln),b1=Math.max(...ln),c=Math.cos((a0+a1)/2*Math.PI/180),u=Math.min((w-pd*2)/Math.max(1e-4,(b1-b0)*c),(h-pd*2)/Math.max(1e-4,a1-a0),45000);
+  const X=q=>w/2+(q-(b0+b1)/2)*c*u,Y=q=>h/2-(q-(a0+a1)/2)*u,ln2=p=>p.map((q,i)=>(i?'L':'M')+X(q[2]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join(''),k=tr.findIndex(p=>p[0]>=from),old=k<0?tr:tr.slice(0,k+1),nw=k<0?[]:tr.slice(Math.max(0,k));
+  const m=111320/u,st1=[50,100,200,500,1000,2000,5000,10000,20000].find(v=>v/m>45)||50000;let seen={},g='';
+  parts(tr).filter(q=>q.stay).forEach((q,i)=>{const x=X(q.ln),y=Y(q.la),hot=q.t1>from&&!q.first,z=seen[q.n];seen[q.n]=1;g+=`<circle cx="${x}" cy="${y}" r="${Math.min(13,6+(q.t1-q.t0)/36e5*1.4)}" fill="${hot?'#f0633e':'#f6f4ee'}" stroke="${I}" stroke-width="2.4"/>`;if(!z){const up=i%2===0;g+=`<text x="${Math.min(w-34,Math.max(34,x))}" y="${y+(up?-18:28)}" text-anchor="middle" font-size="14" font-weight="700" fill="${I}" stroke="#eef0e9" stroke-width="4" paint-order="stroke">${esc(q.n)}</text>`}});
+  return`<svg class="road" viewBox="0 0 ${w} ${h}" role="img" aria-label="지나온 길"><path d="${ln2(old)}" fill="none" stroke="#9fb0a9" stroke-width="3" stroke-linejoin="round"/><path d="${ln2(nw)}" fill="none" stroke="#f0633e" stroke-width="3.6" stroke-linejoin="round"/>${tr.map(p=>`<circle cx="${X(p[2]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.4" fill="${I}"/>`).join('')}${g}<path d="M14 ${h-14}h${(st1/m).toFixed(1)}" stroke="${I}" stroke-width="2.4"/><text x="14" y="${h-20}" font-size="12" fill="${I}">${st1<1000?st1+'m':st1/1000+'km'}</text></svg>`}
+const spot=(n,p)=>`https://map.kakao.com/link/map/${encodeURIComponent(n)},${p[0]},${p[1]}`;
+function road(D){
+  const tr=D.trail,lt=Math.max(D.tout||0,...Object.values(D.seen||{})),ps=parts(tr);
+  sheet.innerHTML=`<h2>지나온 길</h2><p class="sub">${D.sim?'예시로 만든 길입니다. ':''}${st.trk.gap}분마다 한 번씩 찍은 ${tr.length}곳입니다.${lt>D.tout?' 주황색은 마지막 확인 뒤에 지나온 길입니다.':''}</p>${plot(tr,lt>D.tout?lt:Infinity)}
+  <ol class="tl">${ps.map((q,i)=>`<li class="${q.stay?'':'mv'}"><time>${tf(q.t0)}</time><div><b>${esc(q.n)}</b> <span>${dur(q.t1-q.t0)}${q.stay?'':', '+q.km.toFixed(1)+'km'}</span></div>${q.stay?`<button class="lk" data-nm="${i}">이름</button>`:''}</li>`).join('')}</ol>
+  <details><summary>찍힌 시각 모두 보기</summary><ul class="pts">${tr.map(p=>`<li><time>${tf(p[0])}</time><a href="${spot('여기',[p[1],p[2]])}" target="_blank" rel="noopener">${p[1].toFixed(4)}, ${p[2].toFixed(4)}</a><span>오차 ${p[3]}m</span></li>`).join('')}</ul></details><button class="lk" data-c>닫기</button>`;
+  sheet.onclick=e=>{if(e.target===sheet||e.target.closest('[data-c]'))return sheet.close();const b=e.target.closest('[data-nm]');if(!b)return;const q=ps[+b.dataset.nm],li=b.closest('li');
+    li.innerHTML=`<input type="text" id="nn" maxlength="12" aria-label="이곳의 이름" value="${/^(머문|나선) 곳/.test(q.n)?'':esc(q.n)}" placeholder="이곳의 이름"><button class="b on" data-sv>저장</button>`;$('nn').focus();
+    li.querySelector('[data-sv]').onclick=x=>{x.stopPropagation();const v=$('nn').value.trim();if(v){st.places=st.places.filter(p=>far([0,p.lat,p.lng],[0,q.la,q.ln])>=130);st.places.push({n:v,lat:q.la,lng:q.ln});save()}road(D)}};
+  if(!sheet.open)sheet.showModal()}
+
+/* 예시 길: 위치를 못 쓰는 화면에서 하루를 빠르게 돌려 본다 */
+function simulate(){
+  const D=st.day,b=new Date();b.setHours(8,10,0,0);const t0=+b,g=st.trk.gap*6e4,P={집:[37.5563,126.9101],학교:[37.5796,126.9977],카페:[37.5571,126.9780]},K=[[0,'집'],[12,'집'],[48,'학교'],[500,'학교'],[515,'카페'],[610,'카페'],[650,'집'],[660,'집']];
+  st.places=st.places.filter(p=>!p.sim);for(const n in P)st.places.push({n,lat:P[n][0],lng:P[n][1],sim:1});
+  D.sim=1;D.tout=t0;D.trail=[];D.seen={};const at=m=>{let i=0;while(i<K.length-2&&K[i+1][0]<m)i++;const[a,x]=K[i],[c,y]=K[i+1],f=Math.min(1,(m-a)/(c-a)),j=()=>(Math.random()-.5)*.0003;return[+(P[x][0]+(P[y][0]-P[x][0])*f+(x!==y?Math.sin(f*Math.PI)*.004:0)+j()).toFixed(5),+(P[x][1]+(P[y][1]-P[x][1])*f+j()).toFixed(5)]};
+  let m=0;const end=660;$('hint').textContent='';playing=setInterval(()=>{if(m>end){clearInterval(playing);playing=null;save();paint();return}
+    const q=at(m);D.trail.push([t0+m*6e4,...q,12]);if(m>=490&&!Object.keys(D.seen).length)for(const t of D.items)D.seen[t.id]=t0+m*6e4;m+=st.trk.gap;live();$('hint').textContent=tf(D.trail.at(-1)[0])+(Object.keys(D.seen).length?'. 학교를 나서며 “지금 다 있어요”를 눌렀습니다.':'')},Math.max(20,5000/(end/st.trk.gap)))}
+
+/* 찾기 카드 */
+function card(k){
+  const R=st.rec[k];if(!R?.lost.length)return;const to=R.tback||0,from=Math.min(...R.lost.map(i=>i.seen||R.tout||0)),c=to&&R.trail?.length?cands(R.trail,from,to):[],names=R.lost.map(i=>i.n).join(', '),one=R.lost[0],th=st.things.find(t=>t.id===one.id);
+  sheet.innerHTML=`<div class="fc"><div class="pic">${R.lost.slice(0,3).map(i=>thumb(i.k)).join('')}</div><h2>${esc(names)}, 찾고 있어요</h2><p class="sub">${md(k)}${R.sim?', 예시 길로 만든 카드입니다':''}</p>
+   ${to?`<div class="win"><div><time>${tf(from)}</time><b>있었음</b></div><i></i><div class="no"><time>${tf(to)}</time><b>없음</b></div></div><p class="mid">이 ${dur(to-from)} 사이에 두고 왔습니다</p>`:''}
+   ${R.where?`<p class="at"><span>둔 것 같은 곳</span><b>${esc(R.where)}</b></p>`:''}
+   ${c.length?`<p class="lb">그사이 지나온 곳</p><ul class="cs">${c.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.y)}</span></li>`).join('')}</ul>`:''}</div>
+   <label for="memo" class="lb">특징 (색, 상표, 흠집)</label><input type="text" id="memo" maxlength="60" value="${esc(th?.memo||'')}" placeholder="예: 초록색 장우산, 주황 손잡이" style="width:100%">
+   <div class="two"><button class="b" data-cp>신고 글 복사</button><a class="b on" href="https://www.lost112.go.kr" target="_blank" rel="noopener">유실물 사이트 열기</a></div><p class="sub" id="cpm" role="status"></p>
+   <div class="two"><button class="b" data-fd>${R.found?'아직 못 찾았어요':'물건을 찾았어요'}</button></div><button class="lk" data-c>닫기</button>`;
+  $('memo').oninput=e=>{if(th){th.memo=e.target.value;save()}};
+  const text=()=>[`찾는 물건: ${names}`,$('memo').value.trim()&&`특징: ${$('memo').value.trim()}`,to&&`마지막으로 확인한 때: ${md(k)} ${tf(from)}`,to&&`없는 것을 안 때: ${md(k)} ${tf(to)}`,R.where&&`둔 것 같은 곳: ${R.where}`,c.length&&'그사이 지나온 곳:\n'+c.map(x=>`- ${x.n} (${x.y})`).join('\n')].filter(Boolean).join('\n');
+  sheet.onclick=async e=>{const b=e.target.closest('button');if(e.target===sheet)return sheet.close();if(!b)return;
+    if('cp'in b.dataset){try{await navigator.clipboard.writeText(text());$('cpm').textContent='복사했습니다. 신고하는 곳에 붙여 넣으세요.'}catch{$('cpm').innerHTML='<textarea readonly rows="7" style="width:100%;font:inherit" aria-label="신고 글"></textarea>';$('cpm').firstChild.value=text();$('cpm').firstChild.select()}}
+    else if('fd'in b.dataset){R.found=!R.found;save();if(tab==='log')record();sheet.close()}else if('c'in b.dataset)sheet.close()};
+  if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+
+/* 버릇: 같은 요일에 같은 물건을 두 번 넘게 두고 왔으면 나갈 때 알려 준다 */
+const WD='일월화수목금토',dow=k=>new Date(k+'T12:00').getDay();
+function habit(D){const w=dow(D.date),c={};for(const[k,r]of Object.entries(st.rec))if(k!==D.date&&dow(k)===w)for(const i of r.lost)c[i.n]=(c[i.n]||0)+1;const t=D.items.filter(i=>c[i.n]>1).sort((a,b)=>c[b.n]-c[a.n])[0];return t?`${WD[w]}요일에 ${t.n} 두고 온 적이 ${c[t.n]}번 있어요.`:''}
+
+function choose(today){
+  const have=new Set(today?st.day.items.map(t=>t.id):[]),mine=today?st.things.filter(t=>!have.has(t.id)):[],used=new Set(st.things.map(t=>t.k)),neu=Object.keys(ART).filter(k=>k!=='tag'&&!used.has(k));
+  sheet.innerHTML=`<h2>${today?'오늘 하나 더':'물건 더하기'}</h2>
+  ${mine.length?`<div class="pickg">${mine.map(t=>`<button data-i="${t.id}">${thumb(t.k)}${esc(t.n)}</button>`).join('')}</div>`:''}
+  <div class="newr"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div>
+  <p class="sub" id="pvt" role="status">이름을 쓰면 그림이 바뀝니다. 내 물건을 찍으면 진짜 모습 그대로 놓입니다.</p>
+  <div class="two"><label class="b on">내 물건 찍기<input type="file" id="shot" accept="image/*"></label><button class="b" data-n>그림으로 넣기</button></div>
+  <h2 class="sm">그림에서 고르기</h2><div class="pickg four">${neu.map(k=>`<button data-k="${k}">${thumb(k)}${ART[k].n}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
+  $('nn').oninput=()=>{const v=$('nn').value.trim(),k=guess(v);$('pv').innerHTML=thumb(k);$('pvt').textContent=!v?'이름을 쓰면 그림이 바뀝니다. 내 물건을 찍으면 진짜 모습 그대로 놓입니다.':k==='tag'?'맞는 그림이 아직 없습니다. 찍으면 진짜 모습으로 놓입니다.':'이 그림으로 놓입니다. 내 것과 똑같이 하려면 찍어 주세요.'};
+  $('shot').onchange=e=>photo(e.target.files[0],{n:$('nn').value.trim(),today});
+  sheet.onclick=e=>{const b=e.target.closest('button');if(e.target===sheet)return sheet.close();if(!b)return;
+    if(b.dataset.i)put(st.things.find(t=>t.id===+b.dataset.i),today);else if(b.dataset.k)make(ART[b.dataset.k].n,b.dataset.k,today);
+    else if('n'in b.dataset){const v=$('nn').value.trim();v?make(v,guess(v),today):$('nn').focus()}else sheet.close()};
+  if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+function put(t,today){if(today){const D=st.day;if(D.items.length<7)D.items.push({id:t.id,n:t.n,k:t.k,y:need(t)?why(t):'오늘만'})}else resync();save();build();things();sheet.close()}
+function make(n,k,today){const t={id:st.next++,n,k,w:'always'};st.things.push(t);put(t,today)}
+
+/* 사진에서 물건만 오려 내기. 모두 이 기기 안에서 한다. */
+let net=null;const bytes=[14848852,4574861];
+async function grab(u,off,on){const r=await fetch(u);if(!r.ok)throw Error(u);const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;on((off+n)/(bytes[0]+bytes[1]))}const o=new Uint8Array(n);let i=0;for(const c of a){o.set(c,i);i+=c.length}return o}
+async function engine(on){
+  if(net)return net;
+  if(!self.ort)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='cut/ort.wasm.min.js';e.onload=ok;e.onerror=no;document.body.append(e)});
+  const w=await grab('cut/ort-wasm-simd-threaded.wasm',0,on),m=await grab('cut/u2netp.onnx',bytes[0],on);
+  ort.env.wasm.numThreads=1;ort.env.wasm.wasmBinary=w.buffer;ort.env.wasm.wasmPaths={mjs:new URL('cut/ort-wasm-simd-threaded.mjs',document.baseURI).href};
+  return net=await ort.InferenceSession.create(m,{executionProviders:['wasm']})}
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+async function open(f){const i=new Image(),u=URL.createObjectURL(f);i.src=u;await i.decode();const q=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=canvas(Math.round(i.naturalWidth*q),Math.round(i.naturalHeight*q));c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);return c}
+const N=320;
+async function mask(c,on){
+  const s=await engine(on),t=canvas(N,N),x=t.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,N,N);const d=x.getImageData(0,0,N,N).data,f=new Float32Array(3*N*N);
+  let mx=1;for(let i=0;i<d.length;i++)if(i%4<3&&d[i]>mx)mx=d[i];
+  for(let i=0;i<N*N;i++)for(let k=0;k<3;k++)f[k*N*N+i]=(d[i*4+k]/mx-[.485,.456,.406][k])/[.229,.224,.225][k];
+  const o=(await s.run({[s.inputNames[0]]:new ort.Tensor('float32',f,[1,3,N,N])}))[s.outputNames[0]].data;
+  let a=1e9,b=-1e9;for(let i=0;i<N*N;i++){if(o[i]<a)a=o[i];if(o[i]>b)b=o[i]}
+  const m=new Float32Array(N*N);if(b>.4)for(let i=0;i<N*N;i++)m[i]=(o[i]-a)/(b-a);return m}
+/* 큰 덩어리만 남기고(가장 큰 것의 15% 이상) 테두리를 따라 점을 뽑는다 */
+function blobs(m){
+  const id=new Int16Array(N*N),L=[];for(let i=0;i<N*N;i++)if(m[i]>.5&&!id[i]){const q=[i],n=L.length+1;id[i]=n;let c=0;while(q.length){const p=q.pop();c++;const x=p%N;for(const z of[x?p-1:-1,x<N-1?p+1:-1,p-N,p+N])if(z>=0&&z<N*N&&!id[z]&&m[z]>.5){id[z]=n;q.push(z)}}L.push({n,c,first:i})}
+  const big=Math.max(0,...L.map(b=>b.c));if(big<N*N*.004)return null;
+  const keep=L.filter(b=>b.c>=big*.15),on=new Set(keep.map(b=>b.n)),dir=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+  for(let i=0;i<N*N;i++)if(id[i]&&!on.has(id[i]))m[i]=0;
+  const paths=keep.map(b=>{const at=(x,y)=>x>=0&&y>=0&&x<N&&y<N&&id[y*N+x]===b.n;let x=b.first%N,y=b.first/N|0,d=7,o=[];const sx=x,sy=y;
+    for(let g=0;g<6000;g++){o.push([x,y]);let k=0;for(;k<8;k++){const e=(d+6+k)%8,[u,v]=dir[e];if(at(x+u,y+v)){x+=u;y+=v;d=e;break}}if(k===8||(x===sx&&y===sy&&o.length>2))break}
+    const st=Math.max(2,Math.round(o.length/70)),p=[];for(let i=0;i<o.length;i+=st){let u=0,v=0;for(let k=-2;k<=2;k++){const z=o[(i+k*2+o.length*2)%o.length];u+=z[0];v+=z[1]}p.push([u/5+.5,v/5+.5])}return p});
+  return paths}
+function sticker(c,m,paths){
+  let x0=N,y0=N,x1=0,y1=0;for(let i=0;i<N*N;i++)if(m[i]>.4){const x=i%N,y=i/N|0;x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1)}
+  const fx=c.width/N,fy=c.height/N,w=(x1-x0)*fx,h=(y1-y0)*fy,q=250/Math.max(w,h),R=5,W2=Math.round(w*q)+R*2,H2=Math.round(h*q)+R*2;
+  const mc=canvas(N,N),mx=mc.getContext('2d'),im=mx.createImageData(N,N);for(let i=0;i<N*N;i++)im.data[i*4+3]=Math.max(0,Math.min(1,(m[i]-.32)/.36))*255;mx.putImageData(im,0,0);
+  const lay=(src,full)=>{const o=canvas(W2,H2),g=o.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,...(full?[x0*fx,y0*fy,w,h]:[x0,y0,x1-x0,y1-y0]),R,R,W2-R*2,H2-R*2);return o};
+  const sh=lay(mc),ink=canvas(W2,H2),ig=ink.getContext('2d');ig.drawImage(sh,0,0);ig.globalCompositeOperation='source-in';ig.fillStyle=I;ig.fillRect(0,0,W2,H2);
+  const ph=lay(c,1),pg=ph.getContext('2d');pg.globalCompositeOperation='destination-in';pg.drawImage(sh,0,0);
+  const out=canvas(W2,H2),og=out.getContext('2d');for(let a=0;a<24;a++)og.drawImage(ink,Math.cos(a*Math.PI/12)*4,Math.sin(a*Math.PI/12)*4);og.drawImage(ph,0,0);
+  return{src:out.toDataURL('image/webp',.86),w:W2,h:H2,hang:h>w*1.7?1:0,pts:paths.map(p=>p.flatMap(([x,y])=>[+(((x-x0)*fx*q+R)/W2).toFixed(3),+(((y-y0)*fy*q+R)/H2).toFixed(3)]))}}
+/* 물건을 못 찾았을 때: 사진을 네모 그대로 쓴다 */
+const whole=c=>{const m=new Float32Array(N*N).fill(1);return sticker(c,m,[[[0,0],[N,0],[N,N],[0,N]]])};
+
+async function photo(f,o){
+  if(!f)return;const say=(h,t,p)=>{sheet.innerHTML=`<h2>${h}</h2><p class="sub" role="status">${t}</p>${p==null?'':`<div class="prog"><i style="width:${p}%"></i></div>`}<button class="lk" data-c>그만두기</button>`};
+  let live=true;sheet.onclick=e=>{if(e.target===sheet||e.target.closest('[data-c]')){live=false;sheet.close()}};if(!sheet.open)sheet.showModal();
+  say('물건만 오려 내는 중','사진을 여는 중입니다.');let c;
+  try{c=await open(f)}catch{return say('사진을 열지 못했습니다','JPG나 PNG 사진으로 다시 해 주세요.')}
+  let p=null,bad='';
+  try{let last=-1;const m=await mask(c,v=>{const n=Math.round(v*100);if(live&&n!==last){last=n;say('물건만 오려 내는 중','처음 한 번만 필요한 파일을 받습니다. 다음부터는 바로 됩니다.',n)}});if(live)say('물건만 오려 내는 중','거의 다 됐습니다.');const b=blobs(m);if(b)p=sticker(c,m,b);else bad='물건을 찾지 못해 사진 전체를 넣었습니다. 단색 바닥에 놓고 찍으면 잘 됩니다.'}
+  catch(e){console.warn(e);bad='이 기기에서는 배경을 지우지 못해 사진 전체를 넣었습니다.'}
+  if(!live)return;p??=whole(c);const id='p'+st.next++;st.pics[id]=p;
+  const pre=()=>$('big').innerHTML=thumb(id);
+  sheet.innerHTML=`<h2>이 모습으로 놓을까요?</h2><div id="big"></div>${bad?`<p class="sub">${bad}</p>`:''}
+   <div class="two seg"><button class="b" data-h="0">선반에 놓기</button><button class="b" data-h="1">고리에 걸기</button></div>
+   ${o.id?'':`<div class="newr"><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div>`}
+   <div class="two"><label class="b">다시 찍기<input type="file" id="shot" accept="image/*"></label><button class="b on" data-ok>이대로 놓기</button></div><button class="lk" data-c>그만두기</button>`;
+  const seg=()=>sheet.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('pick',+b.dataset.h===(p.hang?1:0)));seg();pre();if(!o.id)$('nn').value=o.n||'';
+  const drop=()=>{delete st.pics[id]};
+  $('shot').onchange=e=>{const v=o.id?'':$('nn').value.trim();drop();photo(e.target.files[0],{...o,n:v})};
+  sheet.onclick=e=>{const b=e.target.closest('button');if(e.target===sheet||b&&'c'in b.dataset){drop();return sheet.close()}if(!b)return;
+    if(b.dataset.h){p.hang=+b.dataset.h;seg();pre()}
+    if('ok'in b.dataset){if(o.id){const t=st.things.find(x=>x.id===o.id);t.k=id;for(const q of st.day.items)if(q.id===o.id)q.k=id;save();build();things();sheet.close()}
+      else{const n=$('nn').value.trim();if(!n)return $('nn').focus();make(n,id,o.today)}}}}
+/* 아직 나가기 전이면 바뀐 설정을 오늘 선반에 바로 반영 */
+function resync(){const D=st.day;if(D.ph!=='out')return;D.items=pickToday();D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
+
+function things(){$('things').innerHTML=st.things.map(t=>`<li><label class="chg" title="사진으로 바꾸기">${thumb(t.k)}<input type="file" accept="image/*" data-p="${t.id}" aria-label="${esc(t.n)} 사진으로 바꾸기"></label><b>${esc(t.n)}</b><select id="w${t.id}" data-w="${t.id}" aria-label="${esc(t.n)} 챙길 때">${Object.entries(WHEN).map(([k,v])=>`<option value="${k}"${k===t.w?' selected':''}>${v}</option>`).join('')}</select><button class="x" data-x="${t.id}" aria-label="${esc(t.n)} 지우기">×</button></li>`).join('')||'<li style="display:block;padding:20px 0">아직 물건이 없습니다.</li>';
+  const c=st.cond;$('c-rain').value=c.rain;$('c-dry').checked=c.dry;$('c-cold').checked=c.cold;$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap}
+$('things').onchange=e=>{if(e.target.dataset.p)return photo(e.target.files[0],{id:+e.target.dataset.p});const t=st.things.find(x=>x.id===+e.target.dataset.w);t.w=e.target.value;resync();save()};
+$('things').onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;st.things=st.things.filter(t=>t.id!==+x.dataset.x);resync();save();things()};
+$('addmine').onclick=()=>choose(false);
+$('g-on').onchange=e=>{st.trk.on=e.target.checked;save();track()};$('g-gap').onchange=e=>{st.trk.gap=+e.target.value;save();track()};
+$('g-del').onclick=e=>{for(const k in st.rec)delete st.rec[k].trail;st.day.trail=[];st.places=[];save();live();e.target.textContent='지웠습니다'};
+for(const i of['rain','dry','cold','home'])$('c-'+i).onchange=e=>{const v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(i==='home'&&!v)return;st.cond[i]=v;resync();save()};
+
+/* 기록 */
+const mini=h=>h?`<svg viewBox="0 0 54 18"><path d="M3 3H51V9H3ZM11 9V15M43 9V15" fill="none" stroke="${H}" stroke-width="2.4" stroke-dasharray="5 3"/></svg>`:`<svg viewBox="0 0 54 18"><path d="M2 2H52V10H45V17H39V10H15V17H9V10H2Z" fill="${I}"/></svg>`;
+function record(){
+  const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate(),t=now(),pre=y+'-'+pad(m+1)+'-';
+  const lost=Object.entries(st.rec).filter(([k])=>k.startsWith(pre)).reduce((s,[,r])=>s+(r.found?0:r.lost.length),0);
+  $('lt').innerHTML=`${m+1}월,<br><span>잃어버린 것 ${lost}개</span>`;$('nxt').disabled=y===t.getFullYear()&&m===t.getMonth();
+  let s=[...'일월화수목금토'].map(d=>`<span>${d}</span>`).join('');
+  for(let d=1;d<=n;d++){const k=pre+pad(d),r=st.rec[k];s+=`<button data-d="${k}"${r?'':' disabled'}${r?.lost.length&&!r.found?' class="lost"':''} aria-pressed="${sel===k}" aria-label="${m+1}월 ${d}일${r?r.lost.length?', 두고 온 날':', 모두 가져온 날':', 기록 없음'}"${d===1?` style="grid-column-start:${new Date(y,m,1).getDay()+1}"`:''}>${d}${r?mini(r.lost.length&&!r.found):'<svg></svg>'}</button>`}
+  $('cal').innerHTML=s;
+  const r=st.rec[sel];$('dayinfo').textContent=r&&sel.startsWith(pre)?`${+sel.slice(8)}일: ${r.items.map(i=>i.n).join(', ')||'빈손'}. ${r.lost.length?r.lost.map(i=>i.n).join(', ')+(r.found?' 두고 왔다가 찾음':' 두고 옴')+(r.where?' ('+r.where+')':''):'모두 가져옴'}`:'날짜를 누르면 그날 들고 나간 물건이 나옵니다.';
+  $('daycard').hidden=!(r?.lost.length&&sel.startsWith(pre));
+  const wd=Array(7).fill(0),pl={};let tot=0;for(const[k,q]of Object.entries(st.rec))if(q.lost.length){tot++;wd[dow(k)]++;if(q.where)pl[q.where]=(pl[q.where]||0)+1}const mw=Math.max(...wd),mp=Object.entries(pl).sort((a,b)=>b[1]-a[1])[0];
+  $('habits').innerHTML='<h2>언제, 어디서</h2>'+(tot<3?'<p class="sub">세 번 넘게 쌓이면 나옵니다.</p>':`<div class="wk">${wd.map((n,i)=>`<span>${WD[i]}<i class="${n&&n===mw?'h':''}">${n||''}</i></span>`).join('')}</div><p class="sub" id="hp"></p>`);if(tot>=3&&mp)$('hp').textContent=`가장 많이 두고 온 곳은 ${mp[0]}, ${mp[1]}번입니다.`;
+  const c={};for(const q of Object.values(st.rec))for(const i of q.lost)(c[i.n]??={k:i.k,n:i.n,c:0}).c++;
+  const top=Object.values(c).sort((a,b)=>b.c-a.c).slice(0,3);
+  $('often').innerHTML='<h2>자주 두고 오는 물건</h2>'+(top.length?'<div>'+top.map((i,x)=>`<figure>${thumb(i.k,[128,92,74][x],[118,84,68][x])}<b></b> ${i.c}번</figure>`).join('')+'</div>':'<p class="sub">아직 없습니다.</p>');
+  $('often').querySelectorAll('b').forEach((b,i)=>b.textContent=top[i].n);
+  $('demo').hidden=!Object.values(st.rec).some(q=>q.demo)}
+$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;record()}};
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);record()};$('nxt').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);record()};
+$('daycard').onclick=()=>card(sel);
+$('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
+
+function show(t){tab=t;for(const x of['today','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(t==='mine')things();if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
+
+function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(d?.tab||'today');track()}
+self.claude?.hot?.snapshot(()=>({st,tab}));
+self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Background removal (runs on the device)
+- onnxruntime-web 1.31.1, MIT License, Microsoft. https://github.com/microsoft/onnxruntime
+- U^2-Net small model (u2netp.onnx), Apache License 2.0, Xuebin Qin et al. https://github.com/xuebinqin/U-2-Net
+  ONNX file from https://github.com/danielgatis/rembg/releases

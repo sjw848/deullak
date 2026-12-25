@@ -1,0 +1,41 @@
+name: GenRank 답변 받아서 세기
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 일요일에 재고, 결과는 월요일과 화요일 아침(한국 시각)에 받는다
+    - cron: '17 21 * * 0'
+    - cron: '17 21 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genrank
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: genrank-${{ github.run_id }}
+          restore-keys: genrank-
+      - name: 답변 받아서 세기
+        run: node scripts/genrank.mjs
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: .cache
+          key: genrank-${{ github.run_id }}
+      - name: 센 결과 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/genrank.json
+          git diff --cached --quiet || (git commit -m "GenRank.com 새 측정 반영" && git push)
