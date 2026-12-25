@@ -60,6 +60,20 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 </section>
 
 <style>
+#mapv{position:relative;height:100%;overflow:hidden;--mh:236px}#mapv #mv{position:absolute;inset:0;background:#e9ebe4;font:inherit;z-index:0}
+#mapv .mt{padding-left:18px}#mapv .hot2{color:var(--hot)}
+#cross{position:absolute;z-index:2;left:50%;top:calc((100% - var(--mh))/2);width:44px;height:44px;margin:-22px;pointer-events:none;color:var(--hot)}#cross svg{width:44px;height:44px}
+.pr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;border-top:1px solid var(--line);text-align:left}.pr svg{width:44px;height:48px}.pr b{font-size:17px;overflow-wrap:anywhere}.pr span span{display:block;color:var(--mute);font-size:15px}.pr em{font-style:normal;font-weight:800;color:var(--hot);font-size:17px}
+#mapv .mw{padding-bottom:12px}#mapv .two{margin:4px 0 10px}#mapv .two .b{min-height:50px}
+</style>
+<section id="mapv" hidden>
+  <div id="mv"></div><div class="mt"><b>두고 온 곳 지도</b><span id="mvs"></span></div><div class="mc" id="mvc"></div>
+  <div id="cross" hidden><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"><path d="M22 3V15M22 29V41M3 22H15M29 22H41"/><circle cx="22" cy="22" r="3" fill="currentColor"/></svg></div>
+  <div class="mr" id="mvr"></div>
+  <div class="ms"><button class="hd" aria-label="목록 펼치기" aria-expanded="false"></button><div class="mb" id="mvb"></div></div>
+</section>
+
+<style>
 #mine,#log{padding:30px 24px 28px}
 #mine h1,#log h1{font-size:clamp(31px,9vw,40px)}
 .sub{color:var(--mute);margin-top:6px}
@@ -119,7 +133,7 @@ select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--in
 </main>
 
 <style>
-nav.tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--line);padding:0 24px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.tab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--line);padding:0 24px calc(6px + env(safe-area-inset-bottom,0px))}
 nav.tab button{position:relative;height:62px;font-size:17px;color:var(--mute)}
 nav.tab [aria-current]{color:var(--ink);font-weight:800}
 nav.tab [aria-current]::before{content:"";position:absolute;inset:-3px 6px auto;height:5px;border-radius:3px;background:var(--ink)}
@@ -147,10 +161,10 @@ dialog.map{max-height:none;height:100%;margin:0 auto;padding:0;border-radius:0;o
 .mc{position:absolute;z-index:2;left:0;right:0;top:calc(76px + env(safe-area-inset-top,0px));display:flex;gap:8px;overflow-x:auto;padding:2px 12px 8px;scrollbar-width:none}
 .mc button{flex:none;height:44px;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px}.mc .hot{background:#f0633e;color:#fff;font-weight:700;background:#d94c28}
 .mr{position:absolute;z-index:2;right:12px;bottom:calc(var(--mh) + 34px);display:grid;gap:8px}.mr button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}.mr svg{width:24px;height:24px}.mr [aria-pressed=true]{background:var(--ink);color:#fff}
-#mp:has(~.ms [aria-expanded=true])~.mr{display:none}
+#mp:has(~.ms [aria-expanded=true])~.mr,#mv:has(~.ms [aria-expanded=true])~.mr{display:none}
 .ms{position:absolute;z-index:3;left:0;right:0;bottom:0;height:var(--mh);background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -2px 12px rgb(15 76 74/.2);transition:height .28s;display:flex;flex-direction:column}
 .hd{height:30px;flex:none;width:100%;display:grid;place-items:center}.hd::after{content:"";width:42px;height:5px;border-radius:3px;background:#a9b5ae}
-.mb{overflow-y:auto;padding:0 20px 20px;overscroll-behavior:contain}.mw{display:flex;gap:14px;align-items:center}.mw svg{width:58px;height:62px;flex:none}.mw h2{font-size:21px;line-height:1.3}.mw .sub{margin-top:2px;font-size:15px}
+.mb{overflow-y:auto;padding:0 20px 20px;overscroll-behavior:contain}.mw{display:flex;gap:14px;align-items:center}.mw svg{width:58px;height:62px;flex:none}.mw h2,h2.mh{font-size:21px;line-height:1.3}.mw .sub{margin-top:2px;font-size:15px}
 .sl{display:flex;align-items:center;gap:12px;margin:14px 0 6px}.sl input{flex:1;height:44px;accent-color:#d94c28}.sl output{width:8.6em;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
 .pn{position:absolute;transform:translate(-50%,-100%);display:grid;justify-items:center}.pn i{display:grid;place-items:center;width:62px;height:62px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;border:4px solid #f0633e;box-shadow:0 2px 6px rgb(0 0 0/.3)}.pn i svg{transform:rotate(45deg);width:42px;height:46px}.pn b{position:absolute;top:80px;background:#d94c28;color:#fff}
 .pn b,.pl{white-space:nowrap;border-radius:15px;padding:3px 12px;font-size:15px;font-weight:700;box-shadow:0 1px 4px rgb(0 0 0/.3)}.pl{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--ink);border:2px solid var(--ink)}
@@ -167,7 +181,7 @@ a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
 .prog{height:10px;border-radius:5px;background:var(--line);margin:18px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
 .chg{position:relative;cursor:pointer;border-radius:10px}.chg::after{content:"";position:absolute;right:-3px;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 6.5h2l1-1.5h4l1 1.5h2v6.500H4z' fill='none' stroke='%23f6f4ee' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9.500' r='1.700' fill='%23f6f4ee'/%3E%3C/svg%3E") center/18px}
 </style>
-<nav class="tab" aria-label="메뉴"><button data-t="today">오늘</button><button data-t="mine">내 물건</button><button data-t="log">기록</button></nav>
+<nav class="tab" aria-label="메뉴"><button data-t="today">오늘</button><button data-t="mapv">지도</button><button data-t="mine">내 물건</button><button data-t="log">기록</button></nav>
 </div>
 <dialog id="sheet"></dialog>
 
@@ -312,7 +326,7 @@ $('shelf').onclick=tapItem;$('shelf').onkeydown=e=>{if(e.key==='Enter'||e.key===
 const sheet=$('sheet');sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 function where(){
   const D=st.day,miss=D.items.filter(t=>!D.off.includes(t.id)),from=Math.min(...miss.map(t=>D.seen?.[t.id]||D.tout)),c=cands(D.trail||[],from,D.tback);
-  sheet.innerHTML=`<h2>어디에 두고 왔을까요?</h2>${c.length?`<p class="sub">${tf(from)}까지는 있었습니다. 그 뒤에 지나온 곳입니다.</p><div class="cand">${c.map((x,i)=>`<button data-w="${esc(x.n)}"><b>${esc(x.n)}</b><span>${esc(x.y)}</span></button>`).join('')}</div><h2 class="sm">다른 곳</h2>`:''}<div class="pickg txt">${['지하철','버스','택시','학교','회사','카페','식당','친구 집','모르겠어요'].filter(w=>!c.some(x=>x.n===w)).map(w=>`<button data-w="${w}">${w}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
+  sheet.innerHTML=`<h2>어디에 두고 왔을까요?</h2>${c.length?`<p class="sub">${tf(from)}까지는 있었습니다. 그 뒤에 지나온 곳입니다.</p><div class="cand">${c.map((x,i)=>`<button data-w="${esc(x.n)}"><b>${esc(x.n)}</b><span>${esc(x.y)}</span></button>`).join('')}</div><h2 class="sm">다른 곳</h2>`:''}<div class="pickg txt">${[...new Set([...st.places.filter(p=>!p.sim).map(p=>p.n),'지하철','버스','택시','학교','회사','카페','식당','친구 집','모르겠어요'])].filter(w=>!c.some(x=>x.n===w)).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
   sheet.onclick=e=>{const b=e.target.closest('[data-w]');if(b){D.where=b.dataset.w==='모르겠어요'?'':b.dataset.w;sheet.close();finish();card(D.date)}else if(e.target===sheet||e.target.closest('[data-c]'))sheet.close()};sheet.showModal();sheet.scrollTop=0}
 
 /* 소리로 알려 주기: 휴대폰에 든 한국어 목소리를 쓴다. 꺼져 있으면 아무 말도 하지 않는다 */
@@ -369,7 +383,9 @@ function plot(tr,from){
 const spot=(n,p)=>`https://map.kakao.com/link/map/${encodeURIComponent(n)},${p[0]},${p[1]}`;
 /* 지도 화면. 지도 그림은 OpenStreetMap, 움직이는 부분은 Leaflet. 못 받으면 길과 장소만 그린다 */
 let lf,LM;const leaf=()=>lf??=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='map/leaflet.css';const s=document.createElement('script');s.src='map/leaflet.js';s.onload=()=>ok(LM=self.L);s.onerror=()=>{lf=null;no()};document.head.append(c,s)});
-const IC={fit:'M12 3V7M12 17V21M3 12H7M17 12H21M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z',in:'M12 5V19M5 12H19',out:'M5 12H19',say:'M4 9.500V14.500H8L13 19V5L8 9.500ZM16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500'};
+/* 지도 그림. 못 받으면 예시 구역은 저장해 둔 그림으로, 나머지는 안내 글로 */
+const tiles=(m,ex,no)=>LM.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'}).on('tileerror',()=>{if(!ex())return no();if(!m.ex)m.ex=LM.imageOverlay('map/example.jpg',[[37.54001,126.907521],[37.579132,126.953869]],{zIndex:2}).addTo(m)}).addTo(m);
+const IC={here:'M4 11L20 4L13 20L11 13Z',add:'M12 21S5 14 5 9.500A7 7 0 0 1 19 9.500C19 14 12 21 12 21M12 6.500V12.500M9 9.500H15',fit:'M12 3V7M12 17V21M3 12H7M17 12H21M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z',in:'M12 5V19M5 12H19',out:'M5 12H19',say:'M4 9.500V14.500H8L13 19V5L8 9.500ZM16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 function road(D){
   const tr=D.trail,ps=parts(tr),seen=Object.values(D.seen||{}),miss=D.lost||(D.ph==='done'||D.ph==='back'&&D.off.length?D.items.filter(t=>!D.off.includes(t.id)):[]);
@@ -387,8 +403,7 @@ function road(D){
   let m,me;const xy=p=>[p[1],p[2]],at=i=>{const p=tr[i],q=ps.find(q=>p[0]>=q.t0&&p[0]<=q.t1);$('mo').textContent=tf(p[0])+(q?.stay?', '+q.n:'');me?.setLatLng(xy(p))};at(tr.length-1);
   const fit=an=>m.fitBounds(LM.latLngBounds(tr.map(xy)),{paddingTopLeft:[46,150],paddingBottomRight:[70,300],maxZoom:16.5,animate:an}),pin=(q,c,html)=>LM.marker([q.la,q.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html}),zIndexOffset:c,keyboard:false}).addTo(m);
   leaf().then(()=>{if(!$('mp'))return;m=LM.map('mp',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(m);m.setView(xy(tr[0]),15);
-    const miss1=()=>{if(D.sim){if(!m.ex)m.ex=LM.imageOverlay('map/example.jpg',[[37.54001,126.907521],[37.579132,126.953869]],{zIndex:2}).addTo(m)}else{$('mn').hidden=false;$('mn').textContent='지도 그림을 불러오지 못했습니다. 길과 장소만 보입니다.'}};
-    LM.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'}).on('tileerror',miss1).addTo(m);
+    tiles(m,()=>D.sim,()=>{$('mn').hidden=false;$('mn').textContent='지도 그림을 불러오지 못했습니다. 길과 장소만 보입니다.'});
     const k=tr.findIndex(p=>p[0]>=lt),cut=lt>(D.tout||0)&&k>0?k:tr.length-1,line=(p,c,w)=>LM.polyline(p.map(xy),{color:c,weight:w,lineCap:'round',lineJoin:'round',interactive:false}).addTo(m);
     line(tr,'#fff',10);line(tr.slice(0,cut+1),'#3f8580',6);if(cut<tr.length-1)line(tr.slice(cut),'#f0633e',6);
     for(const p of tr)LM.circleMarker(xy(p),{radius:2.4,color:I,weight:0,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(m);
@@ -405,7 +420,55 @@ function road(D){
     else if(d.nm){const q=ps[+d.nm],li=b.closest('li');li.innerHTML=`<input type="text" id="nn" maxlength="12" aria-label="이곳의 이름" value="${/^(머문|나선) 곳/.test(q.n)?'':esc(q.n)}" placeholder="이곳의 이름"><button class="b on" data-sv>저장</button>`;$('nn').focus();
       li.querySelector('[data-sv]').onclick=x=>{x.stopPropagation();const v=$('nn').value.trim();if(v){st.places=st.places.filter(p=>far([0,p.lat,p.lng],[0,q.la,q.ln])>=130);st.places.push({n:v,lat:q.la,lng:q.ln});save()}road(D)}}};
   if(!sheet.open)sheet.showModal()}
-sheet.addEventListener('close',()=>{sheet.className='';self.speechSynthesis?.cancel()});
+sheet.addEventListener('close',()=>{sheet.className='';if(tab==='mapv')mapDraw();self.speechSynthesis?.cancel()});
+
+/* 지도 탭: 두고 온 곳, 저장한 장소, 오늘 지나온 길을 한 지도에 모은다 */
+const DEMO={카페:[37.5562,126.9362],지하철:[37.5571,126.9237]};
+let mv,mg,here,pick=null,adding=null,isEx=false;
+function spots(){
+  const o=new Map(),add=(n,la,ln,x)=>{if(!o.has(n))o.set(n,{n,la,ln,...x,c:0,k:{},last:''})},R=Object.entries(st.rec).filter(([,q])=>q.lost.length&&q.where);
+  for(const p of st.places)add(p.n,p.lat,p.lng,{sim:p.sim});
+  for(const n in DEMO)if(R.some(([,q])=>q.demo&&q.where===n))add(n,...DEMO[n],{sim:1});
+  const none={};for(const[d,q]of R){const s=o.get(q.where);if(!s){none[q.where]=(none[q.where]||0)+1;continue}s.c++;if(d>s.last)s.last=d;for(const i of q.lost)s.k[i.k]=(s.k[i.k]||0)+1}
+  return{all:[...o.values()].sort((a,b)=>b.c-a.c),none}}
+const mostK=s=>Object.entries(s.k).sort((a,b)=>b[1]-a[1])[0]?.[0],pinIcon=(q)=>LM.divIcon({className:'',iconSize:[0,0],html:q.c?`<div class="pn"><i>${thumb(mostK(q))}</i><b>${esc(q.n)} ${q.c}번</b></div>`:`<div class="pl">${esc(q.n)}</div>`});
+const mid=()=>{const s=mv.getSize();return LM.point(s.x/2,(s.y-parseFloat(getComputedStyle($('mapv')).getPropertyValue('--mh')))/2)};
+const goTo=(la,ln,z=16)=>{z=Math.max(z,mv.getZoom());const s=mv.getSize();mv.setView(mv.unproject(mv.project([la,ln],z).add(s.divideBy(2).subtract(mid())),z))};
+function mapDraw(fit){
+  const{all,none}=spots(),D=st.day,tr=D.trail||[];isEx=all.some(q=>q.sim);
+  if(mv){mg.clearLayers();if(tr.length>1){const l=tr.map(p=>[p[1],p[2]]);LM.polyline(l,{color:'#fff',weight:10,interactive:false}).addTo(mg);LM.polyline(l,{color:'#3f8580',weight:6,interactive:false}).addTo(mg)}
+    for(const q of all)LM.marker([q.la,q.ln],{icon:pinIcon(q),zIndexOffset:q.c*10,title:q.n,alt:q.n}).on('click',()=>{adding=null;pick=q.n;mapDraw();goTo(q.la,q.ln)}).addTo(mg);
+    if(here)LM.marker(here,{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:900,interactive:false}).addTo(mg);
+    if(fit){const l=[...all.map(q=>[q.la,q.ln]),...tr.map(p=>[p[1],p[2]])];l.length?mv.fitBounds(LM.latLngBounds(l),{paddingTopLeft:[60,200],paddingBottomRight:[110,290],maxZoom:16,animate:false}):mv.setView([37.5665,126.978],12)}}
+  $('mvs').textContent=(isEx?all.every(q=>q.sim)?'예시, ':'예시 포함, ':'')+(all.length?`장소 ${all.length}곳`:'');$('cross').hidden=!adding;
+  $('mvc').innerHTML=all.map(q=>`<button data-p="${esc(q.n)}"${q.n===pick?' class="hot"':''}>${esc(q.n)}</button>`).join('');
+  $('mvr').innerHTML=['here','add','fit'].map(k=>`<button data-z="${k}" aria-label="${{here:'내 위치',add:'장소 더하기',fit:'모두 보기'}[k]}"${k==='add'?` aria-pressed="${!!adding}"`:''}>${ic(k)}</button>`).join('');
+  const s=all.find(q=>q.n===pick),top=all.find(q=>q.c),left=Object.entries(none).sort((a,b)=>b[1]-a[1]);let b;
+  if(adding)b=`<h2 class="mh">여기를 장소로 저장</h2><p class="sub">지도를 움직여 십자 표시를 맞추세요.</p>${left.length?`<div class="mc" style="position:static;padding:8px 0">${left.map(([n,c])=>`<button data-nm="${esc(n)}">${esc(n)} ${c}번</button>`).join('')}</div>`:''}<div class="newr"><input type="text" id="pn" maxlength="12" placeholder="예: 단골 카페" aria-label="장소 이름" value="${esc(adding.n||'')}"><button class="b on" data-sv style="flex:none;min-height:54px;padding:0 20px">저장</button></div><button class="lk" data-no>그만두기</button>`;
+  else if(s)b=`<div class="mw">${s.c?thumb(mostK(s)):''}<div><h2>${esc(s.n)}</h2><p class="sub">${s.c?`${s.c}번 두고 옴. 마지막은 ${md(s.last)}`:'아직 두고 온 적 없음'}</p></div></div><div class="two"><a class="b on" href="https://map.kakao.com/link/to/${encodeURIComponent(s.n)},${s.la},${s.ln}" target="_blank" rel="noopener">길찾기</a><button class="b" data-all>목록</button></div>${s.c?`<p class="sub">두고 온 물건: ${Object.entries(s.k).map(([k,c])=>`${esc(ART[k]?.n||'내 물건')} ${c}번`).join(', ')}</p>`:''}${s.sim?'':'<button class="lk" data-del>이 장소 지우기</button>'}`;
+  else b=`<div class="mw">${top?thumb(mostK(top)):''}<div><h2>${top?`${esc(top.n)}에 가장 많이 두고 왔어요`:all.length?'아직 두고 온 곳이 없어요':'자주 가는 곳을 더해 보세요'}</h2><p class="sub" id="mvn">${isEx?'예시 기록이 들어 있습니다. 기록 탭에서 지울 수 있습니다.':top?`모두 ${top.c}번`:'장소를 저장하면 두고 온 횟수가 지도에 쌓입니다.'}</p></div></div>
+    <div class="two">${tr.length?'<button class="b on" data-rd>오늘 지나온 길</button>':`<button class="b${st.trk.on?'':' on'}" data-tk>${st.trk.on?'길 기록 끄기':'길 기록 켜기'}</button>`}<button class="b" data-ad>장소 더하기</button></div>
+    ${all.map(q=>`<button class="pr" data-p="${esc(q.n)}">${q.c?thumb(mostK(q)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M12 21S5 14 5 9.500A7 7 0 0 1 19 9.500C19 14 12 21 12 21Z"/></svg>'}<span><b>${esc(q.n)}</b><span>${q.c?'마지막 '+md(q.last):'저장한 장소'}</span></span><em>${q.c?q.c+'번':''}</em></button>`).join('')}${left.map(([n,c])=>`<button class="pr" data-put="${esc(n)}"><i></i><span><b>${esc(n)}</b><span>아직 지도에 없음. 눌러서 놓기</span></span><em>${c}번</em></button>`).join('')}`;
+  $('mvb').innerHTML=b}
+const note=x=>{const n=$('mvn');if(n)n.textContent=x};
+function mapShow(){
+  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx,()=>note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
+const big=o=>{$('mapv').style.setProperty('--mh',o?'70%':'');const b=$('mapv').querySelector('.hd');b.setAttribute('aria-expanded',o)};
+$('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,startAdd=n=>{adding={n};pick=null;big(false);mapDraw()};
+  if(b.className==='hd')big(b.getAttribute('aria-expanded')!=='true');
+  else if('p'in d){pick=d.p;adding=null;big(false);mapDraw();const q=spots().all.find(q=>q.n===pick);if(mv&&q)goTo(q.la,q.ln)}
+  else if('all'in d){pick=null;mapDraw(true)}
+  else if('rd'in d)road(st.day);
+  else if('tk'in d){st.trk.on=!st.trk.on;save();track();mapDraw();note(st.trk.on?'나간 뒤부터 돌아올 때까지, 앱이 켜져 있을 때 기록합니다.':'길 기록을 껐습니다.')}
+  else if('ad'in d||d.z==='add')adding&&d.z?(adding=null,mapDraw()):startAdd('');
+  else if('put'in d)startAdd(d.put);
+  else if('nm'in d)$('pn').value=d.nm;
+  else if('no'in d){adding=null;mapDraw()}
+  else if('sv'in d){const v=$('pn').value.trim();if(!v)return $('pn').focus();if(!mv)return;const c=mv.containerPointToLatLng(mid());st.places=st.places.filter(p=>p.n!==v);st.places.push({n:v,lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5)});save();adding=null;pick=v;mapDraw()}
+  else if('del'in d){st.places=st.places.filter(p=>p.n!==pick);save();pick=null;mapDraw(true)}
+  else if(d.z==='fit'){pick=null;adding=null;mapDraw(true)}
+  else if(d.z==='here'){if(!navigator.geolocation)return note('이 화면에서는 위치를 쓸 수 없습니다.');pick=null;if(!adding)mapDraw();note('내 위치를 찾는 중입니다.');
+    navigator.geolocation.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];if(!mv)return;mapDraw();goTo(...here);note(`내 위치입니다. 오차 ${Math.round(p.coords.accuracy)}m쯤`)},e=>note(e.code===1?'위치 사용이 막혀 있습니다. 브라우저 설정에서 허용해 주세요.':'위치를 찾지 못했습니다. 창가나 밖에서 다시 눌러 주세요.'),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}};
 
 /* 예시 길: 위치를 못 쓰는 화면에서 하루를 빠르게 돌려 본다 */
 function simulate(){
@@ -561,8 +624,8 @@ $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);rec
 $('daycard').onclick=()=>card(sel);
 $('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
 
-function show(t){tab=t;for(const x of['today','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(t==='mine'){things();facts()}if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+function show(t){tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(t==='mapv')mapShow();if(t==='mine'){things();facts()}if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
