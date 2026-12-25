@@ -46,3 +46,10 @@ GENRANK_API_KEY=발급받은_키 node scripts/genrank.mjs
 - 코드와 그림(SVG): Claude의 도움을 받아 만들었습니다. 화면 구성은 이미지 AI(Gemini)로 뽑은 시안을 바탕으로 코드로 다시 그렸습니다.
 - 배경 지우기: onnxruntime-web(MIT), U²-Net u2netp(Apache-2.0). 자세한 내용은 `cut/LICENSES.txt`
 - 글꼴: Pretendard(SIL OFL 1.1)
+
+## 지도와 음성 안내
+
+- "지나온 길"은 전체 화면 지도로 열립니다. 두고 온 물건이 있을 만한 곳에 그 물건 모양 핀이 꽂히고, 막대를 밀면 시각별 위치가 나옵니다.
+- 지도 그림은 OpenStreetMap(© OpenStreetMap 기여자, ODbL), 움직이는 부분은 Leaflet 1.9.4(BSD-2-Clause)입니다. 지도를 열면 보이는 구역의 그림을 OpenStreetMap 서버에서 받습니다. 위치 기록 자체는 보내지 않습니다.
+- 지도를 못 받으면 길과 장소만 그리고, 예시 길은 `map/example.jpg`를 씁니다.
+- 음성 안내는 "내 물건"에서 켭니다. 휴대폰에 든 한국어 목소리(Web Speech API)를 쓰고, 처음에는 꺼져 있습니다.
