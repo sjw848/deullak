@@ -29,13 +29,13 @@ main{overflow-y:auto;overscroll-behavior:contain}
 <div class="app">
 <main id="main">
 <style>
-#today{min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:26px 24px 16px}
+#today{height:100%;min-height:490px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:26px 24px 16px}
 .head{text-align:center}
 .head p{font-size:17px}
 h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
 h1 span{position:relative}
 h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0633e;right:-13px;top:-1px}
-#shelf{display:block;width:100%;height:100%;max-height:62vh;min-height:300px;touch-action:manipulation}
+#shelf{display:block;width:100%;height:100%;min-height:0;touch-action:manipulation}
 .it{cursor:pointer;outline:none}.it:focus-visible .hit{stroke:var(--hot);stroke-width:4}
 .it .art,.it .gap{transition:opacity .28s,transform .34s cubic-bezier(.3,1.3,.5,1)}
 .it .gap{opacity:0}
@@ -395,7 +395,7 @@ function road(D){
     for(const q of stays)hot&&q.n===hot.n?pin(q,900,`<div class="pn"><i>${thumb(miss[0].k)}</i><b>${esc(q.n)}</b></div>`):pin(q,500,`<div class="pl">${esc(q.n)}</div>`);
     me=LM.marker(xy(tr.at(-1)),{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:300,keyboard:false}).addTo(m);fit(false)}).catch(e=>{console.warn(e);if($('mp')){$('mp').innerHTML='<div style="padding:150px 16px 0">'+plot(tr,lt>(D.tout||0)?lt:Infinity)+'</div>'}});
   if(hot)say(`${nm}. ${hot.n}에 두고 왔을 수 있습니다.`);
-  $('ms').oninput=e=>{at(+e.target.value);if(m)m.panTo(xy(tr[+e.target.value]),{animate:false}),m.panBy([0,70],{animate:false})};
+  $('ms').oninput=e=>{at(+e.target.value);if(m){me.getElement().style.transition='transform .2s';m.panInside(xy(tr[+e.target.value]),{paddingTopLeft:[50,150],paddingBottomRight:[70,300]})}};$('ms').onchange=()=>{if(me)me.getElement().style.transition=''};
   sheet.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
     if('c'in d)return sheet.close();
     if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);sheet.style.setProperty('--mh',o?'72%':'264px')}
