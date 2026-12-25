@@ -1,0 +1,1450 @@
+{
+ "source": "GenRank.com",
+ "updated": "2026-12-25T15:40:04.716Z",
+ "from": "2026-11-01",
+ "to": "2026-12-20",
+ "weeks": 8,
+ "complete": true,
+ "categories": {
+  "battery": "products-electronics-power",
+  "cream": "products-beauty-suncare",
+  "lipbalm": "products-beauty-lip",
+  "earbuds": "products-electronics-audio",
+  "wallet": "products-fashion-bags",
+  "glasses": "products-fashion-eyewear",
+  "phone": "products-electronics-phone-accessories",
+  "hat": "products-fashion-accessories",
+  "book": "products-electronics-ereaders"
+ },
+ "topics": {
+  "carry": "들고 다니기 좋다고 한 답",
+  "lost": "잃어버리거나 두고 오는 일을 말한 답",
+  "find": "잃어버렸을 때 찾는 방법을 말한 답",
+  "name": "이름이나 연락처를 적어 두라고 한 답",
+  "dry": "건조한 날을 말한 답",
+  "cold": "추운 날을 말한 답",
+  "rain": "비 오는 날을 말한 답",
+  "sun": "햇빛이 강한 날을 말한 답",
+  "out": "바깥 활동을 말한 답",
+  "late": "오래 나가 있는 날을 말한 답"
+ },
+ "all": {
+  "answers": 3296,
+  "topics": {
+   "carry": 634,
+   "lost": 49,
+   "find": 6,
+   "name": 29,
+   "dry": 9,
+   "cold": 106,
+   "rain": 393,
+   "sun": 155,
+   "out": 694,
+   "late": 663
+  }
+ },
+ "groups": {
+  "hat": {
+   "answers": 463,
+   "topics": {
+    "carry": 7,
+    "lost": 7,
+    "find": 0,
+    "name": 8,
+    "dry": 1,
+    "cold": 71,
+    "rain": 40,
+    "sun": 3,
+    "out": 64,
+    "late": 62
+   }
+  },
+  "wallet": {
+   "answers": 463,
+   "topics": {
+    "carry": 126,
+    "lost": 3,
+    "find": 0,
+    "name": 10,
+    "dry": 0,
+    "cold": 5,
+    "rain": 134,
+    "sun": 0,
+    "out": 63,
+    "late": 128
+   }
+  },
+  "lipbalm": {
+   "answers": 289,
+   "topics": {
+    "carry": 27,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 5,
+    "cold": 12,
+    "rain": 2,
+    "sun": 1,
+    "out": 31,
+    "late": 16
+   }
+  },
+  "cream": {
+   "answers": 463,
+   "topics": {
+    "carry": 41,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 3,
+    "cold": 3,
+    "rain": 33,
+    "sun": 56,
+    "out": 238,
+    "late": 42
+   }
+  },
+  "book": {
+   "answers": 229,
+   "topics": {
+    "carry": 167,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 51,
+    "sun": 1,
+    "out": 5,
+    "late": 58
+   }
+  },
+  "battery": {
+   "answers": 290,
+   "topics": {
+    "carry": 202,
+    "lost": 2,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 2,
+    "rain": 5,
+    "sun": 2,
+    "out": 96,
+    "late": 70
+   }
+  },
+  "earbuds": {
+   "answers": 346,
+   "topics": {
+    "carry": 33,
+    "lost": 33,
+    "find": 4,
+    "name": 0,
+    "dry": 0,
+    "cold": 2,
+    "rain": 121,
+    "sun": 0,
+    "out": 45,
+    "late": 184
+   }
+  },
+  "phone": {
+   "answers": 289,
+   "topics": {
+    "carry": 25,
+    "lost": 1,
+    "find": 2,
+    "name": 7,
+    "dry": 0,
+    "cold": 1,
+    "rain": 5,
+    "sun": 23,
+    "out": 19,
+    "late": 5
+   }
+  },
+  "glasses": {
+   "answers": 464,
+   "topics": {
+    "carry": 6,
+    "lost": 3,
+    "find": 0,
+    "name": 4,
+    "dry": 0,
+    "cold": 10,
+    "rain": 2,
+    "sun": 69,
+    "out": 133,
+    "late": 98
+   }
+  }
+ },
+ "examples": {
+  "carry": [
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "롱샴 르 플리아쥬 라인 (휴대성/수납력 우수) -"
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "리얼베리어 익스트림 모이스처 립밤 — 낮에 들고 다니며 수시로 바르기 좋은 스틱형."
+   },
+   {
+    "q": "beauty-lip-transactional-general",
+    "g": "lipbalm",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "라카 프루티 글램 틴트 미니 끈적임 없는 과즙 광택 올리브영 / 9,000원 파우치에 쏙 들어가는 휴대성"
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "오닉스 포크6와 고6은 6인치 시장의 글로벌 베스트셀러로, 휴대성과 범용성 덕분에 입문용으로 좋은 평가를 받습니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "인치 크기로 휴대성이 좋고, 물리 버튼이 있어 페이지를 넘길 때 편리합니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "예스24 기준 표시 가격은 21만 9천 원 이고, 6인치 흑백 화면에 139g이라 들고 다니며 소설·일반 도서를 읽기 좋습니다."
+   },
+   {
+    "q": "chargers-laptops-multi-device-charging-ko",
+    "g": "battery",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "가볍게 들고 다니면: 65~70W 3포트"
+   },
+   {
+    "q": "chargers-laptops-multi-device-charging-ko",
+    "g": "battery",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "특징: 휴대성이 매우 뛰어나며, 노트북 단독 충전 시 65W를 온전히 지원해 일반적인 작업용 노트북은 원활하게 충전됩니다."
+   },
+   {
+    "q": "chargers-laptops-multi-device-charging-ko",
+    "g": "battery",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "휴대성보다 여유 출력을 원할 때 고려할 만합니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "추천 이유: 따로 맥세이프 거치대나 그립톡을 들고 다니지 않아도, 케이스 자체 뒷면 링을 펼쳐서 책상 위에 가로·세로로 거치 할 수 있습니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general",
+    "g": "phone",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "보호 구조가 두꺼워지면 무게와 부피가 커질 수 있으므로, 보호력과 휴대성을 함께 비교하는 것이 좋습니다.[4]"
+   },
+   {
+    "q": "fashion-accessories-best-cap-hat",
+    "g": "hat",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "소재와 구조: 각이 잡힌 구조인지, 세탁·휴대가 편한 언스트럭쳐(비정형) 코튼·데님인지에 따라 인상이 달라집니다."
+   },
+   {
+    "q": "fashion-accessories-best-scarf-2",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "평소 짐을 가볍게 들고 다니거나 캐주얼하다면 목이나 가방에 가볍게 매치하는 ‘방도/트윌리’ 타입이 좋고, 우아하고 클래식한 스타일을 좋아하신다면 목에 두르거나…"
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "본인의 예산과 주로 들고 다니는 짐의 양을 알려주시면 더 좁혀서 추천해 드릴게요."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "노트북을 들고 다니면 14인치 노트북 슬리브가 있는 데이파커 를 확인해 보세요."
+   },
+   {
+    "q": "headphones-sound-quality-ko",
+    "g": "earbuds",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "소니 WH-1000XM6 / 보스 콰이어트컴포트 울트라: 소음 차단과 휴대성을 함께 챙기는 2026년 기준 주요 무선 추천군입니다."
+   },
+   {
+    "q": "noise-cancelling-headphones-available-ko",
+    "g": "earbuds",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "멀티포인트 지원, 최대 30시간의 긴 배터리 및 접이식 구조 부활로 휴대성 향상"
+   },
+   {
+    "q": "noise-cancelling-headphones-available-ko",
+    "g": "earbuds",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "등 다수 매체에서 종합 1위로 꼽히며, QN3 프로세서 기반의 적응형 ANC·LDAC 지원·접이식 휴대성이 강점입니다."
+   }
+  ],
+  "lost": [
+   {
+    "q": "electronics-audio-best-general-4",
+    "g": "earbuds",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "분실이나 땀으로 인한 고장 걱정 없이 편하게 쓰기 좋아서, 운동용 이어폰을 처음 입문하는 분들에게 부담이 없습니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "추천 대상: 지갑 분실 방지 기능과 다각도 거치, 대용량 수납을 모두 원하는 사용자"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "다이소 스마트폰 터치 장갑: 단기·보조용이나 분실 부담 없이 쓰기 좋은 초저가 선택지예요."
+   },
+   {
+    "q": "fashion-bags-best-work-bags",
+    "g": "wallet",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "지퍼 잠금: 대중교통을 이용한다면 소지품 분실이나 민망한 상황을 방지하기 위해 입구가 지퍼나 플랩으로 안전하게 잠기는 형태가 훨씬 편합니다."
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-13",
+    "text": "추천: 이어폰을 자주 잃어버리거나, 저렴한 가격에 노이즈 캔슬링 기능을 맛보고 싶은 분께 최적입니다."
+   },
+   {
+    "q": "electronics-audio-best-general-4",
+    "g": "earbuds",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-13",
+    "text": "고가의 이어폰을 분실하거나 땀으로 망가질까 걱정될 때 가볍게 쓰기 좋습니다."
+   },
+   {
+    "q": "power-banks-ko",
+    "g": "battery",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-13",
+    "text": "일체형/맥세이프 케이블 내장 및 무선 충전, 거치 기능 제공 케이블 분실이 잦거나 무선 충전을 선호하는 사용자"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-06",
+    "text": "아주 혹한기용으로는 아쉬울 수 있으나, 가볍게 쓰거나 장갑을 자주 잃어버리는 분들이 부담 없이 쟁여두고 쓰기 좋습니다."
+   },
+   {
+    "q": "fashion-bags-best-work-bags",
+    "g": "wallet",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-06",
+    "text": "오픈 스토리지 vs 지퍼 마감: 대중교통을 주로 이용하신다면 소지품 분실 방지를 위해 지퍼나 자석 마감이 있는 디자인이 훨씬 편안합니다."
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Google AI Mode",
+    "week": "2026-11-29",
+    "text": "추천 대상: \"장갑을주로 잃어버린다\", \"비싼 건 아깝고 한 철 가볍게 잘 쓰고 싶다\" 하시는 분"
+   },
+   {
+    "q": "fashion-bags-best-canvas-bags",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-11-29",
+    "text": "특징: 상단 지퍼 클로저가 있어 소지품 분실 위험이 적고, 탈부착 가능한 웨빙 스트랩으로 크로스백 연출도 가능합니다."
+   },
+   {
+    "q": "fashion-eyewear-best-sports-eyewear",
+    "g": "glasses",
+    "ai": "Google AI Mode",
+    "week": "2026-11-29",
+    "text": "특징: 1\\~3만 원대 전후로 편광 기능이나 변색 기능까지 지원하여 분실이나 흠집에 대한 부담 없이 전투용으로 쓰기 좋습니다."
+   },
+   {
+    "q": "sunglasses-offer-quality-price-ko",
+    "g": "glasses",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-11-08",
+    "text": "자주 잃어버리는 사람에게도 부담 없는 선택지라고 평가합니다."
+   },
+   {
+    "q": "chargers-power-banks-offer-value-ko",
+    "g": "battery",
+    "ai": "Naver AI Briefing",
+    "week": "2026-11-01",
+    "text": "앤커 졸로 보조배터리는 케이블 분실 걱정이 없는 일체형 C타입 케이블과 22.5W 고속 충전 기능을 제공합니다.[5]"
+   },
+   {
+    "q": "fashion-eyewear-best-sports-eyewear",
+    "g": "glasses",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-11-01",
+    "text": "Goodr의 Astro G, Bolt G는 가격이 45달러 수준이라 잘 잃어버리거나 깨뜨리는 편이라면 부담 없이 고를 수 있습니다."
+   }
+  ],
+  "find": [
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "SUPCASE 맥세이프 파인드마이 스마트 카드지갑 거치대"
+   },
+   {
+    "q": "electronics-audio-best-general",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-29",
+    "text": "앱을 통한 관리가 가능하고 이어버드 찾기 기능을 지원해 침대 주변에서 분실했을 때 유용해요."
+   },
+   {
+    "q": "electronics-audio-best-general-4",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-22",
+    "text": "두 기기에 동시에 연결하는 멀티포인트와 이어버드 찾기 기능을 갖췄으며, 음량 조절과 재생 제어도 지원합니다."
+   },
+   {
+    "q": "electronics-audio-best-general-3",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-15",
+    "text": "IP54 생활방수와 멀티포인트, 이어버드 찾기 기능도 갖춰 다양한 환경에서 쓰기 좋습니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general",
+    "g": "phone",
+    "ai": "Google AI Mode",
+    "week": "2026-11-08",
+    "text": ", 작성자: 아이보리\\) \\ 엘라고: 심플·귀여운 디자인, 가성비 양호, 기본 이상 내구성, MZ 인기, 에어팟/에어태그 액세서리 호평 \\ 오터박스: 미 군사…"
+   }
+  ],
+  "name": [
+   {
+    "q": "fashion-bags-best-card-wallets",
+    "g": "wallet",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "[5] 이니셜 각인 여성 카드지갑 소가죽 지퍼 카드홀더"
+   },
+   {
+    "q": "fashion-accessories-best-belt",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-13",
+    "text": "[3] 몽블랑 벨트 남자 명품 벨트 끈 가죽 자동 허리띠 혁띠 선물포장 레이저각인 진행"
+   },
+   {
+    "q": "fashion-bags-best-canvas-bags",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-13",
+    "text": "보트 앤 토트(Boat and Tote)는 500파운드(약 226kg) 하중 테스트를 거칠 만큼 튼튼하며, 이니셜 모노그램 각인 커스텀으로 인기가 높습니다."
+   },
+   {
+    "q": "fashion-accessories-best-belt",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-06",
+    "text": "이인공방 은 벨트 길이를 맞춤 제작할 수 있고 이니셜 각인도 가능해요."
+   },
+   {
+    "q": "fashion-bags-best-card-wallets",
+    "g": "wallet",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-06",
+    "text": "어버너 소가죽 무지, 이니셜 각인"
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-5",
+    "g": "phone",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-29",
+    "text": "예쁜 색감·따뜻한 분위기·이니셜 각인 등 커스텀 가능."
+   },
+   {
+    "q": "fashion-accessories-best-belt",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-29",
+    "text": "몽블랑 벨트 남자 명품 벨트 끈 가죽 자동 허리띠 혁띠 선물포장 레이저각인 진행"
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Google AI Overviews",
+    "week": "2026-11-22",
+    "text": "은색 각인의 맥세이프 링 디자인을 선호하고 슬림한 그립감을 원할 때 적합합니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Google AI Mode",
+    "week": "2026-11-15",
+    "text": "특징: 강력한 자력과 유니크한 은색 각인 링 디자인이 특징입니다."
+   },
+   {
+    "q": "fashion-eyewear-best-general-2",
+    "g": "glasses",
+    "ai": "Google AI Mode",
+    "week": "2026-11-15",
+    "text": "특징: 두껍고 입체적인 아세테이트\\(뿔테\\)가 특징이며, 한정 수량 생산\\(시리얼 넘버 각인\\)되어 소장 가치가 높습니다."
+   },
+   {
+    "q": "fashion-eyewear-transactional-prescription-glasses",
+    "g": "glasses",
+    "ai": "Google AI Overviews",
+    "week": "2026-11-15",
+    "text": "렌즈 표면에 정품 여부를 확인할 수 있는 포그마킹(마킹 각인)이 있어서 안심하고 쓸 수 있습니다."
+   },
+   {
+    "q": "fashion-eyewear-best-general-2",
+    "g": "glasses",
+    "ai": "Google AI Mode",
+    "week": "2026-11-08",
+    "text": "모든 모델을 한정 수량\\(리미티드 에디션\\)으로 생산하며 고유 시리얼 넘버가 각인됨."
+   }
+  ],
+  "dry": [
+   {
+    "q": "beauty-lip-best-general",
+    "g": "lipbalm",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "베로자 듀얼립은 틴트와 글로스가 결합되어 묻어남이 적고, 건조한 계절에 사용하기 좋습니다.[4]"
+   },
+   {
+    "q": "sunscreens-offer-value-money-ko",
+    "g": "cream",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-13",
+    "text": "라운드랩 자작나무 수분 선크림은 촉촉한 사용감을 선호하거나 건조한 계절에 적합하며, 닥터지 제품과 비교 시 사용감의 우선순위에 따라 선택할 수 있습니다.[4]…"
+   },
+   {
+    "q": "beauty-suncare-best-sun-stick",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-06",
+    "text": "수분 에센스를 바른 듯 가볍고 편안하게 밀착되어 건조한 날씨나 야외에서 수분감을 유지하면서 덧바르기 좋습니다."
+   },
+   {
+    "q": "fashion-accessories-best-scarf-2",
+    "g": "hat",
+    "ai": "Naver AI Briefing",
+    "week": "2026-11-29",
+    "text": "닥스 (DAKS) 100% 실크 소재, 슬림하고 트렌디한 쉐입, 가성비 우수 2030 젊은 층 데일리/환절기 선물"
+   },
+   {
+    "q": "beauty-lip-best-general",
+    "g": "lipbalm",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-22",
+    "text": "매트 틴트는 건조한 날엔 립프라이머 사용"
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-15",
+    "text": "밀착력 높아 각질 들뜸 방지 → 건조한 환경에서 하루 종일 촉촉함 유지하고 싶을 때"
+   },
+   {
+    "q": "sunscreens-offer-value-money-ko",
+    "g": "cream",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-15",
+    "text": "햇빛이 강하고 건조한 날씨가 많아 SPF50+ PA++++ 가 안정적."
+   }
+  ],
+  "cold": [
+   {
+    "q": "accessory-brands-offer-great-style-budget-ko",
+    "g": "hat",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "자라 트렌드를 가장 빠르게 반영하여 가성비로 스타일 변화가 가능합니다."
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "알리 크로노 뷰티 젤 선크림 : 마찰에 강해 수영하면서 수건이나 가방에 닿아도 잘 지워지지 않는다고 소개됩니다."
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "겨울철 스마트폰 터치 장갑은 어디서 쓰는지(출퇴근·러닝·한파)에 따라 골라야 터치 오작동과 손 시림을 동시에 줄일 수 있어요."
+   },
+   {
+    "q": "fashion-accessories-best-necktie",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "(여름철에는 시원한 린넨이나 니트 타이, 겨울철에는 울 혼방 타이를 매치하면 센스 있어 보입니다.)"
+   },
+   {
+    "q": "fashion-eyewear-best-general-2",
+    "g": "glasses",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "계절별 트렌드를 가장 빠르게 반영하며, 여성용 선글라스나 안경테에서 특히 우아하고 화려한 디자인이 많습니다."
+   },
+   {
+    "q": "fashion-eyewear-best-general",
+    "g": "glasses",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "위키피디아에 따르면 2011년 설립된 한국의 럭셔리 선글라스·안경 브랜드이며, 2026년 기준 전 세계 84개 매장을 운영하고 있습니다."
+   },
+   {
+    "q": "fashion-eyewear-best-general",
+    "g": "glasses",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "특징: 트렌디한 디자인을 발 빠르게 반영하면서도 1~2만 원대부터 10만 원대까지 비교적 부담 없는 가격대를 형성하고 있습니다."
+   },
+   {
+    "q": "electronics-audio-best-general",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-06",
+    "text": "수영하면서 음악을 듣고 싶다면 이 모델이 후보예요."
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-29",
+    "text": "겨울철엔 꾸덕한 제형(바세린 계열)이 각질 잠재움에 더 효과적"
+   },
+   {
+    "q": "beauty-lip-best-general-4",
+    "g": "lipbalm",
+    "ai": "Google AI Mode",
+    "week": "2026-11-29",
+    "text": "[4] 겨울철 인기 검색어, 겨울쿨 기획전 상세 \\ 올리브영 — 무지개맨션 오브제 리퀴드 009 퍼셉션을 추천할게요."
+   },
+   {
+    "q": "beauty-lip-best-general",
+    "g": "lipbalm",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-29",
+    "text": "벨벳·매트 틴트는 겨울철 건조함 대비해 립밤 레이어링 추천"
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Google AI Mode",
+    "week": "2026-11-29",
+    "text": "[2] 바다 놀러갈 때 쓰면 좋은 선크림 추천 해주세요 \\- 네이버 지식iN — 이 제품은 물에 젖어도 효과가 사라지지 않으며, 수영하거나 바다에 들어가도 자…"
+   },
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-11-22",
+    "text": "최근 영하고 트렌디한 디자인을 대거 선보여 다시 주목받고 있습니다."
+   },
+   {
+    "q": "beauty-suncare-best-tone-up",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-11-22",
+    "text": "건성 피부라면 겨울철에 건조하게 느껴질 수 있어 보습력이 높은 제품을 고르세요."
+   },
+   {
+    "q": "electronics-audio-best-general-4",
+    "g": "earbuds",
+    "ai": "Microsoft Copilot",
+    "week": "2026-11-22",
+    "text": "피츠버그 야외 운동 — 비와 겨울철 모자를 고려하면 넥밴드형은 비니와 간섭할 수 있어, 겨울 러닝이 많다면 귀찌형을 함께 검토할 만합니다."
+   },
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Google AI Mode",
+    "week": "2026-11-15",
+    "text": "무드: 최신 트렌드를 가장 즉각적으로 반영하면서도 깔끔한 출근룩·사복룩에 매치하기 좋은 스타일."
+   },
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-11-15",
+    "text": "특징: 최근 트렌드인 '조용한 럭셔리'와 레트로 무드를 완벽하게 반영하여 재성장하고 있는 브랜드입니다."
+   },
+   {
+    "q": "chargers-power-banks-offer-value-ko",
+    "g": "battery",
+    "ai": "Naver AI Briefing",
+    "week": "2026-11-15",
+    "text": "일부 제품은 손난로 기능과 보조배터리 기능을 겸하는 제품도 있어, 겨울철 야외 활동 시 유용하게 활용할 수 있습니다.[7]"
+   }
+  ],
+  "rain": [
+   {
+    "q": "accessory-brands-offer-great-style-budget-ko",
+    "g": "hat",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "본디에 : 1만 원대 초반의 뛰어난 가성비와 방수 기능을 갖춘 반지갑으로 소개되어 있습니다."
+   },
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "나일론 방수 가방 여성 핸드백 토드백 여행용 크로스백"
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "다만 \"워터프루프\"라는 말은 법적으로 정확한 표현이 아니라서, 제품 패키지에서 방수 시간 표기를 직접 확인하는 것이 좋습니다."
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "추천 이유: 촉촉하게 펴 발리면서도 물에 강한 방수 기능을 보여주어 부담 없이 사용하기 좋습니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "장점: 뛰어난 화면 선명도(300 PPI), 긴 배터리 수명, 방수 기능 지원, 그리고 부드러운 반응 속도를 자랑합니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "판매 정보에는 방수 기능이 명시돼 있지만, 실제 방수 등급은 확인되지 않아요."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "리디북스 이용이 주 목적이라면 물리적인 페이지 넘김 버튼과 IPX8 방수 기능을 갖춘 리디페이퍼4가 높은 만족도를 제공합니다.[10]"
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "멀티포인트 연결과 생활 방수를 지원하면서 가격 부담이 적은 모델입니다."
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "ANC 강도 조절, 멀티포인트, IPX5 방수를 지원해요."
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "만 원대 앤커 사운드코어 P31i 여러 기기 동시 연결, 생활방수"
+   },
+   {
+    "q": "electronics-phone-accessories-best-general",
+    "g": "phone",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "리브라 갤럭시 카드 지갑 핸드폰 케이스 방탄 방수"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "방수 필요 시: 알파픽 남녀공용 방한 방수 장갑은 방수 기능까지 갖춘 실속형으로 소개됩니다."
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "특징: 방수·방풍 원단을 사용해 눈이 오거나 찬 바람이 강한 날씨에도 손끝 시림이 적습니다."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "무게와 소재: 코듀라(Cordura) 같은 고강도 원단이 사용된 가방은 스크래치와 생활 방수에 강해 오래 쓸 수 있습니다."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "아웃도어·고프코어 (수납·방수·활동성)"
+   },
+   {
+    "q": "power-banks-ko",
+    "g": "battery",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "NESTOUT 15,000mAh는 방수, 방진, 내충격 설계를 갖춰 야외용으로 꼽혔습니다."
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-13",
+    "text": "그래서 제품 설명에 \"방수\"만 있으면 시간 기준을 따로 확인하는 것이 좋습니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general",
+    "g": "phone",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-13",
+    "text": "카드와 지폐를 넣을 수 있는 지갑형 방수 케이스 예요."
+   }
+  ],
+  "sun": [
+   {
+    "q": "beauty-suncare-best-sun-stick",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "햇볕에 달아오른 피부를 식혀주는 쿨링 성분을 내세운 제품입니다."
+   },
+   {
+    "q": "beauty-suncare-best-sun-stick",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "뜨거운 햇빛 아래 달아오른 피부의 열감을 낮춰주면서 촉촉하게 덧바를 수 있어 야외 스포츠나 등산 등에 인기가 많습니다."
+   },
+   {
+    "q": "beauty-suncare-best-sun-stick",
+    "g": "cream",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "제형 한계: 스틱은 크림보다 도포량이 적어지기 쉬우니 광대·콧등·귀·목덜미처럼 햇빛을 정면으로 받는 부위는 2~3회 왕복해 주세요."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-2",
+    "g": "phone",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "관리: 자외선과 열에 오래 노출되면 황변이 빨라지므로 햇빛이 강한 곳에 폰을 두지 않는 것이 좋습니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-2",
+    "g": "phone",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "추천 이유: PC 소재는 TPU 소재에 비해 자외선이나 유분에 의한 황변에 훨씬 강합니다."
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-2",
+    "g": "phone",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "단점 및 고려사항 : 장기간 자외선이나 손기름에 노출되면 테두리 TPU 부분부터 점차 황변이 진행됩니다."
+   },
+   {
+    "q": "electronics-power-best-general-2",
+    "g": "battery",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "발열 관리: 특히 차량용은 햇빛과 내비 실행 때문에 발열이 심하므로, 장거리 운전이 많다면 쿨링팬/냉각 기능 이 있는 제품이 유리합니다."
+   },
+   {
+    "q": "fashion-eyewear-best-sports-eyewear",
+    "g": "glasses",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "주·야간을 모두 달린다: 실내나 밤에는 투명해지고 햇빛 아래선 어두워지는 '변색 렌즈' 모델을 고르는 것이 좋습니다 (예: 루디프로젝트 변색, 락브로스 변색 …"
+   },
+   {
+    "q": "fashion-eyewear-best-sports-eyewear",
+    "g": "glasses",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "Spinshield Pro 는 로드·그래블 라이딩과 러닝을 함께 겨냥한 풀쉴드형이고, 변색 렌즈 옵션이 있어 햇빛과 그늘을 오갈 때 편리해요."
+   },
+   {
+    "q": "fashion-eyewear-best-sports-eyewear",
+    "g": "glasses",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "아이언빅 스포츠 선글라스는 가벼운 프레임과 안정적인 코받침을 갖추고 있으며, 햇빛 강도에 따라 렌즈가 자연스럽게 변색되는 기능이 있어 실내외 이동 시 편리합니…"
+   },
+   {
+    "q": "e-readers-overall-ko",
+    "g": "book",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-13",
+    "text": "화면 종류: E잉크 화면은 빛을 반사하여 보여주므로, 액정 화면과 달리 눈에 들어오는 자극이 적고 햇빛 아래에서도 잘 보입니다.[1]"
+   },
+   {
+    "q": "electronics-power-best-general-2",
+    "g": "battery",
+    "ai": "Google AI Overviews",
+    "week": "2026-11-22",
+    "text": "발열 관리: 차량용처럼 햇빛이나 내비게이션 부하가 큰 환경에서는 쿨링팬이나 펠티어 냉각 기능이 있는 모델이 충전 속도 유지에 유리합니다."
+   },
+   {
+    "q": "fashion-accessories-best-cap-hat",
+    "g": "hat",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-11-22",
+    "text": "Titleist (타이틀리스트) , Callaway (캘러웨이) : 골프 시 햇빛 차단과 통기성을 고려한 제품이 많습니다."
+   },
+   {
+    "q": "fashion-accessory-brands-overall-ko",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-22",
+    "text": "격식 있는 옷차림에는 닥스가, 야외 활동이나 여름철 햇빛 차단에는 레이밴이 더 적합해요."
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-01",
+    "text": "외부 환경으로부터 입술을 보호한다는 설명은 있지만, 햇빛 차단을 목적으로 한다면 구매 전에 공식 제품 페이지에서 자외선 차단 지수와 성분을 따로 확인하는 편이…"
+   },
+   {
+    "q": "fashion-accessories-best-cap-hat",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-11-01",
+    "text": "긴 챙을 갖췄으며 소재와 조절 방식은 확인되지 않아, 강한 햇빛을 가리는 목적이라면 상세 규격을 추가로 확인하는 편이 안전합니다."
+   }
+  ],
+  "out": [
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "착용 방식 : 토트·숄더·크로스 중 출퇴근이나 외출 패턴에 맞는 스트랩 구성을 먼저 보세요."
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "한 자료에서는 외출 전 한 번, 잠들기 전 한 번만 꾸준히 발라도 차이가 난다고 설명합니다."
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "외출 시 수시로 덧바르기 편한 단단한 제형입니다."
+   },
+   {
+    "q": "beauty-lip-best-general",
+    "g": "lipbalm",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "토니모리 퍼펙트 립스 쇼킹 립 : 착색력이 강해 물놀이나 페스티벌처럼 리터치하기 어려운 날에 좋다고 소개됐습니다."
+   },
+   {
+    "q": "beauty-suncare-best-oily-skin",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "세안 신경 쓰기: 산뜻한 선크림이라도 모공을 막을 수 있으니, 외출 후에는 꼼꼼한 클렌징(이중 세안 등)에 신경 써주시는 것이 트러블 예방에 좋습니다."
+   },
+   {
+    "q": "beauty-suncare-best-physical-chemical",
+    "g": "cream",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "무기자차 선크림은 피부 표면에 막을 형성하므로 외출 후 클렌징 워터나 클렌징 오일로 1차 세안을 꼼꼼히 해주시는 것이 좋습니다."
+   },
+   {
+    "q": "beauty-suncare-best-sun-stick",
+    "g": "cream",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "땀·물놀이가 많다면: 부쉬맨 워터프루프 서핑 선스틱"
+   },
+   {
+    "q": "chargers-power-banks-offer-value-ko",
+    "g": "battery",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "보조배터리 : 일상 사용이면 10000~20000mAh가 무난하고, 여행이나 장거리 외출이면 30000mAh급이 좋습니다."
+   },
+   {
+    "q": "chargers-power-banks-offer-value-ko",
+    "g": "battery",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "스마트폰 비상용 / 미니 도킹형 (가벼운 외출용)"
+   },
+   {
+    "q": "electronics-audio-best-general-4",
+    "g": "earbuds",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "야외 활동 시에는 주변 소리를 들을 수 있는 골전도나 오픈형이 안전상 유리하며, 헬스장처럼 소음이 심한 곳에서는 노이즈캔슬링 기능이 도움이 됩니다.[4] [5]"
+   },
+   {
+    "q": "electronics-phone-accessories-best-general-3",
+    "g": "phone",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "추천 대상: 야외 활동이 많고 카메라 보호와 강한 내구성이 중요한 사용자"
+   },
+   {
+    "q": "electronics-phone-accessories-best-general",
+    "g": "phone",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "압도적인 방어력(등산, 현장 업무, 극강의 안전): UAG 또는 오터박스"
+   },
+   {
+    "q": "electronics-power-best-general",
+    "g": "battery",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "가벼운 외출 및 휴대성 최우선 (5000mAh 슬림형)"
+   },
+   {
+    "q": "fashion-accessories-best-cap-hat",
+    "g": "hat",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "용도 : 운동·등산이면 메쉬나 기능성 소재, 데일리 코디면 워싱이나 코튼 소재가 무난합니다."
+   },
+   {
+    "q": "fashion-accessories-best-cap-hat",
+    "g": "hat",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "주로 어떤 용도(운동, 일상 외출, 등산)로 쓰실 예정인가요?"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "추위를 많이 타거나 야외 활동, 자전거, 등산 등을 즐기시는 분들에게 적합한 라인업입니다."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "활동량이 많다면 : 코듀라나 나일론 소재가 내구성이 좋아 동아리나 야외활동이 잦은 학생에게 맞습니다."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "(전공 서적·노트북 수납, 가벼운 외출용, 운동용) 용도와 생각하시는 예산 범위를 알려주시면 더 적합한 브랜드로 추천해 드릴게요."
+   }
+  ],
+  "late": [
+   {
+    "q": "affordable-handbags-offer-quality-ko",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "착용 방식 : 토트·숄더·크로스 중 출퇴근이나 외출 패턴에 맞는 스트랩 구성을 먼저 보세요."
+   },
+   {
+    "q": "beauty-lip-best-general-3",
+    "g": "lipbalm",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": ": 유수분 밸런스가 뛰어나 입술 각질을 차분하게 잠재우고 장시간 촉촉함을 유지해 주는 저자극 스틱 립밤입니다."
+   },
+   {
+    "q": "beauty-suncare-best-oily-skin",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "특징: 가벼운 세미 매트 마무리감으로 하루 종일 유분 조절을 도와주는 지성 맞춤형 선크림입니다."
+   },
+   {
+    "q": "beauty-suncare-best-tone-up",
+    "g": "cream",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "닥터지 브라이트닝 업 선 플러스 선크림 SPF50+ PA+++: 피치 베이지 톤이 과하지 않게 화사한 안색을 만들어 주며, 유분기를 잡아주어 하루 종일 보송하…"
+   },
+   {
+    "q": "beauty-suncare-best-waterproof",
+    "g": "cream",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "추천 이유: \"장시간 바다나 워터파크에서 놀아도 살이 안 탔다\"는 후기가 많을 정도로 차단력과 지속력이 매우 뛰어납니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "OSLAB 6인치 모델은 12만원대 휴대성 좋은 6인치 E INK 리더기로 분류되며 가볍게 출퇴근용으로 쓰기 좋다는 평입니다."
+   },
+   {
+    "q": "budget-e-readers-ko",
+    "g": "book",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "선호 크기 및 휴대 환경 (출퇴근 6인치·바형 vs 집 위주 7인치)"
+   },
+   {
+    "q": "chargers-power-banks-offer-value-ko",
+    "g": "battery",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "무게와 케이블: 10,000mAh는 출퇴근용, 20,000mAh 이상은 여행·노트북용으로 갈리고, 일체형 케이블은 편하지만 단선 시 교체가 어렵다는 점은 감안…"
+   },
+   {
+    "q": "e-readers-overall-ko",
+    "g": "book",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "화면 크기: 출퇴근 한 손 독서는 6~7인치대가 부담이 적고, PDF·학습·필기 위주면 10인치대 이상이 편합니다."
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "주 용도 (출퇴근 노캔, 통화, 운동, 서브용)"
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Naver AI Tab",
+    "week": "2026-12-20",
+    "text": "주로 어떤 용도(출퇴근, 운동, 통화)로 사용하실 예정인가요?"
+   },
+   {
+    "q": "electronics-audio-best-general-2",
+    "g": "earbuds",
+    "ai": "Naver AI Briefing",
+    "week": "2026-12-20",
+    "text": "오픈형 이어폰 귀에 압박이 적고 주변 소리 유입, 가벼운 착용감 장시간 착용 시 피로감을 느끼는 분, 주변 소리 청취가 필요한 분"
+   },
+   {
+    "q": "electronics-power-best-general-2",
+    "g": "battery",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "특징: 최신 규격인 Qi2 / Qi2.2를 지원하여 지원 기기에서 고속 무선 충전이 가능하며, 펠티어 소자와 쿨링팬이 탑재되어 있어 내비를 켜고 장시간 운전할…"
+   },
+   {
+    "q": "electronics-power-best-general",
+    "g": "battery",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "정확한 추천을 위해 몇 가지만 알려주시면 좁혀 드릴 수 있습니다: 사용 기종(아이폰 모델 또는 갤럭시), 원하는 용량(5000/10000/20000mAh), …"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Claude Haiku 5.5",
+    "week": "2026-12-20",
+    "text": "원하시는 용도(출퇴근, 운동, 오토바이, 작업 등)와 예산을 알려주시면 더 좁혀서 추천해 드릴게요."
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "Gemini 3.5 Flash-Lite",
+    "week": "2026-12-20",
+    "text": "일상 출퇴근 및 가성비 픽 (니트·기모 장갑)"
+   },
+   {
+    "q": "fashion-accessories-best-gloves",
+    "g": "hat",
+    "ai": "GPT-6 Luna",
+    "week": "2026-12-20",
+    "text": "하나만 고르라면 , 겨울 출퇴근에는 유니클로 패디드, 일상에서 가볍게 쓰려면 노스페이스를 먼저 볼 것 같아요."
+   },
+   {
+    "q": "fashion-bags-best-backpack",
+    "g": "wallet",
+    "ai": "Google AI Overviews",
+    "week": "2026-12-20",
+    "text": "미니멀·출퇴근 겸용 (깔끔한 실루엣)"
+   }
+  ]
+ },
+ "questions": {
+  "accessory-brands-offer-great-style-budget-ko": {
+   "text": "저렴하면서 스타일 좋은 패션 잡화 브랜드는?",
+   "group": "hat"
+  },
+  "affordable-handbags-offer-quality-ko": {
+   "text": "명품 부럽지 않은 가성비 핸드백은?",
+   "group": "wallet"
+  },
+  "beauty-lip-best-general-2": {
+   "text": "매트 립스틱 인기 있는 브랜드 추천해 줘",
+   "group": "lipbalm"
+  },
+  "beauty-lip-best-general-3": {
+   "text": "각질 안 뜨는 촉촉한 립밤 추천해 줘",
+   "group": "lipbalm"
+  },
+  "beauty-lip-best-general-4": {
+   "text": "쿨톤에 어울리는 립 제품 추천해 줘",
+   "group": "lipbalm"
+  },
+  "beauty-lip-best-general": {
+   "text": "지속력 좋은 립틴트 추천해 줘",
+   "group": "lipbalm"
+  },
+  "beauty-lip-transactional-general": {
+   "text": "만원 이하 가성비 립틴트 추천해 줘",
+   "group": "lipbalm"
+  },
+  "beauty-suncare-best-oily-skin": {
+   "text": "지성 피부에 좋은 산뜻한 선크림 추천해 줘",
+   "group": "cream"
+  },
+  "beauty-suncare-best-physical-chemical": {
+   "text": "백탁 적은 무기자차 선크림 추천해 줘",
+   "group": "cream"
+  },
+  "beauty-suncare-best-sun-stick": {
+   "text": "야외활동할 때 덧바르기 좋은 선스틱 추천해 줘",
+   "group": "cream"
+  },
+  "beauty-suncare-best-tone-up": {
+   "text": "백탁 없이 자연스럽게 톤업되는 선크림 추천해 줘",
+   "group": "cream"
+  },
+  "beauty-suncare-best-waterproof": {
+   "text": "물놀이할 때 바르기 좋은 워터프루프 선크림 추천해 줘",
+   "group": "cream"
+  },
+  "budget-e-readers-ko": {
+   "text": "가성비 좋은 전자책 리더기는?",
+   "group": "book"
+  },
+  "chargers-laptops-multi-device-charging-ko": {
+   "text": "노트북과 여러 기기를 함께 충전하기 좋은 충전기는?",
+   "group": "battery"
+  },
+  "chargers-power-banks-offer-value-ko": {
+   "text": "가성비 좋은 충전기와 보조배터리는?",
+   "group": "battery"
+  },
+  "e-readers-overall-ko": {
+   "text": "가장 좋은 전자책 리더기는?",
+   "group": "book"
+  },
+  "e-readers-pdfs-note-taking-ko": {
+   "text": "PDF 보기와 필기에 좋은 전자책 리더기는?",
+   "group": "book"
+  },
+  "electronics-audio-best-general-2": {
+   "text": "가성비 좋은 블루투스 이어폰 추천해 줘",
+   "group": "earbuds"
+  },
+  "electronics-audio-best-general-3": {
+   "text": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
+   "group": "earbuds"
+  },
+  "electronics-audio-best-general-4": {
+   "text": "운동할 때 끼기 좋은 이어폰 추천해 줘",
+   "group": "earbuds"
+  },
+  "electronics-audio-best-general": {
+   "text": "무선 이어폰 추천해 줘",
+   "group": "earbuds"
+  },
+  "electronics-ereaders-best-general": {
+   "text": "작고 가벼운 이북리더기 추천해 줘",
+   "group": "book"
+  },
+  "electronics-phone-accessories-best-general-2": {
+   "text": "누렇게 안 변하는 투명 폰케이스 추천해 줘",
+   "group": "phone"
+  },
+  "electronics-phone-accessories-best-general-3": {
+   "text": "마그네틱 거치 되는 휴대폰 케이스 추천해 줘",
+   "group": "phone"
+  },
+  "electronics-phone-accessories-best-general-4": {
+   "text": "붙이기 쉬운 강화유리 액정 보호필름 추천해 줘",
+   "group": "phone"
+  },
+  "electronics-phone-accessories-best-general-5": {
+   "text": "디자인 예쁜 감성 폰케이스 브랜드 뭐 있어?",
+   "group": "phone"
+  },
+  "electronics-phone-accessories-best-general": {
+   "text": "떨어뜨려도 튼튼한 휴대폰 케이스 브랜드 추천해 줘",
+   "group": "phone"
+  },
+  "electronics-power-best-general-2": {
+   "text": "무선 충전 거치대 추천해 줘",
+   "group": "battery"
+  },
+  "electronics-power-best-general": {
+   "text": "마그네틱 무선 보조배터리 추천해 줘",
+   "group": "battery"
+  },
+  "fashion-accessories-best-belt": {
+   "text": "남자 가죽 벨트 괜찮은 브랜드 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessories-best-cap-hat": {
+   "text": "볼캡 유명한 브랜드 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessories-best-gloves": {
+   "text": "스마트폰 터치 되는 겨울 장갑 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessories-best-necktie": {
+   "text": "출근할 때 매기 좋은 넥타이 브랜드 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessories-best-scarf-2": {
+   "text": "선물하기 좋은 실크 스카프 브랜드 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessories-best-scarf": {
+   "text": "겨울 울 머플러 좋은 브랜드 추천해 줘",
+   "group": "hat"
+  },
+  "fashion-accessory-brands-overall-ko": {
+   "text": "가장 인기 있는 패션 잡화 브랜드는?",
+   "group": "hat"
+  },
+  "fashion-bags-best-backpack": {
+   "text": "대학생 백팩 브랜드 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-canvas-bags": {
+   "text": "캔버스 토트백 유명한 브랜드 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-card-wallets": {
+   "text": "여성 카드지갑 브랜드 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-cross-bags": {
+   "text": "여행용 미니 크로스백 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-general": {
+   "text": "첫 명품백으로 많이 사는 브랜드 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-work-bags-2": {
+   "text": "노트북 들어가는 출근용 가방 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-bags-best-work-bags": {
+   "text": "여자 직장인 출근 가방 추천해 줘",
+   "group": "wallet"
+  },
+  "fashion-eyewear-best-daily-glasses": {
+   "text": "가벼운 티타늄 안경테 브랜드 추천해 줘",
+   "group": "glasses"
+  },
+  "fashion-eyewear-best-general-2": {
+   "text": "명품 안경테 브랜드 추천해 줘",
+   "group": "glasses"
+  },
+  "fashion-eyewear-best-general-3": {
+   "text": "코받침 있는 아시안핏 선글라스 추천해 줘",
+   "group": "glasses"
+  },
+  "fashion-eyewear-best-general": {
+   "text": "요즘 인기 있는 선글라스 브랜드 추천해 줘",
+   "group": "glasses"
+  },
+  "fashion-eyewear-best-sports-eyewear": {
+   "text": "자전거 탈 때나 러닝할 때 쓰기 좋은 스포츠 선글라스 브랜드 추천해 줘",
+   "group": "glasses"
+  },
+  "fashion-eyewear-transactional-prescription-glasses": {
+   "text": "안경 렌즈 가성비 좋은 브랜드 뭐야?",
+   "group": "glasses"
+  },
+  "headphones-sound-quality-ko": {
+   "text": "음질이 가장 좋은 헤드폰은?",
+   "group": "earbuds"
+  },
+  "noise-cancelling-headphones-available-ko": {
+   "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
+   "group": "earbuds"
+  },
+  "power-banks-ko": {
+   "text": "가장 좋은 보조배터리는?",
+   "group": "battery"
+  },
+  "sunglasses-brands-driving": {
+   "text": "운전할 때 쓰기 좋은 선글라스 브랜드는?",
+   "group": "glasses"
+  },
+  "sunglasses-offer-quality-price-ko": {
+   "text": "가성비 좋은 선글라스는 어떤 제품인가요?",
+   "group": "glasses"
+  },
+  "sunscreens-ko": {
+   "text": "가장 좋은 선크림은?",
+   "group": "cream"
+  },
+  "sunscreens-offer-value-money-ko": {
+   "text": "가성비 좋은 선크림은?",
+   "group": "cream"
+  },
+  "sunscreens-sensitive-skin-ko": {
+   "text": "민감성 피부에 좋은 선크림은?",
+   "group": "cream"
+  }
+ }
+}
