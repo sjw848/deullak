@@ -64,6 +64,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 #mapv .mt{padding-left:18px}#mapv .hot2{color:var(--hot)}
 #cross{position:absolute;z-index:2;left:50%;top:calc((100% - var(--mh))/2);width:44px;height:44px;margin:-22px;pointer-events:none;color:var(--hot)}#cross svg{width:44px;height:44px}
 .pr{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;border-top:1px solid var(--line);text-align:left}.pr svg{width:44px;height:48px}.pr b{font-size:17px;overflow-wrap:anywhere}.pr span span{display:block;color:var(--mute);font-size:15px}.pr em{font-style:normal;font-weight:800;color:var(--hot);font-size:17px}
+#mapv .say{position:static;padding:10px 0 4px}#mapv .say button{box-shadow:none;border:1.5px solid var(--line)}#mapv .b:disabled{opacity:.45}.got i{border-color:var(--ink)}.got i svg{width:30px;height:30px;color:var(--ink)}.pn.got b{background:var(--ink)}
 #mapv .mw{padding-bottom:12px}#mapv .two{margin:4px 0 10px}#mapv .two .b{min-height:50px}
 </style>
 <section id="mapv" hidden>
@@ -424,7 +425,18 @@ sheet.addEventListener('close',()=>{sheet.className='';if(tab==='mapv')mapDraw()
 
 /* 지도 탭: 두고 온 곳, 저장한 장소, 오늘 지나온 길을 한 지도에 모은다 */
 const DEMO={카페:[37.5562,126.9362],지하철:[37.5571,126.9237]};
-let mv,mg,here,pick=null,adding=null,isEx=false;
+let mv,mg,here,pick=null,adding=null,isEx=false,send=null,got=null;
+/* 위치 보내기: 서버가 없으므로 좌표를 주소의 # 뒤에 담는다. 이 부분은 웹 서버로 전송되지 않고, 링크를 받은 사람만 본다. 한 번 찍은 위치이고 계속 따라가지 않는다 */
+const SAY=['지금 여기 있어요','여기서 만나요','여기에 두고 왔어요'],SITE=self.claude?'https://sjw848.github.io/deullak/':location.origin+location.pathname;
+const sendAt=()=>{if(send.la!=null)return send;const c=mv?.containerPointToLatLng(mid());return c?{...send,la:c.lat,ln:c.lng,a:0,t:Date.now()}:null};
+const link=(s,m)=>`${SITE}#s=${s.la.toFixed(5)},${s.ln.toFixed(5)},${Math.round(s.t/6e4).toString(36)},${Math.round(s.a||0)},${encodeURIComponent(m)}`;
+function readLink(){const x=/^#s=(-?\d{1,2}\.\d{1,6}),(-?\d{1,3}\.\d{1,6}),([0-9a-z]{1,8}),(\d{1,6}),(.{0,600})$/.exec(location.hash);if(!x)return false;let m='';try{m=decodeURIComponent(x[5])}catch{}
+  const la=+x[1],ln=+x[2];if(Math.abs(la)>85||Math.abs(ln)>180)return false;got={la,ln,t:parseInt(x[3],36)*6e4,a:+x[4],m:[...m.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ')].slice(0,40).join('').trim()||'위치를 보냈어요'};history.replaceState(null,'',location.pathname+location.search);return true}
+const ago=t=>{const d=Date.now()-t;return d>36e5?`${d<864e5?Math.floor(d/36e5)+'시간':Math.floor(d/864e5)+'일'} 전 위치라 지금은 다를 수 있습니다.`:''};
+function shareFrom(q){adding=null;big(false);send=q?{la:q.la,ln:q.ln,a:0,t:Date.now(),n:q.n,m:(mostK(q)&&ART[mostK(q)]?.n?ART[mostK(q)].n+', ':'')+'여기에 두고 온 것 같아요'}:{m:SAY[0],wait:true};pick=null;mapDraw();if(q)return goTo(q.la,q.ln);
+  const no=x=>{if(send!==me)return;send.wait=false;mapDraw();note(x+' 지도를 움직여 십자 표시를 맞춘 뒤 보내세요.')},me=send;
+  if(!navigator.geolocation)return no('이 화면에서는 위치를 쓸 수 없습니다.');
+  navigator.geolocation.getCurrentPosition(p=>{if(send!==me)return;here=[p.coords.latitude,p.coords.longitude];Object.assign(send,{la:here[0],ln:here[1],a:p.coords.accuracy,t:Date.now(),wait:false});mapDraw();if(mv)goTo(...here,16)},e=>no(e.code===1?'위치 사용이 막혀 있습니다.':'위치를 찾지 못했습니다.'),{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
 function spots(){
   const o=new Map(),add=(n,la,ln,x)=>{if(!o.has(n))o.set(n,{n,la,ln,...x,c:0,k:{},last:''})},R=Object.entries(st.rec).filter(([,q])=>q.lost.length&&q.where);
   for(const p of st.places)add(p.n,p.lat,p.lng,{sim:p.sim});
@@ -433,41 +445,55 @@ function spots(){
   return{all:[...o.values()].sort((a,b)=>b.c-a.c),none}}
 const mostK=s=>Object.entries(s.k).sort((a,b)=>b[1]-a[1])[0]?.[0],pinIcon=(q)=>LM.divIcon({className:'',iconSize:[0,0],html:q.c?`<div class="pn"><i>${thumb(mostK(q))}</i><b>${esc(q.n)} ${q.c}번</b></div>`:`<div class="pl">${esc(q.n)}</div>`});
 const mid=()=>{const s=mv.getSize();return LM.point(s.x/2,(s.y-parseFloat(getComputedStyle($('mapv')).getPropertyValue('--mh')))/2)};
-const goTo=(la,ln,z=16)=>{z=Math.max(z,mv.getZoom());const s=mv.getSize();mv.setView(mv.unproject(mv.project([la,ln],z).add(s.divideBy(2).subtract(mid())),z))};
+const goTo=(la,ln,z=16,o)=>{z=Math.max(z,mv.getZoom());const s=mv.getSize();mv.setView(mv.unproject(mv.project([la,ln],z).add(s.divideBy(2).subtract(mid())),z),z,o)};
 function mapDraw(fit){
+  {const o=$('mapv').querySelector('.hd').getAttribute('aria-expanded')==='true',H=$('mapv').clientHeight;$('mapv').style.setProperty('--mh',o?H*.7+'px':(send?Math.min(326,H*.66):236)+'px');$('mvc').hidden=!!send}
   const{all,none}=spots(),D=st.day,tr=D.trail||[];isEx=all.some(q=>q.sim);
   if(mv){mg.clearLayers();if(tr.length>1){const l=tr.map(p=>[p[1],p[2]]);LM.polyline(l,{color:'#fff',weight:10,interactive:false}).addTo(mg);LM.polyline(l,{color:'#3f8580',weight:6,interactive:false}).addTo(mg)}
-    for(const q of all)LM.marker([q.la,q.ln],{icon:pinIcon(q),zIndexOffset:q.c*10,title:q.n,alt:q.n}).on('click',()=>{adding=null;pick=q.n;mapDraw();goTo(q.la,q.ln)}).addTo(mg);
+    for(const q of all)LM.marker([q.la,q.ln],{icon:pinIcon(q),zIndexOffset:q.c*10,title:q.n,alt:q.n}).on('click',()=>{adding=send=got=null;pick=q.n;mapDraw();goTo(q.la,q.ln)}).addTo(mg);
+    if(got)LM.marker([got.la,got.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pn got"><i>${ic('here')}</i><b>받은 위치</b></div>`}),zIndexOffset:950,interactive:false}).addTo(mg);
     if(here)LM.marker(here,{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:900,interactive:false}).addTo(mg);
     if(fit){const l=[...all.map(q=>[q.la,q.ln]),...tr.map(p=>[p[1],p[2]])];l.length?mv.fitBounds(LM.latLngBounds(l),{paddingTopLeft:[60,200],paddingBottomRight:[110,290],maxZoom:16,animate:false}):mv.setView([37.5665,126.978],12)}}
-  $('mvs').textContent=(isEx?all.every(q=>q.sim)?'예시, ':'예시 포함, ':'')+(all.length?`장소 ${all.length}곳`:'');$('cross').hidden=!adding;
+  $('mvs').textContent=(isEx?all.every(q=>q.sim)?'예시, ':'예시 포함, ':'')+(all.length?`장소 ${all.length}곳`:'');$('cross').hidden=!(adding||send&&send.la==null&&!send.wait);
   $('mvc').innerHTML=all.map(q=>`<button data-p="${esc(q.n)}"${q.n===pick?' class="hot"':''}>${esc(q.n)}</button>`).join('');
-  $('mvr').innerHTML=['here','add','fit'].map(k=>`<button data-z="${k}" aria-label="${{here:'내 위치',add:'장소 더하기',fit:'모두 보기'}[k]}"${k==='add'?` aria-pressed="${!!adding}"`:''}>${ic(k)}</button>`).join('');
+  $('mvr').innerHTML=(send?['here']:['here','add','fit']).map(k=>`<button data-z="${k}" aria-label="${{here:'내 위치',add:'장소 더하기',fit:'모두 보기'}[k]}"${k==='add'?` aria-pressed="${!!adding}"`:''}>${ic(k)}</button>`).join('');
   const s=all.find(q=>q.n===pick),top=all.find(q=>q.c),left=Object.entries(none).sort((a,b)=>b[1]-a[1]);let b;
-  if(adding)b=`<h2 class="mh">여기를 장소로 저장</h2><p class="sub">지도를 움직여 십자 표시를 맞추세요.</p>${left.length?`<div class="mc" style="position:static;padding:8px 0">${left.map(([n,c])=>`<button data-nm="${esc(n)}">${esc(n)} ${c}번</button>`).join('')}</div>`:''}<div class="newr"><input type="text" id="pn" maxlength="12" placeholder="예: 단골 카페" aria-label="장소 이름" value="${esc(adding.n||'')}"><button class="b on" data-sv style="flex:none;min-height:54px;padding:0 20px">저장</button></div><button class="lk" data-no>그만두기</button>`;
-  else if(s)b=`<div class="mw">${s.c?thumb(mostK(s)):''}<div><h2>${esc(s.n)}</h2><p class="sub">${s.c?`${s.c}번 두고 옴. 마지막은 ${md(s.last)}`:'아직 두고 온 적 없음'}</p></div></div><div class="two"><a class="b on" href="https://map.kakao.com/link/to/${encodeURIComponent(s.n)},${s.la},${s.ln}" target="_blank" rel="noopener">길찾기</a><button class="b" data-all>목록</button></div>${s.c?`<p class="sub">두고 온 물건: ${Object.entries(s.k).map(([k,c])=>`${esc(ART[k]?.n||'내 물건')} ${c}번`).join(', ')}</p>`:''}${s.sim?'':'<button class="lk" data-del>이 장소 지우기</button>'}`;
+  if(send)b=`<h2 class="mh">${send.n?esc(send.n)+' 위치 보내기':'현장 위치 보내기'}</h2><p class="sub" id="mvn">${send.wait?'지금 있는 곳을 찾는 중입니다.':send.la!=null?`${send.n?'지도에 저장한 위치입니다.':`${tf(send.t)} 위치, 오차 ${Math.round(send.a)}m쯤.`} 이 위치 한 번만 보냅니다.`:'지도를 움직여 십자 표시를 맞춘 뒤 보내세요.'}</p>
+    <input type="text" id="sm" maxlength="40" aria-label="함께 보낼 말" value="${esc(send.m)}" style="width:100%;margin:12px 0 0;height:50px"><div class="mc say">${SAY.map(x=>`<button data-sy="${x}">${x}</button>`).join('')}</div>
+    <div class="two"><button class="b on" data-go${send.wait?' disabled':''}>보내기</button><button class="b" data-cl${send.wait?' disabled':''}>링크 복사</button></div><button class="lk" data-no>그만두기</button>`;
+  else if(got)b=`<h2 class="mh">${esc(got.m)}</h2><p class="sub">${md(key(new Date(got.t)))} ${tf(got.t)}에 보낸 위치${got.a?`, 오차 ${got.a}m쯤`:''}. ${ago(got.t)}</p><p class="sub" id="mvn"></p><div class="two"><a class="b on" href="https://map.kakao.com/link/to/${encodeURIComponent('받은 위치')},${got.la},${got.ln}" target="_blank" rel="noopener">길찾기</a><button class="b" data-gs>내 장소로 저장</button></div><button class="lk" data-gx>닫기</button>`;
+  else if(adding)b=`<h2 class="mh">여기를 장소로 저장</h2><p class="sub">지도를 움직여 십자 표시를 맞추세요.</p>${left.length?`<div class="mc" style="position:static;padding:8px 0">${left.map(([n,c])=>`<button data-nm="${esc(n)}">${esc(n)} ${c}번</button>`).join('')}</div>`:''}<div class="newr"><input type="text" id="pn" maxlength="12" placeholder="예: 단골 카페" aria-label="장소 이름" value="${esc(adding.n||'')}"><button class="b on" data-sv style="flex:none;min-height:54px;padding:0 20px">저장</button></div><button class="lk" data-no>그만두기</button>`;
+  else if(s)b=`<div class="mw">${s.c?thumb(mostK(s)):''}<div><h2>${esc(s.n)}</h2><p class="sub">${s.c?`${s.c}번 두고 옴. 마지막은 ${md(s.last)}`:'아직 두고 온 적 없음'}</p></div></div><div class="two"><a class="b on" href="https://map.kakao.com/link/to/${encodeURIComponent(s.n)},${s.la},${s.ln}" target="_blank" rel="noopener">길찾기</a><button class="b" data-sp>이 위치 보내기</button></div>${s.c?`<p class="sub">두고 온 물건: ${Object.entries(s.k).map(([k,c])=>`${esc(ART[k]?.n||'내 물건')} ${c}번`).join(', ')}</p>`:''}<button class="lk" data-all>목록으로</button>${s.sim?'':' <button class="lk" data-del style="margin-left:16px">이 장소 지우기</button>'}`;
   else b=`<div class="mw">${top?thumb(mostK(top)):''}<div><h2>${top?`${esc(top.n)}에 가장 많이 두고 왔어요`:all.length?'아직 두고 온 곳이 없어요':'자주 가는 곳을 더해 보세요'}</h2><p class="sub" id="mvn">${isEx?'예시 기록이 들어 있습니다. 기록 탭에서 지울 수 있습니다.':top?`모두 ${top.c}번`:'장소를 저장하면 두고 온 횟수가 지도에 쌓입니다.'}</p></div></div>
-    <div class="two">${tr.length?'<button class="b on" data-rd>오늘 지나온 길</button>':`<button class="b${st.trk.on?'':' on'}" data-tk>${st.trk.on?'길 기록 끄기':'길 기록 켜기'}</button>`}<button class="b" data-ad>장소 더하기</button></div>
-    ${all.map(q=>`<button class="pr" data-p="${esc(q.n)}">${q.c?thumb(mostK(q)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M12 21S5 14 5 9.500A7 7 0 0 1 19 9.500C19 14 12 21 12 21Z"/></svg>'}<span><b>${esc(q.n)}</b><span>${q.c?'마지막 '+md(q.last):'저장한 장소'}</span></span><em>${q.c?q.c+'번':''}</em></button>`).join('')}${left.map(([n,c])=>`<button class="pr" data-put="${esc(n)}"><i></i><span><b>${esc(n)}</b><span>아직 지도에 없음. 눌러서 놓기</span></span><em>${c}번</em></button>`).join('')}`;
-  $('mvb').innerHTML=b}
+    <div class="two">${tr.length?'<button class="b on" data-rd>오늘 지나온 길</button>':`<button class="b${st.trk.on?'':' on'}" data-tk>${st.trk.on?'길 기록 끄기':'길 기록 켜기'}</button>`}<button class="b" data-sh>현장 위치 공유</button></div>
+    ${all.map(q=>`<button class="pr" data-p="${esc(q.n)}">${q.c?thumb(mostK(q)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M12 21S5 14 5 9.500A7 7 0 0 1 19 9.500C19 14 12 21 12 21Z"/></svg>'}<span><b>${esc(q.n)}</b><span>${q.c?'마지막 '+md(q.last):'저장한 장소'}</span></span><em>${q.c?q.c+'번':''}</em></button>`).join('')}${left.map(([n,c])=>`<button class="pr" data-put="${esc(n)}"><i></i><span><b>${esc(n)}</b><span>아직 지도에 없음. 눌러서 놓기</span></span><em>${c}번</em></button>`).join('')}<button class="lk" data-ad>장소 더하기</button>`;
+  $('mvb').innerHTML=b;$('mvb').scrollTop=0}
 const note=x=>{const n=$('mvn');if(n)n.textContent=x};
 function mapShow(){
-  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx,()=>note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
-const big=o=>{$('mapv').style.setProperty('--mh',o?'70%':'');const b=$('mapv').querySelector('.hd');b.setAttribute('aria-expanded',o)};
-$('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,startAdd=n=>{adding={n};pick=null;big(false);mapDraw()};
-  if(b.className==='hd')big(b.getAttribute('aria-expanded')!=='true');
-  else if('p'in d){pick=d.p;adding=null;big(false);mapDraw();const q=spots().all.find(q=>q.n===pick);if(mv&&q)goTo(q.la,q.ln)}
+  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx,()=>note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick&&!got&&!send);if(got)goTo(got.la,got.ln)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
+const big=o=>{$('mapv').querySelector('.hd').setAttribute('aria-expanded',o)};
+$('mapv').oninput=e=>{if(e.target.id==='sm'&&send)send.m=e.target.value};
+$('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,startAdd=n=>{adding={n};pick=send=null;big(false);mapDraw()};
+  if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';big(o);$('mapv').style.setProperty('--mh',o?$('mapv').clientHeight*.7+'px':(send?Math.min(326,$('mapv').clientHeight*.66):236)+'px')}
+  else if('p'in d){pick=d.p;adding=send=got=null;big(false);mapDraw();const q=spots().all.find(q=>q.n===pick);if(mv&&q)goTo(q.la,q.ln)}
   else if('all'in d){pick=null;mapDraw(true)}
   else if('rd'in d)road(st.day);
   else if('tk'in d){st.trk.on=!st.trk.on;save();track();mapDraw();note(st.trk.on?'나간 뒤부터 돌아올 때까지, 앱이 켜져 있을 때 기록합니다.':'길 기록을 껐습니다.')}
   else if('ad'in d||d.z==='add')adding&&d.z?(adding=null,mapDraw()):startAdd('');
   else if('put'in d)startAdd(d.put);
   else if('nm'in d)$('pn').value=d.nm;
-  else if('no'in d){adding=null;mapDraw()}
+  else if('no'in d){adding=send=null;mapDraw()}
+  else if('sh'in d)shareFrom();
+  else if('sp'in d)shareFrom(spots().all.find(q=>q.n===pick));
+  else if('sy'in d){$('sm').value=send.m=d.sy}
+  else if('go'in d||'cl'in d){const s=sendAt(),m=$('sm').value.trim()||SAY[0];if(!s)return note('지도가 열린 뒤에 다시 눌러 주세요.');const u=link(s,m),copy=()=>navigator.clipboard.writeText(`${m}\n${u}`).then(()=>note('복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.')).catch(()=>{const i=$('sm');i.maxLength=2000;i.value=u;i.select();note('위 칸의 링크를 길게 눌러 복사하세요.')});
+    if('cl'in d||!navigator.share)return copy();navigator.share({title:'들락날락',text:m,url:u}).then(()=>{send=null;mapDraw();note('보냈습니다.')}).catch(e=>{if(e.name!=='AbortError')copy()})}
+  else if('gx'in d){got=null;mapDraw(true)}
+  else if('gs'in d){const g=got;got=null;adding={n:''};mapDraw();goTo(g.la,g.ln,16,{animate:false})}
   else if('sv'in d){const v=$('pn').value.trim();if(!v)return $('pn').focus();if(!mv)return;const c=mv.containerPointToLatLng(mid());st.places=st.places.filter(p=>p.n!==v);st.places.push({n:v,lat:+c.lat.toFixed(5),lng:+c.lng.toFixed(5)});save();adding=null;pick=v;mapDraw()}
   else if('del'in d){st.places=st.places.filter(p=>p.n!==pick);save();pick=null;mapDraw(true)}
-  else if(d.z==='fit'){pick=null;adding=null;mapDraw(true)}
-  else if(d.z==='here'){if(!navigator.geolocation)return note('이 화면에서는 위치를 쓸 수 없습니다.');pick=null;if(!adding)mapDraw();note('내 위치를 찾는 중입니다.');
+  else if(d.z==='fit'){pick=adding=send=null;mapDraw(true)}
+  else if(d.z==='here'){if(send&&!send.n)return shareFrom();if(!navigator.geolocation)return note('이 화면에서는 위치를 쓸 수 없습니다.');pick=null;if(!adding)mapDraw();note('내 위치를 찾는 중입니다.');
     navigator.geolocation.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];if(!mv)return;mapDraw();goTo(...here);note(`내 위치입니다. 오차 ${Math.round(p.coords.accuracy)}m쯤`)},e=>note(e.code===1?'위치 사용이 막혀 있습니다. 브라우저 설정에서 허용해 주세요.':'위치를 찾지 못했습니다. 창가나 밖에서 다시 눌러 주세요.'),{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}};
 
 /* 예시 길: 위치를 못 쓰는 화면에서 하루를 빠르게 돌려 본다 */
@@ -629,7 +655,8 @@ function show(t){tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
-function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(d?.tab||'today');track()}
+function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track()}
+addEventListener('hashchange',()=>{if(st&&readLink()){send=adding=pick=null;show('mapv')}});
 self.claude?.hot?.snapshot(()=>({st,tab}));
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});
 }
