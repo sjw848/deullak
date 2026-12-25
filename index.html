@@ -70,6 +70,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px}
 .x{width:44px;height:44px;font-size:22px;color:var(--mute)}
 .cond{margin-top:34px}
+.ais{list-style:none;margin:12px 0;padding:0}.ais li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.ais svg{width:44px;height:48px}.ais a,#ai-r a{color:inherit;text-underline-offset:4px}.ais strong{color:var(--hot)}
 .cond h2,.often h2{font-size:18px;font-weight:700}
 .cond label{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--line)}
 .cond input[type=checkbox]{width:26px;height:26px;accent-color:var(--ink)}
@@ -87,6 +88,7 @@ select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--in
     <label>위치 기록하기<input type="checkbox" id="g-on"></label>
     <label>기록 간격<select id="g-gap"><option value="1">1분마다</option><option value="5">5분마다</option><option value="10">10분마다</option><option value="30">30분마다</option></select></label>
     <button class="lk" id="g-del">위치 기록 모두 지우기</button></div>
+  <div class="cond" id="ai"><h2>AI에게 물건을 추천받으면</h2><p class="sub" id="ai-s">답변을 세어 둔 자료를 불러오는 중입니다.</p><ul class="ais" id="ai-l"></ul><p class="sub" id="ai-r"></p></div>
 </section>
 
 <style>
@@ -466,6 +468,16 @@ function resync(){const D=st.day;if(D.ph!=='out')return;D.items=pickToday();D.of
 
 function things(){$('things').innerHTML=st.things.map(t=>`<li><label class="chg" title="사진으로 바꾸기">${thumb(t.k)}<input type="file" accept="image/*" data-p="${t.id}" aria-label="${esc(t.n)} 사진으로 바꾸기"></label><b>${esc(t.n)}</b><select id="w${t.id}" data-w="${t.id}" aria-label="${esc(t.n)} 챙길 때">${Object.entries(WHEN).map(([k,v])=>`<option value="${k}"${k===t.w?' selected':''}>${v}</option>`).join('')}</select><button class="x" data-x="${t.id}" aria-label="${esc(t.n)} 지우기">×</button></li>`).join('')||'<li style="display:block;padding:20px 0">아직 물건이 없습니다.</li>';
   const c=st.cond;$('c-rain').value=c.rain;$('c-dry').checked=c.dry;$('c-cold').checked=c.cold;$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap}
+/* GenRank.com 답변에서 센 것. 내 물건과 짝이 되는 카테고리만 보여 준다 */
+const G='https://www.genrank.com/ko-kr/',PAIR={battery:'battery',cable:'battery',earbuds:'earbuds',phone:'phone',lipbalm:'lipbalm',cream:'cream',glasses:'glasses',book:'book',wallet:'wallet',bag:'wallet',gloves:'hat',hat:'hat',scarf:'hat'},
+ GN={battery:'충전기·보조배터리',earbuds:'이어폰·헤드폰',phone:'휴대폰 액세서리',lipbalm:'립 메이크업',cream:'선크림',glasses:'안경·선글라스',book:'전자책 리더기',wallet:'가방·지갑',hat:'패션 잡화'};
+let ai=null;const wk=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`;
+async function facts(){
+  if(!ai)try{const r=await fetch('data/genrank.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;ai=await r.json()}catch{$('ai-s').textContent='지금은 자료를 불러오지 못했습니다. 물건 챙기기는 그대로 쓸 수 있습니다.';$('ai-l').innerHTML='';return}
+  const n=x=>x.toLocaleString('ko'),mine=[...new Set(st.things.map(t=>PAIR[t.k]).filter(g=>ai.groups[g]))],T=ai.all.topics;
+  $('ai-s').innerHTML=`AI 답변 ${n(ai.all.answers)}편 가운데 들고 다니기 좋다고 한 답은 ${n(T.carry)}편, 잃어버리는 일을 말한 답은 <b>${n(T.lost)}편</b>입니다.`;
+  $('ai-l').innerHTML=mine.map(g=>{const x=ai.groups[g],t=x.topics;return`<li>${thumb(ART[g]?g:'tag')}<span><a href="${G}c/${ai.categories[g]}" target="_blank" rel="noopener">${GN[g]}</a> 답변 ${n(x.answers)}편. 휴대 ${n(t.carry)}편, 분실 <strong>${n(t.lost)}편</strong></span></li>`}).join('')||'<li style="display:block">아직 짝이 되는 자료가 없습니다. 이어폰이나 보조배터리를 더하면 나옵니다.</li>';
+  $('ai-r').innerHTML=`출처 <a href="${G}" target="_blank" rel="noopener">GenRank.com</a>, ${wk(ai.from)} 주부터 ${wk(ai.to)} 주까지 측정. 답변에 나온 낱말로 셌습니다.`}
 $('things').onchange=e=>{if(e.target.dataset.p)return photo(e.target.files[0],{id:+e.target.dataset.p});const t=st.things.find(x=>x.id===+e.target.dataset.w);t.w=e.target.value;resync();save()};
 $('things').onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;st.things=st.things.filter(t=>t.id!==+x.dataset.x);resync();save();things()};
 $('addmine').onclick=()=>choose(false);
@@ -497,7 +509,7 @@ $('daycard').onclick=()=>card(sel);
 $('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
 
 function show(t){tab=t;for(const x of['today','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(t==='mine')things();if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+  if(t==='mine'){things();facts()}if(t==='log'){view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
