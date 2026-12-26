@@ -252,6 +252,34 @@ ok('정상 자료는 읽을 때 하나도 바뀌지 않는다. 예전 버전 자
     trip: { id: 1, date: '2026-12-26', ph: 'out', items: [], own: [], trail: [], tout: 0, tback: 0 }, trips: [{ id: 2, date: '2026-12-20', ph: 'done', items: [{ id: 1, n: '지갑', k: 'wallet', y: '매일', got: true }], own: [], trail: [], tout: Date.now() - 864e5, tback: 0, was: [], kept: [] }], finds: [] };
   assert.deepEqual(plain(reload(old)), old); clear();
 });
+/* ---------- 버스·택시에 두고 내렸을 때 */
+ok('적은 이름이 버스인지 택시인지 가린다. 끝말이 타는 것일 때만 보고, 시내버스가 아닌 것은 확실히 적었을 때만', () => {
+  const is = (kind, ...l) => assert.deepEqual(l.map(x => [x, Rl.rideOf(x)]), l.map(x => [x, kind]));
+  is('taxi', '택시', '택시 2', '카카오택시', '카카오T', '카카오 티', '회사 택시', '택시 안');
+  is('bus', '버스', '버스 2', '273번 버스', '마을버스', '버스 273번', '마을버스 마포09', '버스 안', '학교 가는 버스', '회사 앞 버스', '273번 버스(회사)', '회사 버스', '학원 버스', '터미널에서 탄 버스', '환승 버스');
+  is('coach', '고속버스', '시외 버스', '공항버스', '통근버스', '셔틀버스', '공항리무진 버스', '고속버스 안');
+  is('', '버스정류장', '버스정류장 2', '택시 승강장', '버스터미널', '버스회사', '택시 회사 2', '택시 회사 사무실', '택시기사 식당', '콜럼버스 카페', '콜럼버스', '버스킹 공연장', '지하철', '카페', '타고 온 길', '차', '');
+});
+ok('택시 카드번호는 안내가 말한 만큼만 적는다. 다산콜센터가 조회해 준다고 하지 않는다', () => {
+  const card = Rl.rideGuide('택시', { n: '서울', by: 'gps' }).match(/<li>[^<]*카드번호[^<]*<\/li>/)[0];
+  assert.doesNotMatch(card, /다산|콜센터|02-120|영수증이 없어도/);
+});
+ok('서울 번호는 서울이라고 밝히고 지역번호까지 적는다. 다른 지역이면 서울 것이라고 먼저 말한다', () => {
+  for (const n of ['버스', '택시']) {
+    const g = Rl.rideGuide(n, { n: '서울', by: 'gps' });
+    assert.match(g, /서울 (버스|택시) 안내/); assert.match(g, /href="tel:02-120"/); assert.doesNotMatch(g, /href="tel:120"/); assert.doesNotMatch(g, /날씨 지역/);
+    assert.match(Rl.rideGuide(n, { n: '부산', by: 'gps' }), /날씨 지역은 부산이에요\..*서울 것/); assert.match(Rl.rideGuide(n, { n: '제주', by: 'pick' }), /날씨 지역은 제주예요/);
+    for (const c of [{ n: '서울', by: 'first' }, { n: '내 위치', by: 'gps' }]) assert.doesNotMatch(Rl.rideGuide(n, c), /날씨 지역/);
+  }
+  const g = Rl.rideGuide('<b>고속버스', { n: '서울', by: 'gps' });
+  assert.doesNotMatch(g, /02-120|<b>고속/); assert.match(g, /버스 회사/);
+});
+ok('보내기는 되는 브라우저에서만 보이고, 부르기 전에는 아무것도 나가지 않는다', () => {
+  const sent = [], nav = { share: async d => sent.push(d) };
+  assert.equal(Rl.canSend(nav), true); assert.equal(Rl.canSend({}), false); assert.equal(Rl.canSend({ share() {}, canShare: () => false }), false); assert.equal(sent.length, 0);
+  const text = Rl.reportText([['물건', '우산'], ['들른 곳', '카페, 택시']]); assert.equal(text, '물건: 우산\n들른 곳: 카페, 택시'); assert.match(Rl.reportText([['물건', '우산']], true), /^\(예시\)\n물건: 우산$/);
+  Rl.send(nav, text); assert.deepEqual(sent, [{ title: '잃어버린 물건', text }]);
+});
 /* 오프라인용 목록에서 파일 하나가 빠지거나 없는 이름이 들어가면, 끊겼을 때 화면이 안 뜨거나 담기가 통째로 실패한다 */
 const { readdirSync, existsSync } = await import('node:fs'), at = p => new URL('../' + p, import.meta.url);
 ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 파일은 없다', () => {
