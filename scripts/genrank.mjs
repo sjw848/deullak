@@ -31,6 +31,26 @@ export const TOPICS = [
   ['late', '오래 나가 있는 날을 말한 답', /하루\s?종일|장시간|온종일|출퇴근/],
 ];
 
+// 물건을 꺼내 쓰는 곳. 답변 한 편에 그 곳 이야기가 있는지 센다. 카페인, 버스트처럼 다른 말은 뺀다.
+export const PLACES = [
+  ['subway', '지하철', /지하철|전철/],
+  ['bus', '버스', /버스(?!트|킹|터)/],
+  ['train', '기차', /기차|KTX|열차/i],
+  ['plane', '비행기', /비행기|기내|공항/],
+  ['car', '차', /운전|차\s?안|차량|자동차/],
+  ['cafe', '카페', /(?<!스터디\s?)카페(?!인)/],
+  ['food', '식당', /식당|레스토랑|음식점/],
+  ['office', '회사', /사무실|오피스|직장|출근/],
+  ['school', '학교', /학교|강의실|통학|등교|대학생/],
+  ['library', '도서관', /도서관|독서실|스터디\s?카페/],
+  ['gym', '헬스장', /헬스장|피트니스|헬스\s?클럽|웨이트/],
+  ['sea', '바다·수영장', /바다|해변|해수욕|수영장|물놀이|워터파크/],
+  ['hill', '산·캠핑장', /등산|산행|캠핑/],
+  ['hotel', '숙소', /숙소|호텔|리조트/],
+  ['desk', '책상', /책상|데스크/],
+  ['bed', '침대', /침대|취침|잠들기|누워서/],
+];
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let used = 0, last = 0;
 class Stop extends Error {}
@@ -57,7 +77,7 @@ async function get(path, params = {}) {
 const read = f => readFile(f, 'utf8').then(JSON.parse).catch(() => null);
 
 export function count(files, groupOf) {
-  const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])) });
+  const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])), places: Object.fromEntries(PLACES.map(p => [p[0], 0])) });
   const all = blank(), groups = {}, qs = {};
   for (const f of files) {
     const q = f.question, g = groupOf(q.slug); if (!g) continue;
@@ -68,6 +88,7 @@ export function count(files, groupOf) {
       for (const [id, , re] of TOPICS) if (re.test(t)) {
         all.topics[id]++; groups[g].topics[id]++; qs[q.slug].topics[id]++;
       }
+      for (const [id, , re] of PLACES) if (re.test(t)) { all.places[id]++; groups[g].places[id]++; qs[q.slug].places[id]++; }
     }
   }
   return { all, groups, questions: qs };
@@ -100,7 +121,7 @@ async function main() {
   if (!files.length) throw new Error('받은 답변이 없습니다. ' + note);
   const owner = Object.fromEntries(Object.entries(plan.q).flatMap(([g, l]) => l.map(s => [s, g]))), c = count(files, s => owner[s]);
   const weeks = [...new Set(files.map(f => f.week_start))].sort();
-  const out = { source: 'GenRank.com', updated: new Date().toISOString(), from: weeks[0], to: weeks.at(-1), weeks: weeks.length, complete: !note, categories: plan.cats, topics: Object.fromEntries(TOPICS.map(t => [t[0], t[1]])), ...c };
+  const out = { source: 'GenRank.com', updated: new Date().toISOString(), from: weeks[0], to: weeks.at(-1), weeks: weeks.length, complete: !note, categories: plan.cats, topics: Object.fromEntries(TOPICS.map(t => [t[0], t[1]])), places: Object.fromEntries(PLACES.map(p => [p[0], p[1]])), ...c };
   await writeFile(OUT, JSON.stringify(out, null, 1));
   const line = `답변 ${c.all.answers}편, ${out.from}~${out.to}`; console.log(line);
   for (const [id, label] of TOPICS) console.log(String(c.all.topics[id]).padStart(6), label);
