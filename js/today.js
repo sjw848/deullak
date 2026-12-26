@@ -35,7 +35,7 @@ const air = () => { const s = W.sky(NM[peek] && peek); return s === 'snow' || s 
 function shelf() {
   const t = st.trip, box = $('stand'), n = t.items.length + 1, cells = [...t.items.map(i => ({ ...i, ...look(t, i) })), { plus: 1, say: '오늘 물건 더하기' }];
   box.style.minHeight = n > 8 ? `${Math.ceil(n / 4) * 104 + 44}px` : '';
-  $('today').style.setProperty('--rows', Math.ceil(n / Math.max(2, Math.floor((box.clientWidth - 28) / 70))));      // 진열장이 몇 줄일지. 아주 낮은 폰에서 줄마다 자리를 지킨다(app.css)
+  $('today').classList.toggle('row1', n <= Math.floor((box.clientWidth - 28) / 70));      // 진열장이 한 줄에 들어가는지(app.css의 아주 낮은 폰)
   const w = W0 = box.clientWidth, h = H0 = box.clientHeight; if (!w || !h) return;
   const sig = JSON.stringify([w, h, air(), cells.map(c => [c.id, c.n, c.k, c.y])]);
   if (sig !== drawn) {
@@ -154,7 +154,7 @@ function leave(all) {
 const huntLost = t => { const i = t.items.find(T.isLost); if (i) app.hunt(i, t); };
 
 const acts = {
-  go: () => { buzz('go'); leave(true); }, some: () => leave(false),
+  go: () => { buzz('go'); leave(true); }, some: () => { buzz(T.taken(st.trip).length < T.ready(st.trip).length ? 'miss' : 'go'); leave(false); },
   seen: () => { T.seenAll(st.trip); if (st.trk.on) point(true); save(); render(); },
   home: () => { if (st.trk.on) point(true); T.arrive(st.trip); save(); track(); render(); },
   all: () => { T.finish(st.trip, true); save(); render(); },

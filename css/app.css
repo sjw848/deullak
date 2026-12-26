@@ -107,10 +107,10 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .lks{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 -8px}
 .now{margin-top:4px;font-size:18px;font-weight:600;line-height:1.4}
 .steps{margin-top:16px;border-top:1px solid var(--line)}.steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps span{flex:none;width:58px;color:var(--mute);font-variant-numeric:tabular-nums}
-/* 묻는 화면: 질문 옆의 읽어 주기. 화면 읽기에만 들리는 글(.vh) */
-.qline{display:flex;align-items:center;gap:10px}.qline h2{flex:1}
-.say{flex:none;width:58px;height:52px;display:grid;justify-items:center;align-content:center;gap:2px;border:1.5px solid #a9b6ae;border-radius:12px;background:#fff;font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap}
-.say svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* 묻는 화면: 링크 줄 끝의 읽어 주기(질문 옆에 두면 질문이 두 줄이 돼 낮은 폰에서 아래가 잘렸다). 화면 읽기에만 들리는 글(.vh) */
+.say{min-width:44px;justify-content:center;gap:4px;white-space:nowrap}
+.say svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:340px){.say span{display:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* AI가 말하지 않은 것 */
 .rule{margin-top:6px;font-size:14px;line-height:1.5}.rule summary{display:flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.rule dt{margin-top:6px;font-weight:800}.rule p{margin-top:8px}.rule a{text-decoration:underline;text-underline-offset:3px}
@@ -168,7 +168,7 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 /* 아주 낮은 창에서도 AI 추천의 출처까지 한 화면에 보이게 */
 @media(max-height:800px){#date{display:none}#today{grid-template-rows:auto minmax(176px,1fr)}#tip{padding:7px 10px 7px;margin-top:4px}#go{margin:0 -8px 5px}#go button{min-height:40px}.rec .up,.rec .no{min-height:40px;height:40px}#tip p{margin-top:1px;font-size:13px;line-height:1.35}#wx{min-height:36px;padding-top:0}#sky button{height:46px}#btns .b{min-height:48px}h1{font-size:30px}}
 /* 키가 낮은 폰(주소창이 있는 작은 폰)에서도 진열장 이름표가 큰 단추 뒤에 숨지 않게 */
-@media(max-height:600px){#line{display:none}#today{padding-top:6px}#sky{margin-top:4px}#wx{padding-top:2px}#wx button.on{min-height:32px}#tip{margin-top:3px;padding-top:5px;padding-bottom:5px}#go{margin-bottom:2px}#go button{min-height:36px}#stand{margin-top:0}#live{min-height:40px;padding:2px 12px;font-size:14px}#hint{font-size:14px;line-height:1.35}#btns .lk{min-height:36px}}
+@media(max-height:600px){#line{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#today{padding-top:6px}#sky{margin-top:4px}#wx{padding-top:2px}#tip{margin-top:3px;padding-top:5px;padding-bottom:5px}#go{margin-bottom:2px}#go button{min-height:36px}#stand{margin-top:0}#live{min-height:40px;padding:2px 12px;font-size:14px}#hint{font-size:14px;line-height:1.35}}
 .gr{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.gr b{color:var(--hot)}
 .asks li{border-top:1px solid var(--line)}.asks a{display:flex;align-items:center;min-height:46px}
 /* 날씨 지역 */
@@ -215,8 +215,8 @@ summary{min-height:48px;display:flex;align-items:center;gap:8px;margin-top:20px;
 .in .two+.sub{margin-top:10px}
 #btns .pair{flex:1 0 100%;display:flex;justify-content:center;gap:22px;margin-bottom:-12px}#btns .pair .lk{flex:none;margin:0}
 /* 모양이 작아도 누르는 곳은 44px. 레이아웃은 그대로 두고 눌리는 자리만 넓힌다 */
-#sky button,#go button,.rec .up,.rec .no,#fact .tocmp,#map-t button,#map-n button,.ais span a{position:relative}
-#sky button::after,#go button::after,.rec .up::after,.rec .no::after,#fact .tocmp::after,#map-t button::after,#map-n button::after,.ais span a::after,#map-h::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+#sky button,#go button,.rec .up,.rec .no,#fact .tocmp,#map-t button,#map-n button,.ais span a,#live{position:relative}
+#sky button::after,#go button::after,.rec .up::after,.rec .no::after,#fact .tocmp::after,#map-t button::after,#map-n button::after,.ais span a::after,#live::after,#map-h::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 /* 첫 화면의 ‘지하철 비교’ 글자는 아래의 큰 단추에 가리지 않게 위로 넓힌다 */
 #fact .tocmp::after{top:auto;bottom:3px;transform:translateX(-50%)}
 /* 접는 손잡이는 가운데만 아래위로 넓힌다. 지도 출처 글을 덮지 않게 */
@@ -225,6 +225,6 @@ summary{min-height:48px;display:flex;align-items:center;gap:8px;margin-top:20px;
 @media(max-height:660px){#go{padding-block:4px;margin-top:-2px;margin-bottom:0}}
 /* 칸이 좁은 달력: 화면 끝까지 써서 날짜 칸을 넓힌다 */
 @media(max-width:340px){#lg-c{gap:4px 0;margin-inline:-16px}}
-/* 아주 낮은 폰(주소창이 있는 작은 아이폰): 진열장 이름표가 큰 단추 뒤로 숨지 않게 한다.
-   두 줄이 되면 물건이 알아볼 만한 크기를 지키고, 나머지는 밀어서 본다 */
-@media(max-height:600px){#line{display:none}#today{grid-template-rows:auto minmax(calc(var(--rows,1) * 86px + 44px),1fr)}#btns{padding-top:10px;padding-bottom:8px}}
+/* 아주 낮은 폰(주소창이 있는 작은 아이폰): 진열장이 한 줄이면 자리를 덜 잡아 밀 거리를 줄인다.
+   두 줄부터는 위의 176px 그대로 둔다. 더 키우면 그림은 커지지만 아랫줄 이름표가 큰 단추 뒤로 간다 */
+@media(max-height:600px){#today.row1{grid-template-rows:auto minmax(130px,1fr)}#btns{padding-top:6px;padding-bottom:8px}#btns .lk,#btns .pair{margin-bottom:-8px}}
