@@ -1,3 +1,5 @@
+jsQR 1.4.0, Apache License 2.0: JSQR-LICENSE.txt, https://github.com/cozmo/jsQR
+
 qrcode-generator 2.0.4, MIT License
 Copyright (c) 2009 Kazuhiko Arase
 https://github.com/kazuhikoarase/qrcode-generator
