@@ -122,7 +122,7 @@ const draw = {
       html: `<h2>어디어디 들렀나요?</h2><p class="sub" id="mn" role="status">${say}</p>${P.pin ? `${chips}
         <div class="two">${P.list.length ? bt('pop', '하나 빼기') : bt('ex', '예시로 해 보기')}${go('다 넣었어요')}</div><div class="lks">${lk('nopin', '지도 없이 고르기')}${got}</div>`
         : `<ol class="went">${P.list.map((q, i) => `<li><button data-m="drop" data-v="${i}" aria-label="${esc(q.n)} 빼기"><i>${i + 1}</i>${esc(q.n)}<b aria-hidden="true">×</b></button></li>`).join('')}</ol>${chips}
-        <div class="lks">${lk('pin', '지도에 자리도 찍기')}${lk('ex', '예시로 해 보기')}${got}</div><div class="act">${go('찾기 시작')}</div>`}`
+        <div class="lks">${lk('pin', '지도에 자리도 찍기')}${P.list.length ? '' : lk('ex', '예시로 해 보기')}${got}</div><div class="act">${go('찾기 시작')}</div>`}`
     };
   },
   hunt() {
