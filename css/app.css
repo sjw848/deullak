@@ -60,15 +60,19 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 /* 오늘 가는 곳과 두고 오기 쉬운 물건 */
 #tip{padding:10px 12px 10px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1.5px #b4c0b8}
 #go-t{flex:none;align-self:center;margin-right:3px;font-size:15px;font-weight:800;white-space:nowrap}
-#go{display:flex;gap:6px;overflow-x:auto;margin:0 -12px 8px;padding:2px 12px;scrollbar-width:none}#go::-webkit-scrollbar{display:none}
+#go{display:flex;gap:6px;overflow-x:auto;margin:0 -10px 8px;padding:2px 0 2px 10px;border-radius:12px;scrollbar-width:none}#go::-webkit-scrollbar{display:none}
 #go button{flex:none;min-height:44px;padding:0 13px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1.5px #a9b6ae;font-size:15.5px;font-weight:600;white-space:nowrap}
 #go [aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none;font-weight:800}
+/* 끝의 › 단추는 미는 줄 안에 붙어 있어, 그 자리에서 밀어도 줄이 넘어간다 */
+#go [data-more]{position:sticky;right:0;width:44px;display:grid;place-items:center end;padding:0 4px 0 0;border-radius:0;box-shadow:none;background:linear-gradient(90deg,rgb(246 244 238/0),var(--paper) 30%)}
+#go svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}#go .end svg{transform:scaleX(-1)}
 .rec{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;column-gap:10px}
 .rec .th{width:40px;height:38px}.rec b{font-size:17px;line-height:1.3}.rec .up{min-height:44px;padding:0 15px;border-radius:11px;background:var(--ink);color:var(--paper);font-weight:700}.rec .no{height:44px;display:grid;place-items:center}.rec .no svg{width:20px;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
 #tip p{margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute)}.rec p{grid-column:1/-1}#tip p b{font-size:inherit;color:var(--hot)}
 #tip .dry{margin-top:7px;padding-top:7px;border-top:1px solid var(--line);color:var(--ink);font-weight:600}
-.when li{display:grid;grid-template-columns:36px auto minmax(0,1fr);align-items:center;gap:10px;min-height:40px;font-size:15.5px}.when .th{width:36px;height:34px}.when b{text-align:right;font-weight:800;color:var(--hot)}
+.when li{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:40px;font-size:15.5px;line-height:1.25}.when .th{width:36px;height:34px}.when b{text-align:right;font-weight:800;color:var(--hot)}
 .care .why{fill:var(--hot);font-weight:700}
+@media(max-width:340px){.when li{grid-template-columns:28px minmax(0,1fr) auto;gap:6px;font-size:14.5px}.when .th{width:28px}}
 /* 자료가 늦거나 없을 때 */
 .stat{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:14.5px;line-height:1.4;color:var(--mute)}.stat .lk{flex:none;font-weight:700;color:var(--ink)}
 #tip .stat{margin-top:0}
@@ -133,7 +137,10 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .ais{margin:12px 0;border-top:1px solid var(--line)}.ais li,.often li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}.ais .th{width:42px;height:44px}.ais .zero{color:var(--mute)!important;font-weight:500!important}.in h2:focus{outline:none}.ais span b{display:block;line-height:1.3}.ais span a{font-size:14.5px;color:var(--mute)}.ais em{font-style:normal;font-weight:700;color:var(--hot);white-space:nowrap}
 .fact{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
 .nav{display:flex}.nav button{width:46px;height:46px;display:grid;place-items:center}.nav button:disabled{opacity:.25}.nav svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.miss{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:14px;padding:12px 14px;border:2px dashed #d94c28;border-radius:14px;background:#fff4ec}.miss b{font-size:18px}.miss span{display:block;font-size:15px;color:var(--mute)}.miss .b{min-height:48px;font-size:16px}.miss .lk{grid-column:2/-1;justify-self:end;margin:-2px 0 -8px}
+/* 이름과 날짜는 윗줄을 다 쓰고 단추 둘은 아랫줄에 둔다. 옆에 두면 긴 이름이 단추 밑에 깔리고 폭 320에서는 날짜가 세 줄이 된다 */
+.miss{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:14px;padding:12px 14px;border:2px dashed #d94c28;border-radius:14px;background:#fff4ec}.miss div{grid-column:2/-1}.miss b{font-size:18px;overflow-wrap:anywhere}.miss span{display:block;font-size:15px;color:var(--mute)}.miss .b{grid-area:2/3;min-height:48px;padding:6px 18px;font-size:16px}.miss .lk{grid-area:2/1/3/3;justify-self:start}
+#lg-m .stat{margin-top:14px}
+#rn:disabled{opacity:.55;background:var(--soft)}
 #lg-c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:16px;text-align:center}#lg-c>span{font-size:14px;color:var(--mute)}
 #lg-c button{height:54px;display:grid;justify-items:center;align-content:center;gap:3px;border-radius:10px;border:2px solid transparent;font-size:16px;font-variant-numeric:tabular-nums}#lg-c button:disabled{color:#74857f;cursor:default}#lg-c .th{width:28px;height:24px}
 #lg-c u{height:4px;width:16px;border-radius:2px}#lg-c .ok{background:var(--soft);font-weight:700}#lg-c .ok u{background:var(--ink)}#lg-c .lost,#lg-c .fnd{font-size:13px;line-height:1.1;font-weight:700;gap:1px;border:2px solid var(--ink)}#lg-c .lost{border:2px dashed #d94c28;color:var(--hot)}#lg-c [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px}
@@ -159,7 +166,9 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 @media(max-height:600px){.how{font-size:14px}.pick button{height:76px;width:78px}#cross{width:40px;height:40px;margin:-20px}}
 .in h2+.big{margin-top:12px}
 /* 아주 낮은 창에서도 AI 추천의 출처까지 한 화면에 보이게 */
-@media(max-height:800px){#date{display:none}#today{grid-template-rows:auto minmax(176px,1fr)}#tip{padding:7px 10px 7px;margin-top:4px}#go{margin:0 -10px 5px}#go button{min-height:40px}.rec .up,.rec .no{min-height:40px;height:40px}#tip p{margin-top:1px;font-size:13px;line-height:1.35}#wx{min-height:36px;padding-top:0}#sky button{height:46px}#btns .b{min-height:48px}h1{font-size:30px}}
+@media(max-height:800px){#date{display:none}#today{grid-template-rows:auto minmax(176px,1fr)}#tip{padding:7px 10px 7px;margin-top:4px}#go{margin:0 -8px 5px}#go button{min-height:40px}.rec .up,.rec .no{min-height:40px;height:40px}#tip p{margin-top:1px;font-size:13px;line-height:1.35}#wx{min-height:36px;padding-top:0}#sky button{height:46px}#btns .b{min-height:48px}h1{font-size:30px}}
+/* 키가 낮은 폰(주소창이 있는 작은 폰)에서도 진열장 이름표가 큰 단추 뒤에 숨지 않게 */
+@media(max-height:600px){#line{display:none}#today{padding-top:6px}#sky{margin-top:4px}#wx{padding-top:2px}#wx button.on{min-height:32px}#tip{margin-top:3px;padding-top:5px;padding-bottom:5px}#go{margin-bottom:2px}#go button{min-height:36px}#stand{margin-top:0}#live{min-height:40px;padding:2px 12px;font-size:14px}#hint{font-size:14px;line-height:1.35}#btns .lk{min-height:36px}}
 .gr{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.gr b{color:var(--hot)}
 .asks li{border-top:1px solid var(--line)}.asks a{display:flex;align-items:center;min-height:46px}
 /* 날씨 지역 */

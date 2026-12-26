@@ -18,7 +18,9 @@ export const nameOf = k => k === 'glasses' ? '선글라스' : ART[k].n;
 export let data = null, tb = {};
 export const net = { state: 'wait' };
 const KEEP = 'deullak-genrank';
-const put = (d, state) => { data = d; tb = U.table(d); net.state = state; return d; };
+const put = (d, state) => { const t = U.table(d); data = d; tb = t; net.state = state; return d; };
+/* 화면이 읽는 칸이 다 있는 자료만 쓴다. 옛 모양이거나 깨진 자료로 그리면 화면을 그리다 멈춘다 */
+const sound = d => !!(d?.all?.answers && d.from && d.to && d.categories && Object.keys(d.questions || {}).length && d.groups && Object.values(d.groups).every(g => g?.topics));
 let busy = null;
 /* 받는 중에 또 부르면 같은 요청을 기다린다. onSlow는 3초가 지나도 안 오면 한 번 부른다 */
 export function load(onSlow) {
@@ -27,12 +29,12 @@ export function load(onSlow) {
     const t = setTimeout(() => { if (!data) { net.state = 'slow'; onSlow?.(); } }, 3000);
     try {
       const r = await fetch('data/genrank.json', { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw Error(r.status);
-      const d = await r.json(); if (!d.all?.answers || !Object.keys(d.questions || {}).length) throw Error('빈 자료');
+      const d = await r.json(); if (!sound(d)) throw Error('빈 자료');
       try { localStorage.setItem(KEEP, JSON.stringify(d)); } catch { /* 저장이 꽉 차도 이번에는 쓸 수 있다 */ }
       return put(d, 'ok');
     } catch (e) {
       let d = data; try { d ||= JSON.parse(localStorage.getItem(KEEP)); } catch { /* 받아 둔 것 없음 */ }
-      if (d?.all?.answers) return put(d, 'old');
+      if (sound(d)) return put(d, 'old');
       net.state = 'bad'; throw e;
     } finally { clearTimeout(t); busy = null; }
   })();

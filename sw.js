@@ -6,14 +6,16 @@
    사진 배경 지우기 모델(cut/, 19MB)은 커서 두지 않는다. 받는 동안 진행 막대가 보여야 해서다. */
 const KEEP = 'deullak-1';
 const SHELL = ['./', 'index.html', 'css/app.css', 'map/leaflet.css', 'map/leaflet.js', 'js/scene.js', 'manifest.webmanifest', 'icon.svg',
-  ...['app', 'art', 'extra', 'feel', 'genrank', 'hunt', 'log', 'main', 'make', 'map', 'photo', 'place', 'real', 'region', 'route', 'sheet', 'shelf', 'store', 'things', 'today', 'trail', 'trip', 'use', 'weather', 'vendor/qrcode'].map(n => `js/${n}.js`)];
+  ...['app', 'art', 'backup', 'extra', 'feel', 'genrank', 'hunt', 'log', 'main', 'make', 'map', 'photo', 'place', 'real', 'region', 'repair', 'route', 'sheet', 'shelf', 'store', 'things', 'today', 'trail', 'trip', 'use', 'weather', 'vendor/qrcode'].map(n => `js/${n}.js`)];
 const fresh = r => fetch(r.mode === 'navigate' ? r.url : r, { cache: 'no-cache' });
 self.addEventListener('install', e => e.waitUntil(caches.open(KEEP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('deullak-') && n !== KEEP).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin || /\/(data|cut)\//.test(u.pathname)) return;
-  const net = fresh(r).then(async a => { if (a.ok) await caches.open(KEEP).then(c => c.put(r, a.clone())).catch(() => {}); return a; });      // 저장 자리가 없어도 화면은 뜬다
+  const moved = a => r.mode === 'navigate' && a.redirected;     // 끝에 '/' 없는 주소처럼 서버가 옮겨 준 화면
+  const net = fresh(r).then(async a => { if (a.ok && !moved(a)) await caches.open(KEEP).then(c => c.put(r, a.clone())).catch(() => {}); return a; });      // 저장 자리가 없어도 화면은 뜬다
   e.waitUntil(net.catch(() => {}));
-  e.respondWith(net.then(async a => a.ok ? a : await (await caches.open(KEEP)).match(r) || a,
+  /* 옮겨 온 응답을 화면 요청에 그대로 주면 브라우저가 열지 못한다(ERR_FAILED). 새 주소로 다시 가라고 답한다 */
+  e.respondWith(net.then(async a => moved(a) ? Response.redirect(a.url) : a.ok ? a : await (await caches.open(KEEP)).match(r) || a,
     async x => await (await caches.open(KEEP)).match(r, { ignoreSearch: r.mode === 'navigate' }) || Promise.reject(x)));
 });
