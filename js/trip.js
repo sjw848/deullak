@@ -6,7 +6,7 @@
    done 끝. got인데 home이 아니고 found도 없으면 아직 못 찾은 물건
 
    외출마다 따로 쌓고, 찾음은 물건마다 적는다. */
-import { st, dayKey, weekday } from './store.js';
+import { st, dayKey, weekday, josa } from './store.js';
 
 export const taken = t => t.items.filter(i => i.got);
 export const left = t => t.items.filter(i => i.got && !i.home);
@@ -21,6 +21,23 @@ export const lostOf = n => [
   ...records().flatMap(t => t.items.filter(i => i.n === n && i.got && !i.home).map(i => ({ d: t.date, at: i.found?.n || '', ok: !!i.found }))),
   ...st.finds.filter(f => f.t === n).map(f => ({ d: f.d, at: f.n, ok: true }))
 ].sort((a, b) => a.d < b.d ? 1 : -1);
+/* 이름을 바꾸면 안 되는 까닭. 바꿔도 되면 ''. 기록을 이름으로 맞추기 때문에, 찾는 중이거나 들고 나간 물건은 두고
+   지난 기록에 남은 다른 이름은 가져다 쓰지 않는다(두 물건의 기록이 섞인다) */
+export function renameBlock(x, n = x.n) {
+  if (lostNow().some(l => l.item.n === x.n)) return '찾는 중인 물건은 이름을 바꿀 수 없어요. 찾은 뒤에 바꿔 주세요.';
+  if (['away', 'back'].includes(st.trip?.ph) && taken(st.trip).some(i => i.id === x.id || i.n === x.n)) return '들고 나간 물건은 돌아와서 확인을 마친 뒤에 이름을 바꿀 수 있어요.';
+  if (n === x.n) return '';
+  if (st.things.some(t => t.n === n)) return `${josa(n, '은', '는')} 이미 있어요. 다른 이름을 써 주세요.`;
+  const past = [...st.trips, ...(st.trip && st.trip.ph !== 'out' ? [st.trip] : [])];
+  return st.finds.some(f => f.t === n) || past.some(t => t.items.some(i => i.got && i.n === n)) ? `${josa(n, '은', '는')} 지난 기록에 있는 이름이에요. 다른 이름을 써 주세요.` : '';
+}
+/* 이름 고치기. 지난 외출과 찾은 기록의 이름도 같이 바꾼다. 그림 종류가 바뀌면 k를 넘긴다 */
+export function rename(x, n, k) {
+  const old = x.n, to = o => { o.n = n; if (k) o.k = k; };
+  for (const t of [...st.trips, ...(st.trip ? [st.trip] : [])]) for (const i of t.items) if (i.id === x.id || i.n === old) to(i);
+  for (const f of st.finds) if (f.t === old) { f.t = n; if (k) f.k = k; }
+  to(x);
+}
 /* 그 장소에서 찾은 적: 같은 물건과 다른 물건을 나눠 센다 */
 export function foundAt(place, n) {
   let same = 0, other = 0;
