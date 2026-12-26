@@ -61,12 +61,12 @@ export function count(files, groupOf) {
   const all = blank(), groups = {}, qs = {};
   for (const f of files) {
     const q = f.question, g = groupOf(q.slug); if (!g) continue;
-    groups[g] ??= blank(); qs[q.slug] ??= { text: q.text, group: g };
+    groups[g] ??= blank(); qs[q.slug] ??= { text: q.text, group: g, ...blank() };
     for (const r of f.responses || []) {
       const t = r.response_text || ''; if (r.status !== 'ok' || !t) continue;
-      all.answers++; groups[g].answers++;
+      all.answers++; groups[g].answers++; qs[q.slug].answers++;
       for (const [id, , re] of TOPICS) if (re.test(t)) {
-        all.topics[id]++; groups[g].topics[id]++;
+        all.topics[id]++; groups[g].topics[id]++; qs[q.slug].topics[id]++;
       }
     }
   }

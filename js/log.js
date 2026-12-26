@@ -1,0 +1,40 @@
+/* 기록: 못 찾은 물건, 달력, 자주 두고 오는 것 */
+import { st, save, $, esc, dayKey, mdSay, spanSay, WD, weekday } from './store.js';
+import * as T from './trip.js';
+import { thumb } from './art.js';
+import { app } from './app.js';
+
+let y, m, sel = null;
+const lostIn = t => t.items.filter(i => i.got && !i.home);
+
+export function render() {
+  if (app.tab !== 'log') return;
+  const now = dayKey(), [ny, nm] = now.split('-').map(Number); y ??= ny; m ??= nm;
+  const R = T.records(), miss = T.lostNow(), by = {}; for (const t of R) (by[t.date] ??= []).push(t);
+  $('lg-t').textContent = `${y === ny ? '' : `${y}년 `}${m}월 기록`; $('lg-n').disabled = y === ny && m === nm;
+
+  $('lg-m').innerHTML = miss.map((l, i) => `<div class="miss">${thumb(l.item.k)}<div><b>${esc(l.item.n)}</b><span>${mdSay(l.trip.date)}에 두고 옴</span></div><button class="b on" data-h="${i}">지도로 찾기</button><button class="lk" data-f="${i}">벌써 찾았어요</button></div>`).join('');
+
+  const days = new Date(y, m, 0).getDate(), p = n => String(n).padStart(2, '0'); let c = [...WD].map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(new Date(y, m - 1, 1).getDay());
+  for (let d = 1; d <= days; d++) {
+    const k = `${y}-${p(m)}-${p(d)}`, ts = by[k] || [], l = ts.flatMap(lostIn), open = l.some(i => !i.found);
+    c += `<button data-d="${k}" class="${ts.length ? l.length ? open ? 'lost' : 'fnd' : 'ok' : ''}" ${ts.length ? '' : 'disabled'} aria-pressed="${sel === k}" aria-label="${d}일${l.length ? `, ${l.map(i => i.n).join(', ')} 두고 옴` : ts.length ? ', 모두 가져옴' : ''}">${d}${l.length ? thumb((l.find(i => !i.found) || l[0]).k) : '<u></u>'}</button>`;
+  }
+  $('lg-c').innerHTML = c;
+  const ts = by[sel] || [];
+  $('lg-d').innerHTML = ts.length ? ts.map(t => { const l = lostIn(t); return `<div class="trip"><b>${mdSay(t.date)} ${spanSay(t.tout, t.tback || t.tout)}</b><ul>${T.taken(t).map(i => `<li class="${l.includes(i) ? i.found ? 'fnd' : 'no' : ''}">${thumb(i.k)}${esc(i.n)}${l.includes(i) ? `<small>${i.found ? `${esc(i.found.n || '')}${i.found.n ? '에서 ' : ''}찾음` : '못 찾음'}</small>` : ''}</li>`).join('')}</ul></div>`; }).join('')
+    : `<p class="sub">${R.length ? '날짜를 누르면 그날 챙긴 물건이 나와요.' : '아직 기록이 없어요. 오늘 화면에서 물건을 챙겨 나가면 여기에 쌓여요.'}</p>`;
+
+  /* 자주 두고 온 것: 그 물건을 찾은 장소만 센다 */
+  const th = {}, wd = Array(7).fill(0); let n = 0;
+  for (const t of R) for (const i of lostIn(t)) { n++; wd[weekday(t.date)]++; const o = th[i.n] ??= { n: i.n, k: i.k, c: 0, at: {} }; o.c++; if (i.found?.n) o.at[i.found.n] = (o.at[i.found.n] || 0) + 1; }
+  const top = Object.values(th).filter(o => o.c > 1).sort((a, b) => b.c - a.c).slice(0, 3), mx = Math.max(...wd), dy = wd.flatMap((v, i) => v === mx ? [WD[i]] : []);
+  $('lg-o').innerHTML = !top.length ? '' : `<h2>자주 두고 오는 것</h2><ul class="often">${top.map(o => { const a = Object.entries(o.at).sort((a, b) => b[1] - a[1])[0]; return `<li>${thumb(o.k)}<div><b>${esc(o.n)} ${o.c}번</b><span>${a ? `${esc(a[0])}에서 ${a[1]}번 찾았어요` : '아직 찾은 곳이 없어요'}</span></div></li>`; }).join('')}</ul>${n > 2 && mx > 1 && dy.length < 3 ? `<p>${dy.join('·')}요일에 가장 많았어요(${mx}번).</p>` : ''}`;
+}
+export const reset = () => { y = m = undefined; sel = null; };
+export function init() {
+  const move = d => { m += d; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } sel = null; render(); };
+  $('lg-p').onclick = () => move(-1); $('lg-n').onclick = () => move(1);
+  $('lg-c').onclick = e => { const k = e.target.closest('[data-d]')?.dataset.d; if (k) { sel = sel === k ? null : k; render(); } };
+  $('lg-m').onclick = e => { const b = e.target.closest('button'); if (!b) return; const l = T.lostNow()[+(b.dataset.h ?? b.dataset.f)]; if (b.dataset.h) return app.hunt(l.item, l.trip); T.found(l.trip, l.item, null); save(); render(); };
+}

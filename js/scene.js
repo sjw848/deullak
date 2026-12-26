@@ -17,7 +17,7 @@ function seed() {
   const n = { rain: 4, snow: 3, cloud: 5, clear: 2, night: 2, cold: 2 }[mode] || 0; C = [];
   for (let i = 0; i < n; i++) C.push({ x: rnd(-.1, 1) * W, y: H * (mode === 'rain' || mode === 'cloud' ? rnd(.02, .34) : rnd(.18, .5)), s: rnd(.7, 1.35), v: rnd(3, 8) });
 }
-const cloud = (x, y, s, a) => { g.globalAlpha = a; g.beginPath(); for (const [dx, dy, r] of [[-42, 6, 22], [-14, -8, 30], [20, -3, 26], [46, 9, 18]]) { g.moveTo(x + dx * s + r * s, y + dy * s); g.arc(x + dx * s, y + dy * s, r * s, 0, TAU); } g.rect(x - 60 * s, y + 6 * s, 122 * s, 21 * s); g.fill(); g.globalAlpha = 1; };
+const cloud = (x, y, s, a) => { g.globalAlpha = a; g.beginPath(); for (const [dx, dy, r] of [[-42, 6, 22], [-14, -8, 30], [20, -3, 26], [46, 9, 18]]) { g.moveTo(x + dx * s + r * s, y + dy * s); g.arc(x + dx * s, y + dy * s, r * s, 0, TAU); } g.roundRect ? g.roundRect(x - 62 * s, y + 4 * s, 126 * s, 23 * s, 11 * s) : g.rect(x - 50 * s, y + 6 * s, 100 * s, 21 * s); g.fill(); g.globalAlpha = 1; };
 const star = (x, y, r, a) => { g.beginPath(); for (let i = 0; i < 3; i++) { const b = a + i * Math.PI / 3; g.moveTo(x - Math.cos(b) * r, y - Math.sin(b) * r); g.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } g.stroke(); };
 
 function draw(t, d) {
