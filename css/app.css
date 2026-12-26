@@ -53,7 +53,7 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .it.in .art{animation:drop .45s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
 /* 물건이 많아 길어져도 큰 단추는 늘 보인다 */
 #today footer{display:contents}#tip,#fact,#live,#hint{margin-top:9px}
-#fact{padding:0 2px;font-size:13px;line-height:1.4;color:var(--mute);word-break:keep-all}#fact b{color:var(--hot)}#fact a{text-decoration:underline;text-underline-offset:3px}
+#fact{padding:0 2px;font-size:13px;line-height:1.4;color:var(--mute);word-break:keep-all}#fact .real+p{margin-top:5px}#fact b{color:var(--hot)}#fact a{text-decoration:underline;text-underline-offset:3px}
 .when b{white-space:nowrap}
 #hint{font-size:15.5px;line-height:1.45;color:var(--mute)}#hint:empty{display:none}
 #btns{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:0 10px;margin:0 -20px;padding:10px 20px 14px;background:var(--bg);transition:background-color .8s}#btns:empty{display:none}#btns .lk{flex:1 0 100%;justify-content:center;margin-bottom:-12px}
@@ -173,8 +173,10 @@ summary{min-height:48px;display:flex;align-items:center;gap:8px;margin-top:20px;
 
 /* 첫 화면 아래 한 줄: 실제 통계와 AI 답변의 틈. 누르면 견주는 창 */
 .real{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 11px;word-break:keep-all;border:2px solid var(--ink);border-radius:12px;background:var(--card);text-align:left;font-size:14px;line-height:1.35;color:var(--ink)}
-.real>span{flex:1;min-width:0}.real .short{display:none}#fact .real b{color:var(--hot)}.real em{flex:none;font-style:normal;font-weight:800;text-decoration:underline;text-underline-offset:4px}
-@media(max-height:680px){.real .more{display:none}.real .short{display:inline}.real{min-height:38px}#fact{margin-top:6px}}
+.real>span{flex:1;min-width:0}#fact .real b{color:var(--hot)}.real em{flex:none;font-style:normal;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+/* 상자와 0편 문장이 둘 다 들어가지 않는 키에서는 문장만 남긴다. 비교표는 문장 끝 글자로 연다 */
+#fact .tocmp{display:none;margin:-9px -4px -3px;padding:9px 4px 3px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-height:739px){#fact .real,#fact .wk{display:none}#fact .tocmp{display:inline}#fact .real+p{margin-top:0}}
 @media(max-width:340px){#fact .real{font-size:13px;padding:3px 9px;gap:7px}}
 /* 실제 접수와 AI 답변을 나란히. 두 칸은 단위가 달라 막대를 칸마다 따로 잰다 */
 .cmp{width:100%;margin-top:12px;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.35;text-align:left;word-break:keep-all}

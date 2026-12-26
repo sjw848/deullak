@@ -68,6 +68,8 @@ export function basis(k, stops) {
   return `<p class="sub gr"><b>꺼내 쓴 곳부터 찾아요.</b> ${cite(k, U.placeOf(l[0].s.n))}</p>${net.state === 'old' ? note() : ''}`;
 }
 /* 물건 찾기 지도에 보이는 사실: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
+/* 첫 화면 아래 한 문장: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
+export const fact = (more = '') => { const o = data?.all.outside; return o ? `<p>밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 중 찾는 법은 <b>${num(o.find)}편</b>. 출처 ${link('', 'GenRank.com')}<span class="wk">, ${weeks()}</span>${more}</p>` : ''; };
 const RULE = 'https://github.com/sjw848/deullak/blob/main/scripts/genrank.mjs';
 export const gap = () => {
   const o = data?.all.outside; if (!o) return note();

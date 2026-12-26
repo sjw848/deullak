@@ -124,7 +124,8 @@ export function render() {
   /* 지하철 지갑은 AI 답변에 없어도 챙기라고 한다: 실제로 제일 많이 잃는 물건이라서(js/real.js) */
   if ((out || t.ph === 'away') && t.plan?.includes('subway')) { const w = t.items.find(i => i.k === 'wallet' && !i.miss && (out || i.got)); if (w) care[w.id] ??= 'subway'; }
   tip();
-  const f = $('fact'); f.innerHTML = out ? teaser(t.plan || []) : ''; f.hidden = !f.innerHTML;
+  const f = $('fact'); if (out) { const real = teaser(t.plan || []); f.innerHTML = real + G.fact(real ? ' <button class="tocmp" data-cmp>지하철 비교</button>' : ''); } else f.innerHTML = '';
+  f.hidden = !f.innerHTML;
   live(); if (app.tab !== 'today') return; shelf(); scene();
 }
 

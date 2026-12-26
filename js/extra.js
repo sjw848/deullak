@@ -9,13 +9,13 @@ const close = '<button class="b on" data-a="x">닫기</button>';
 
 export const sources = () => `실제 접수: <a href="${SUBWAY.src}" target="_blank" rel="noopener">서울교통공사 ${SUBWAY.year}년 통계</a>(보도). AI 답변: 출처 ${G.link('', 'GenRank.com')}, ${G.weeks()} 측정.`;
 
-/* 첫 화면 아래 한 줄. 지하철을 고른 날에는 지갑 챙기라는 말이 된다. 두 줄을 넘기면 진열장이 눌려서 짧게 쓴다 */
+/* 첫 화면 아래 상자. 지하철을 고른 날에는 지갑 챙기라는 말이 된다. 키가 낮은 폰에서는 숨기고 0편 문장 끝의 ‘지하철 비교’가 대신한다(app.css) */
 export function teaser(plan) {
   const a = G.data && G.tb.wallet?.at.subway; if (!a?.of) return '';
   const out = plan.includes('subway');
   const head = out ? '지하철에선 지갑도 확인.' : '지하철 분실 1위는 지갑.';
   const more = a.n ? `AI의 지갑 답변 ${a.of}편 중 ${a.n}편만 지하철을 말해요.` : out ? `분실 1위인데 AI 답변 ${a.of}편엔 지하철이 없어요.` : `AI의 지갑 답변 ${a.of}편엔 지하철이 없어요.`;
-  return `<button class="real" data-cmp><span><b>${head}</b> <span class="more">${more}</span>${out ? '<span class="short">분실 1위예요.</span>' : ''}</span><em>비교</em></button>`;
+  return `<button class="real" data-cmp><span><b>${head}</b> ${more}</span><em>비교</em></button>`;
 }
 export function compareSheet() {
   const o = G.data?.all.outside; if (!o) return;
