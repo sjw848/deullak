@@ -112,6 +112,117 @@ ok('이름표는 휴대전화 번호나 카카오톡 오픈채팅 주소만 담�
   assert.equal(Mk.tag('https://open.kakao.com/o/sAbC123').qr, 'https://open.kakao.com/o/sAbC123'); assert.equal(Mk.tag('open.kakao.com/o/sAbC123').show, '카카오톡 오픈채팅');
   for (const x of ['', '12345', 'https://evil.example/o/1', 'https://open.kakao.com.evil.com/o/x', '02-123-4567', '010-1234-56789012']) assert.equal(Mk.tag(x), null, x);
 });
+/* ---------- 내 자료를 파일로 저장하고 새 휴대폰에서 가져오기 */
+const B = await import('../js/backup.js'), PIC = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==';
+const rich = () => {
+  st.pics.p6 = { src: PIC, w: 100, h: 80, hang: 0, pts: [[0, 0, 1, 0, 1, 1]] }; st.things.push({ id: 7, n: '에어팟', k: 'p6', w: 'always', memo: '"파란" <끈>' }); st.next = 8; T.sync(() => true, () => '매일');
+  st.home = '23:00'; st.city = { n: '전주', la: 35.82, ln: 127.15, by: 'pick' }; st.remind = '07:30'; st.tag = '010-1234-5678'; st.skip = ['rainbag']; st.trk = { on: false, asked: false, gap: 10, awake: false };
+  const t = st.trip; T.leave(t, true); t.trail.push([Date.now() - 6e4, 37.55, 126.92, 20]); T.seenAll(t); T.arrive(t); it('지갑').home = true; T.finish(t);
+  T.found(t, it('에어팟'), { n: '카페', la: 37.5, ln: 127 }); T.found(null, { n: '우산', k: 'umbrella' }, H.pick('학교'));
+  T.fresh(); T.sync(() => true, () => '매일'); st.trip.stops = [H.pick('지하철'), { n: '카페', la: 37.5, ln: 127, stay: 1 }];
+};
+const plain = x => JSON.parse(JSON.stringify(x)), file = d => JSON.stringify({ app: 'deullak', v: 1, at: Date.now(), data: d }), read = d => B.unpack(file({ things: [], ...d }));
+ok('저장 파일을 다시 읽으면 물건, 사진, 설정, 기록이 그대로다. 날씨 예보는 담지 않는다', () => {
+  rich(); st.wx = { T: 1 }; st.man = { d: '2026-12-26', rain: true }; st.trip.cols = 3;
+  const r = B.unpack(B.pack(st)), want = plain(st); delete want.wx; delete want.man; delete want.trip.cols; delete want.trk.on; delete want.trk.asked;
+  assert.deepEqual(r.data, want); assert.equal(r.dropped, 0);
+});
+ok('파일에 위치가 들어가는지 알려 준다. 처음 값인 서울은 내 위치가 아니다', () => {
+  assert.deepEqual(B.summary(B.unpack(B.pack(S.first())).data), { things: 5, pics: 0, trips: 0, where: [], tag: false });
+  rich(); assert.deepEqual(B.summary(B.unpack(B.pack(st)).data), { things: 6, pics: 1, trips: 1, where: ['지나온 길', '물건을 찾거나 들른 곳의 자리', '날씨 지역'], tag: true });
+});
+ok('들락날락 파일이 아니거나, 너무 크거나, 모양이 틀리면 읽지 않는다', () => {
+  for (const x of ['', '{', '[]', 'null', '"글"', '{"app":"other","v":1,"data":{"things":[]}}', '{"app":"deullak","v":1}', file({}), file({ things: {} })]) assert.throws(() => B.unpack(x), /들락날락에서 저장한 파일이 아니에요/, x);
+  assert.throws(() => B.unpack('{"app":"deullak","v":2,"data":{"things":[]}}'), /새 버전/);
+  assert.throws(() => B.unpack(' '.repeat(B.LIMIT + 1)), /너무 커요/);
+  assert.throws(() => read({ things: Array.from({ length: 501 }, (_, i) => ({ id: i + 1, n: 'a' })) }), /너무 많/);
+});
+ok('모르는 값은 버리고, 틀린 값은 고치거나 뺀다', () => {
+  const r = read({ evil: 1, wx: { T: 1 }, man: {}, home: '"><img>', remind: '25:00', tag: 'javascript:alert(1)', skip: ['rainbag', '<b>', 5], city: { n: '어디', la: 999, ln: 0, by: 'pick' },
+    things: [{ id: 1, n: '가', k: 'constructor', w: 'toString', x: 1 }, { id: '"><img>', n: '나' }, { id: 1, n: '겹친 번호' }, { id: 2, n: '  ' }, { id: 3, n: '긴'.repeat(99), memo: 'ㄱ'.repeat(99) }, null],
+    places: [{ n: '집', la: 37, ln: 127 }, { n: '밖', la: '37', ln: 127 }], finds: [{ d: '__proto__', t: '우산' }],
+    trips: [{ date: '<img>', ph: 'done', items: [] }, { date: '2026-12-01', ph: 'done', plan: ['subway', 'constructor'], items: [{ id: 1, n: '가', k: 'p9', got: 'yes', found: { n: '카페', la: 'x', t: 1 } }] }] }).data;
+  assert.deepEqual(Object.keys(r).sort(), ['finds', 'next', 'pics', 'places', 'skip', 'things', 'trip', 'trips', 'v']);
+  assert.deepEqual(r.things, [{ id: 1, n: '가', k: 'tag', w: 'always' }, { id: 3, n: '긴'.repeat(20), k: 'tag', w: 'always', memo: 'ㄱ'.repeat(40) }]);
+  assert.deepEqual(r.places, [{ n: '집', la: 37, ln: 127 }]); assert.deepEqual(r.finds, []); assert.deepEqual(r.skip, ['rainbag']); assert.equal(r.trip, null);
+  assert.equal(r.trips.length, 1); assert.deepEqual(r.trips[0].plan, ['subway']); assert.deepEqual(r.trips[0].items[0], { id: 1, n: '가', k: 'tag', got: false, found: { n: '카페', t: 1 } }); assert.equal(r.next, 4);
+});
+ok('사진 값은 data:image 만 받는다', () => {
+  const pic = src => ({ src, w: 10, h: 10, hang: 0, pts: [[0, 0, 1, 1]] }), bad = ['https://evil.example/a.png', 'javascript:alert(1)', 'data:text/html;base64,PGI+', 'data:image/svg+xml;base64,PHN2Zz4=', PIC + '" onerror="alert(1)', 'data:image/png,<svg>'];
+  const r = read({ pics: { p1: pic(PIC), ...Object.fromEntries(bad.map((s, i) => ['p' + (i + 2), pic(s)])), p20: { ...pic(PIC), pts: [['"/><img>', 0]] }, p21: { ...pic(PIC), w: 0 }, evil: pic(PIC) }, things: [{ id: 30, n: '가', k: 'p2', w: 'rain' }, { id: 31, n: '나', k: 'p1', w: 'rain' }] });
+  assert.deepEqual(Object.keys(r.data.pics), ['p1']); assert.deepEqual(r.data.things.map(x => x.k), ['tag', 'p1']); assert.equal(r.dropped, bad.length + 3);
+});
+ok('파일이 위치 기록을 켜지 못하고, 30일 지난 길은 담지 않는다', () => {
+  const old = Date.now() - 31 * 864e5, trip = t => ({ date: '2026-11-01', ph: 'away', tout: t, items: [], trail: [[t, 37, 127, 5]] });
+  const d = read({ trk: { on: true, asked: true, gap: 3, awake: false }, trip: trip(old), trips: [trip(old), trip(Date.now())] }).data;
+  assert.deepEqual(d.trk, { gap: 5, awake: false }); assert.deepEqual([d.trip.trail.length, d.trips[0].trail.length, d.trips[1].trail.length], [0, 0, 1]); assert.equal(d.trips[0].ph, 'done');
+});
+ok('가져오면 지금 자료가 파일 내용으로 바뀐다. 위치 기록 켜기는 이 폰에서 정한 대로 둔다', () => {
+  rich(); const f = B.pack(st); S.wipe(); st.trk.on = st.trk.asked = true; S.replace(B.unpack(f).data);
+  assert.equal(st.things.at(-1).n, '에어팟'); assert.equal(st.pics.p6.src, PIC); assert.equal(st.trips.length, 1); assert.deepEqual(st.trk, { on: true, asked: true, gap: 10, awake: false }); assert.equal(st.wx, null); assert.deepEqual(JSON.parse(mem['deullak-2']), plain(st));
+});
+ok('가져온 것을 저장하지 못하면 지금 자료가 그대로다', () => {
+  S.save(); const before = mem['deullak-2'], now = plain(st), set = localStorage.setItem;
+  localStorage.setItem = () => { throw Object.assign(Error('꽉 참'), { name: 'QuotaExceededError' }); };
+  try { assert.throws(() => S.replace(read({ things: [{ id: 1, n: '새 물건' }] }).data)); } finally { localStorage.setItem = set; }
+  assert.equal(mem['deullak-2'], before); assert.deepEqual(plain(st), now);
+});
+ok('저장하는 값은 모두 파일에 담거나 일부러 뺀 것이다', () => { for (const k in S.first()) assert.ok([...B.KEPT, ...B.LEFT].includes(k), '저장 파일에서 빠진 값 ' + k + ' (js/backup.js)'); });
+const words = t => { const got = T.taken(t).length, miss = T.left(t).filter(i => !i.found).length; if (t.ph === 'away' || t.ph === 'back') assert.ok(got > 0, '챙긴 것 없이 ' + t.ph); if (t.ph === 'back') assert.ok(miss > 0, '남은 것 없이 back'); };   // today.js가 외출 상태마다 믿는 것
+ok('앱이 만들 수 없는 외출 상태는 가져올 때 바로잡는다', () => {
+  const day = { date: '2026-12-26' }, imp = trip => read({ trip: { ...day, ...trip } }).data.trip;
+  assert.equal(imp({ ph: 'back', items: [{ id: 1, n: '지갑', got: true, home: true }] }).ph, 'done');
+  const flags = []; for (let m = 0; m < 16; m++) flags.push({ got: !!(m & 1), ...(m & 2 ? { home: true } : {}), ...(m & 4 ? { found: { n: '카페', t: 1 } } : {}), ...(m & 8 ? { miss: 1 } : {}) });
+  for (const ph of ['out', 'away', 'back', 'done']) for (const x of [null, ...flags]) for (const y of [null, ...flags]) {
+    const items = [x && { id: 1, n: '가', ...x }, y && { id: 2, n: '나', ...y }].filter(Boolean), t = imp({ ph, items }), why = ph + JSON.stringify(items);
+    words(t); for (const i of t.items) { assert.ok(!(i.found && t.ph !== 'done'), '끝나기 전에 찾음 ' + why); assert.ok(!(i.home && (t.ph === 'out' || t.ph === 'away')), '나가기 전에 집 ' + why); assert.ok(!i.miss, '잃은 기록이 없는데 찾는 중 ' + why); }
+  }
+  const lost = read({ trips: [{ ...day, ph: 'done', items: [{ id: 1, n: '가', got: true }] }], trip: { ...day, ph: 'away', items: [{ id: 1, n: '가', got: true, miss: 1 }, { id: 2, n: '나', got: true }, { id: 2, n: '겹침', got: true }] } }).data.trip;
+  assert.deepEqual(lost.items.map(i => [i.id, i.got, i.miss]), [[1, false, 1], [2, true, undefined]]);
+});
+ok('사진 한 장은 40만 자까지, 물건은 200개까지만 받는다', () => {
+  const pic = src => ({ src, w: 260, h: 260, hang: 0, pts: [] }), big = 'data:image/png;base64,' + 'A'.repeat(1_500_000), most = 'data:image/png;base64,' + 'A'.repeat(361_000);
+  const r = read({ pics: { p1: pic(big), p2: pic(most) }, things: [{ id: 4, n: '가', k: 'p1', w: 'always' }] });
+  assert.deepEqual(Object.keys(r.data.pics), ['p2']); assert.equal(r.data.things[0].k, 'tag'); assert.equal(r.dropped, 1);
+  const many = n => Array.from({ length: n }, (_, i) => ({ id: i + 1, n: '물건' + i }));
+  assert.equal(read({ things: many(200) }).data.things.length, 200); assert.throws(() => read({ things: many(201) }), /너무 많/); assert.throws(() => read({ trip: { date: '2026-12-26', ph: 'out', items: many(201) } }), /너무 많/);
+});
+const { thumb } = await import('../js/art.js');
+ok('사진은 짧은 주소로 그려서, 같은 사진이 아무리 여러 번 나와도 글이 길어지지 않는다', () => {
+  st.pics.p9 = { src: 'data:image/png;base64,' + 'A'.repeat(360_000), w: 100, h: 100, hang: 0, pts: [[0, 0, 1, 1]] };
+  const a = thumb('p9'); assert.ok(a.length < 1000, '그림 글자 ' + a.length); assert.match(a, /href="blob:/); assert.equal(thumb('p9'), a);
+});
+ok('터무니없이 큰 번호는 다시 매겨서, 새로 더한 물건이 다음 저장에서 빠지지 않는다', () => {
+  for (const big of [999999999, 1e8, Number.MAX_SAFE_INTEGER]) {
+    const d = read({ things: [{ id: big, n: '큰 번호', k: 'p999999998', w: 'always' }, { id: 3, n: '작은 번호' }], next: big + 1, pics: { p999999998: { src: PIC, w: 9, h: 9, hang: 0, pts: [] } },
+      finds: [{ d: '2026-12-01', t: '큰 번호', k: 'p999999998' }], trip: { date: '2026-12-26', ph: 'away', own: [big], was: [big], items: [{ id: big, n: '큰 번호', k: 'p999999998', got: true }] } }).data;
+    const x = d.things[0]; assert.ok(x.id < 10 && d.next < 20, `번호 ${x.id} ${d.next}`); assert.ok(d.pics[x.k]); assert.deepEqual([d.trip.items[0].id, d.trip.own[0], d.trip.was[0], d.trip.items[0].k, d.finds[0].k], [x.id, x.id, x.id, x.k, x.k]);
+    assert.ok(d.next > Math.max(x.id, +x.k.slice(1), 3));
+    d.things.push({ id: d.next, n: '새 물건', k: 'tag', w: 'always' }); d.next++; assert.equal(B.unpack(B.pack(d)).data.things.at(-1).n, '새 물건');
+  }
+});
+/* ---------- 저장 자료 읽기: 모양이 틀려도 열리고, 정상 자료는 그대로 */
+const reload = d => { mem['deullak-2'] = typeof d === 'string' ? d : JSON.stringify(d); S.load(); return st; };
+const use = () => { T.roll(); T.sync(() => true, () => ''); words(st.trip); T.lostNow(); T.records(); for (const x of st.things) { T.lostOf(x.n); x.n.replace(/\s/g, ''); } for (const p of st.places) assert.ok(Number.isFinite(p.la + p.ln)); for (const t of T.records()) assert.ok(Array.isArray(t.items) && Array.isArray(t.trail) && typeof S.mdSay(t.date) === 'string'); assert.ok(st.city.n && st.trk.gap > 0 && st.home.slice(0, 2)); };
+ok('저장 자료의 모양이 틀려도 열린다', () => {
+  for (const d of [{ things: {} }, { things: [null] }, { things: [], trips: null }, { things: [], city: null }, { things: [], trk: null }, 'null', '[1]', '"글"', '{', { things: 5, pics: null, places: [null, { n: '자리 없음' }], finds: null, skip: null, trip: 5, home: null, next: 'x', man: 3, wx: {} },
+    { trip: { ph: 'back', items: [{ id: 1, n: '지갑', got: true, home: true }] } }, { trip: { date: '2026-12-26', ph: 'away', items: null, trail: [null], own: null, plan: ['없는곳'], stops: [null] }, trips: [null, 5, { items: [null], trail: null }] }]) { reload(d); use(); clear(); }
+});
+ok('틀린 것만 기본값이 되고 멀쩡한 값과 모르는 이름의 값은 남는다', () => {
+  const good = { id: 7, n: '에어팟', k: 'tag', w: 'always', memo: '끈' };
+  const x = reload({ things: [null, good, { n: '번호 없음' }], next: 8, home: '23:30', city: null, trk: { on: true, asked: true, gap: 'x', awake: false }, places: [{ n: '집', la: 37, ln: 127 }, null], trips: null, skip: ['rainbag'], later: { a: 1 } });
+  assert.deepEqual(x.things[0], good); assert.deepEqual([x.things.length, x.things[1].n, x.things[1].id, x.next], [2, '번호 없음', 8, 9]); assert.equal(x.home, '23:30'); assert.equal(x.city.n, '서울');
+  assert.equal(reload({ things: [good], pics: { p30: { src: PIC, w: 9, h: 9, hang: 0, pts: [] } }, next: null }).next, 31); reload({ things: [null, good, { n: '번호 없음' }], next: 8, home: '23:30', city: null, trk: { on: true, asked: true, gap: 'x', awake: false }, places: [{ n: '집', la: 37, ln: 127 }, null], trips: null, skip: ['rainbag'], later: { a: 1 } });
+  assert.deepEqual(x.trk, { on: true, asked: true, gap: 5, awake: false }); assert.deepEqual(x.places, [{ n: '집', la: 37, ln: 127 }]); assert.deepEqual(x.trips, []); assert.deepEqual(x.skip, ['rainbag']); assert.deepEqual(x.later, { a: 1 });
+  clear();
+});
+ok('정상 자료는 읽을 때 하나도 바뀌지 않는다. 예전 버전 자료도 그렇다', () => {
+  rich(); st.wx = { t: 1, T: 3, h: [[9, 0, 0, 0, 1, 1]] }; st.man = { d: '2026-12-26', rain: true }; const now = plain(st); assert.deepEqual(plain(reload(now)), now);
+  S.wipe(); T.fresh(); T.sync(() => true, () => ''); for (const ph of ['out', 'away', 'back', 'done']) { got('지갑', '우산'); if (ph !== 'out') T.leave(st.trip, false); if (ph === 'back' || ph === 'done') { T.arrive(st.trip); it('지갑').home = true; } if (ph === 'done') T.finish(st.trip); const was = plain(st); assert.deepEqual(plain(reload(was)), was, ph); T.fresh(); T.sync(() => true, () => ''); }
+  const old = { v: 1, things: [{ id: 1, n: '지갑', k: 'wallet', w: 'always' }], next: 6, pics: {}, home: '22:00', city: { n: '내 위치', la: 37.5, ln: 127 }, wx: null, man: null, skip: [], trk: { on: false, asked: false, gap: 5, awake: true }, places: [],
+    trip: { id: 1, date: '2026-12-26', ph: 'out', items: [], own: [], trail: [], tout: 0, tback: 0 }, trips: [{ id: 2, date: '2026-12-20', ph: 'done', items: [{ id: 1, n: '지갑', k: 'wallet', y: '매일', got: true }], own: [], trail: [], tout: Date.now() - 864e5, tback: 0, was: [], kept: [] }], finds: [] };
+  assert.deepEqual(plain(reload(old)), old); clear();
+});
 /* 오프라인용 목록에서 파일 하나가 빠지거나 없는 이름이 들어가면, 끊겼을 때 화면이 안 뜨거나 담기가 통째로 실패한다 */
 const { readdirSync, existsSync } = await import('node:fs'), at = p => new URL('../' + p, import.meta.url);
 ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 파일은 없다', () => {

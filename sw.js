@@ -6,7 +6,7 @@
    사진 배경 지우기 모델(cut/, 19MB)은 커서 두지 않는다. 받는 동안 진행 막대가 보여야 해서다. */
 const KEEP = 'deullak-1';
 const SHELL = ['./', 'index.html', 'css/app.css', 'map/leaflet.css', 'map/leaflet.js', 'js/scene.js', 'manifest.webmanifest', 'icon.svg',
-  ...['app', 'art', 'extra', 'genrank', 'hunt', 'log', 'main', 'make', 'map', 'photo', 'place', 'real', 'region', 'route', 'sheet', 'shelf', 'store', 'things', 'today', 'trail', 'trip', 'use', 'weather', 'vendor/qrcode'].map(n => `js/${n}.js`)];
+  ...['app', 'art', 'backup', 'extra', 'genrank', 'hunt', 'log', 'main', 'make', 'map', 'photo', 'place', 'real', 'region', 'repair', 'route', 'sheet', 'shelf', 'store', 'things', 'today', 'trail', 'trip', 'use', 'weather', 'vendor/qrcode'].map(n => `js/${n}.js`)];
 const fresh = r => fetch(r.mode === 'navigate' ? r.url : r, { cache: 'no-cache' });
 self.addEventListener('install', e => e.waitUntil(caches.open(KEEP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('deullak-') && n !== KEEP).map(n => caches.delete(n)))).then(() => self.clients.claim())));

@@ -19,7 +19,7 @@ export function render() {
   const days = new Date(y, m, 0).getDate(), p = n => String(n).padStart(2, '0'); let c = [...WD].map(d => `<span>${d}</span>`).join('') + '<i></i>'.repeat(new Date(y, m - 1, 1).getDay());
   for (let d = 1; d <= days; d++) {
     const k = `${y}-${p(m)}-${p(d)}`, ts = by[k] || [], l = ts.flatMap(lostIn), open = l.some(i => !i.found);
-    c += `<button data-d="${k}" class="${ts.length ? l.length ? open ? 'lost' : 'fnd' : 'ok' : ''}" ${ts.length ? '' : 'disabled'} aria-pressed="${sel === k}" aria-label="${d}일${l.length ? `, ${l.map(i => i.n).join(', ')} 두고 옴` : ts.length ? ', 모두 가져옴' : ''}">${d}${l.length ? thumb((l.find(i => !i.found) || l[0]).k) : '<u></u>'}</button>`;
+    c += `<button data-d="${k}" class="${ts.length ? l.length ? open ? 'lost' : 'fnd' : 'ok' : ''}" ${ts.length ? '' : 'disabled'} aria-pressed="${sel === k}" aria-label="${d}일${l.length ? `, ${esc(l.map(i => i.n).join(', '))} 두고 옴` : ts.length ? ', 모두 가져옴' : ''}">${d}${l.length ? thumb((l.find(i => !i.found) || l[0]).k) : '<u></u>'}</button>`;
   }
   $('lg-c').innerHTML = c;
   const ts = by[sel] || [];
@@ -28,8 +28,8 @@ export function render() {
       <div class="two"><button class="b on" data-go="today">챙기러 가기</button>${st.remind ? '' : '<button class="b" data-go="remind">아침 알림 받기</button>'}</div>`;
 
   /* 자주 두고 온 것: 그 물건을 찾은 장소만 센다 */
-  const th = {}, wd = Array(7).fill(0); let n = 0;
-  for (const t of R) for (const i of lostIn(t)) { n++; wd[weekday(t.date)]++; const o = th[i.n] ??= { n: i.n, k: i.k, c: 0, at: {} }; o.c++; if (i.found?.n) o.at[i.found.n] = (o.at[i.found.n] || 0) + 1; }
+  const th = Object.create(null), wd = Array(7).fill(0); let n = 0;
+  for (const t of R) for (const i of lostIn(t)) { n++; wd[weekday(t.date)]++; const o = th[i.n] ??= { n: i.n, k: i.k, c: 0, at: Object.create(null) }; o.c++; if (i.found?.n) o.at[i.found.n] = (o.at[i.found.n] || 0) + 1; }
   const top = Object.values(th).filter(o => o.c > 1).sort((a, b) => b.c - a.c).slice(0, 3), mx = Math.max(...wd), dy = wd.flatMap((v, i) => v === mx ? [WD[i]] : []);
   $('lg-o').innerHTML = !top.length ? '' : `<h2>자주 두고 오는 것</h2><ul class="often">${top.map(o => { const a = Object.entries(o.at).sort((a, b) => b[1] - a[1])[0]; return `<li>${thumb(o.k)}<div><b>${esc(o.n)} ${o.c}번</b><span>${a ? `${esc(a[0])}에서 ${a[1]}번 찾았어요` : '아직 찾은 곳이 없어요'}</span></div></li>`; }).join('')}</ul>${n > 2 && mx > 1 && dy.length < 3 ? `<p>${dy.join('·')}요일에 가장 많았어요(${mx}번).</p>` : ''}`;
 }

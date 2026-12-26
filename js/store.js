@@ -1,9 +1,10 @@
 /* 저장과 말 다듬기. 모든 자료는 쓰는 폰의 localStorage에만 둔다. */
+import { repair } from './repair.js';
 
 const KEY = 'deullak-2';
 export const st = {};
 
-const first = () => ({
+export const first = () => ({
   v: 1,
   things: [
     { id: 1, n: '지갑', k: 'wallet', w: 'always' },
@@ -25,7 +26,7 @@ let full = false;
 export function load() {
   let d = null;
   try { d = JSON.parse(localStorage.getItem(KEY)); } catch { /* 저장이 막힌 화면 */ }
-  Object.assign(st, first(), d?.things ? d : {});
+  Object.assign(st, first(), repair(d, first(), dayKey));       // 모양이 틀린 값만 기본값으로(repair.js)
   const old = Date.now() - 30 * 864e5;          // 위치 기록은 30일 뒤 지운다
   for (const t of st.trips) if (t.tout < old) t.trail = [];
 }
@@ -34,6 +35,13 @@ export function save() {
   catch (e) { if (!full && e?.name === 'QuotaExceededError') { full = true; dispatchEvent(new CustomEvent('full')); } }
 }
 export function wipe() { for (const k in st) delete st[k]; Object.assign(st, first()); save(); }
+/* 파일에서 가져온 자료(js/backup.js가 확인한 것)로 바꾼다. 저장이 안 되면 던지고, 지금 자료는 그대로 둔다.
+   지나온 길 기록을 켤지는 이 폰에서 정한 대로 둔다 */
+export function replace(data) {
+  const base = first(), next = { ...base, ...data, trk: { ...base.trk, ...data.trk, on: !!st.trk.on, asked: !!st.trk.asked } };
+  localStorage.setItem(KEY, JSON.stringify(next));
+  for (const k in st) delete st[k]; Object.assign(st, next);
+}
 
 /* 새벽 4시까지는 전날로 친다 */
 const pad = n => String(n).padStart(2, '0');

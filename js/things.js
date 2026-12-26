@@ -1,5 +1,6 @@
 /* 내 물건: 오늘 화면과 같은 진열장, 물건마다 한 장, 설정 */
-import { st, save, wipe, $, esc, josa, mdSay, TRIAL } from './store.js';
+import { st, save, wipe, replace, $, esc, josa, mdSay, dayKey, TRIAL } from './store.js';
+import { pack, unpack, summary, LIMIT } from './backup.js';
 import * as T from './trip.js';
 import * as G from './genrank.js';
 import { spots, PLACE, sort, SHOW } from './use.js';
@@ -83,11 +84,12 @@ function setting() {
     <div class="row">평일 아침 알림<button class="gear" data-a="remind">${st.remind ? '다시 넣기' : '넣기'}</button></div>
     ${standalone() ? '' : '<div class="row">홈 화면에 두기<button class="gear" data-a="install">두기</button></div>'}
     <h3>내 자료</h3><p class="sub">물건, 사진, 위치, 기록은 이 폰에만 있어요. 위치는 30일 뒤 지워져요. 지도를 보거나 길을 찾으면 보이는 구역의 자료를 아래 서버에서 받아요.</p>
+    ${TRIAL ? '' : '<p class="sub">폰을 바꿀 때는 파일로 저장해서 새 폰에서 가져오세요.</p><div class="two"><button class="b" data-a="out">파일로 저장</button><label class="b">파일에서 가져오기<input type="file" id="s-f"></label></div>'}
     <button class="lk" data-a="trail">위치 기록 지우기</button> <button class="lk" data-a="wipe">모두 지우고 처음부터</button>
     <h3>자료 출처</h3><ul class="plain src"><li>AI 답변: 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a></li><li>날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>지역 경계: 통계청 행정구역 경계 2018, 시내 자리: GeoNames (CC BY 4.0)</li><li>지도: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a></li><li>걷는 길: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>
     <div class="two"><button class="b on" data-a="x">닫기</button></div>`,
     {
-      place: () => placeSheet(setting),
+      place: () => placeSheet(setting), out: () => saveSheet(),
       remind: () => remindSheet(), install: () => install(),
       trail: b => sure(b, '지나온 길과 장소를 정말 지울까요?', () => { for (const t of T.records()) t.trail = []; st.trip.trail = []; st.places = []; save(); b.textContent = '지웠어요'; }),
       wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); T.roll(); refresh(true); shut(); app.show('today'); })
@@ -97,6 +99,44 @@ function setting() {
   $('s-t').onchange = e => { st.trk.on = e.target.checked; st.trk.asked = true; save(); track(); };
   $('s-g').onchange = e => { st.trk.gap = +e.target.value; save(); };
   $('s-w').onchange = e => { st.trk.awake = e.target.checked; save(); track(); };
+  if (!TRIAL) $('s-f').onchange = e => { const f = e.target.files[0]; e.target.value = ''; bring(f); };      // 클로드 안의 시험판은 이 방식의 내려받기가 안 될 수 있어 두지 않는다
+}
+
+/* ---------- 내 자료를 파일로 옮기기. 무엇을 담고 어떻게 확인하는지는 js/backup.js */
+const inside = s => `물건 ${s.things}개, 사진 ${s.pics}장, 기록 ${s.trips}번`;
+const failed = (h, why) => sheet(`<h2>${h}</h2><p class="sub hot" role="alert">${why}</p><p class="sub">지금 자료는 그대로예요.</p><div class="two"><button class="b on" data-a="back">설정으로</button></div>`, { back: setting }, render);
+let made = '';
+function saveSheet() {
+  let file, s;
+  try { file = pack(st); s = summary(unpack(file).data); } catch (e) { console.warn(e); return failed('파일을 만들지 못했어요', e.name === 'Error' ? e.message : '자료를 파일에 담지 못했어요.'); }      // 다시 읽히는 파일만 내준다
+  if (made) URL.revokeObjectURL(made);
+  made = URL.createObjectURL(new Blob([file], { type: 'application/json' }));
+  sheet(`<h2>파일로 저장</h2><p class="sub">${inside(s)}과 설정을 파일 하나에 담아요.</p>
+    ${s.where.length ? `<p class="sub hot">위치 정보도 들어가요: ${s.where.join(', ')}.</p>` : ''}${s.tag ? '<p class="sub hot">이름표에 넣은 연락처도 들어가요.</p>' : ''}
+    <p class="sub">파일을 가진 사람은 내용을 모두 볼 수 있어요. 새 폰으로 옮긴 뒤, 거기서 설정의 ‘파일에서 가져오기’를 누르세요.</p>
+    <div class="two"><button class="b" data-a="back">뒤로</button><a class="b on" href="${made}" download="deullak-${dayKey()}.json">파일 받기</a></div>`, { back: setting }, render);
+}
+/* 가져오기: 다 읽고 확인한 뒤에, 한 번 더 묻고 바꾼다 */
+async function bring(f) {
+  if (!f) return;
+  const no = why => failed('가져오지 못했어요', why);
+  if (f.size > LIMIT) return no('파일이 너무 커요. 들락날락에서 저장한 파일을 골라 주세요.');
+  let body, r;
+  try { body = await f.text(); } catch { return no('파일을 읽지 못했어요.'); }
+  try { r = unpack(body); } catch (e) { console.warn(e); return no(e.name === 'Error' ? e.message : '들락날락에서 저장한 파일이 아니에요.'); }
+  const s = summary(r.data);
+  sheet(`<h2>이 파일로 바꿀까요?</h2><p class="sub">${r.at ? `${mdSay(dayKey(r.at))}에 저장한 파일: ` : '파일: '}${inside(s)}.${s.where.length ? ` 위치 정보(${s.where.join(', ')})도 들어 있어요.` : ''}</p>
+    ${r.data.tag ? `<p class="sub">이름표 연락처: ${esc(r.data.tag)}</p>` : ''}${r.dropped ? `<p class="sub">읽을 수 없는 항목 ${r.dropped}개는 빼고 가져와요.</p>` : ''}
+    <p class="sub hot">지금 이 폰의 물건 ${st.things.length}개, 기록 ${T.records().length}번, 설정은 지워지고 파일 내용으로 바뀌어요. 되돌릴 수 없어요.</p>
+    <div class="two"><button class="b" data-a="back">그만두기</button><button class="b on" data-a="ok">바꾸기</button></div>`,
+    {
+      back: setting,
+      ok: () => {
+        try { replace(r.data); } catch (e) { console.warn(e); return no('이 폰의 저장 자리가 모자라거나 저장이 막혀 있어요.'); }
+        /* 화면마다 들고 있던 옛 자료가 남지 않게 처음부터 다시 연다 */
+        sheet(`<h2>가져왔어요</h2><p class="sub">${inside(s)}이 이 폰에 들어왔어요. 지나온 길을 기록할지는 파일과 상관없이 이 폰에서 정해요.</p><div class="two"><button class="b on" data-a="x">확인</button></div>`, {}, () => location.reload());
+      }
+    }, render);
 }
 
 export function render() {
