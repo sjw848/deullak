@@ -21,7 +21,7 @@ let care = {};
 function look(t, i) {
   const lost = t.items.filter(T.isLost).length;
   if (i.miss) return { cls: 'gone lost', y: '찾는 중', say: `${i.n}, 찾는 중. 누르면 지도로 찾기` };
-  const c = care[i.id], y = c ? `${PLACE[c][0]}에서 확인` : i.y;
+  const c = care[i.id], y = c ? `${PLACE[c][0].split('·')[0]} 확인` : i.y;
   if (t.ph === 'out') return { cls: `${i.got ? 'gone' : ''}${c ? ' care' : ''}`, y, say: `${i.n}, ${y}, ${i.got ? '챙겼음' : '진열장에 있음'}` };
   if (!i.got) return { cls: 'stay', y: i.y, say: `${i.n}, 집에 둠` };
   if (t.ph === 'away') return { cls: `gone${c ? ' care' : ''}`, y, say: `${i.n}, 들고 나감. 누르면 지도로 찾기` };
@@ -52,9 +52,9 @@ function skyBar() {
   const first = st.city.by === 'first', place = `<button data-w="place"${first ? ' class="on"' : ''}>${first ? '내 지역으로' : '지역 바꾸기'}</button>`;
   let x, b = '';
   if (by.length) { x = `${by.map(k => `${josa(k === 'rain' && c.snow ? '눈' : NM[k], '을', '를')} 직접 ${c[k] ? '켰어요' : '껐어요'}`).join(', ')}.`; b = w ? '<button data-w="auto">날씨대로</button>' : ''; }
-  if (!w && W.net.state === 'fail') { x = '날씨를 받지 못했어요. 오늘 날씨를 직접 누르세요.'; b = '<button data-w="again">다시 받기</button>'; }
+  if (!w && W.net.state === 'fail') { x = '날씨를 못 받았어요. 직접 눌러 주세요.'; b = '<button data-w="again">다시 받기</button>'; }
   else if (!x && !w) x = `${esc(st.city.n)} 날씨를 ${W.net.tries ? '다시 ' : ''}받는 중이에요.`;
-  else if (!x) { const on = Object.keys(NM).filter(k => c[k]); x = first ? `지금은 서울 날씨예요. ${w.ex ? '예시 ' : ''}${deg(w.T)}.${w.ex ? '' : src}` : `${esc(st.city.n)} ${w.ex ? '예시 ' : ''}${deg(w.T)}. ${on.length ? on.map(k => say[k]).join(', ') : '따로 챙길 날씨는 아니에요'}.${w.ex ? '' : src}`; b = place; }
+  else if (!x) { const on = Object.keys(NM).filter(k => c[k]); x = first ? `서울 ${w.ex ? '예시 ' : ''}${deg(w.T)}.${w.ex ? '' : src}` : `${esc(st.city.n)} ${w.ex ? '예시 ' : ''}${deg(w.T)}. ${on.length ? on.map(k => say[k]).join(', ') : '따로 챙길 날씨는 아니에요'}.${w.ex ? '' : src}`; b = place; }
   $('wx').innerHTML = `<span>${x}</span>${b}`;
 }
 function scene() {
@@ -65,8 +65,9 @@ function scene() {
 /* 오늘 가는 곳과, 거기서 두고 오기 쉬운 물건. 숫자는 GenRank.com의 AI 답변에서 온다 */
 function tip() {
   const t = st.trip, e = $('tip'), out = t.ph === 'out', left = $('go')?.scrollLeft || 0, W3 = G.watch(); offer = out ? G.pick(peek) : null;
+  if (offer && PLACE[peek] && offer.p !== peek && W3.some(w => w.p === peek)) offer = null;      // 방금 누른 곳의 답을 먼저 보여 준다
   e.hidden = !out && !(t.ph === 'away' && W3.length); if (e.hidden) return;
-  const chips = out ? `<div class="gohead" id="go-t">오늘 가는 곳</div><div id="go" role="group" aria-labelledby="go-t">${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div>` : '';
+  const chips = out ? `<div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div>` : '';
   let x;
   if (!G.data) x = G.note();
   else if (offer) {
@@ -77,7 +78,7 @@ function tip() {
     x = `<ul class="when">${[top, ...W3.filter(w => w !== top)].slice(0, out ? 2 : 3).map(w => `<li>${thumb(w.i.k)}<span>${PLACE[w.p][0]}에서 ${PLACE[w.p][1]}</span><b>${esc(w.i.n)} 확인</b></li>`).join('')}</ul><p>${G.cite(top.i.k, top.p)}</p>`;
   } else x = `<p class="stat"><span>${t.plan.length ? `${t.plan.map(p => PLACE[p][0]).join(', ')}에서 꺼낸다고 한 답이 열 편을 넘는 물건이 지금 진열장에는 없어요.` : '가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 드려요.'}</span></p>`;
   const dry = out ? W.dryAt() : null, um = dry != null && t.items.some(i => i.k === 'umbrella' && !i.miss);
-  e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 그 뒤에 들르는 곳에 우산을 두고 오기 쉬워요.</p>` : '');
+  e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 우산은 그 뒤에 두고 오기 쉬워요.</p>` : '');
   if (out) $('go').scrollLeft = left;
 }
 function live() {

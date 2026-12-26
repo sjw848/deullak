@@ -26,6 +26,27 @@ ok('위치 기록에서 들른 곳과 탈것을 가려낸다', () => {
   const s = H.stopsOf(tr); assert.equal(s.filter(x => x.stay).length, 2); assert.ok(s.some(x => x.ride)); st.places.push({ n: '도서관', la: 37.56, ln: 126.93 }); assert.equal(H.stopsOf(tr).find(x => x.stay).n, '도서관');
 });
 ok('30일 지난 위치는 지운다', () => { st.trips.push({ tout: Date.now() - 31 * 864e5, trail: [[1, 2, 3, 4]], items: [] }); S.save(); S.load(); assert.equal(st.trips[0].trail.length, 0); clear(); });
+/* ---------- GenRank.com 자료 */
+const U = await import('../js/use.js'), { count } = await import('./genrank.mjs');
+const ask = (text, ...a) => ({ question: { slug: text, text }, responses: a.map(t => ({ status: 'ok', response_text: t })) });
+ok('답변에서 꺼내 쓰는 곳을 센다. 캔버스와 카페인은 빼고, 질문에 든 곳은 세지 않는다', () => {
+  const c = count([ask('운전할 때 쓰는 선글라스', '운전할 때 좋고 버스에서도', '캔버스 가방에 넣고 카페인 음료와 함께')], () => 'g').all;
+  assert.deepEqual([c.places.car.of, c.places.bus.n, c.places.cafe.n, c.outside.n], [0, 1, 0, 1]);
+});
+const Q = (text, answers, places) => ({ text, answers, places }), tb = U.table({ questions: { a: Q('무선 이어폰 추천', 50, { subway: [30, 50, 1], cafe: [12, 50, 0] }), b: Q('노이즈 캔슬링 헤드폰', 50, { subway: [10, 50, 0] }), c: Q('무선 충전 거치대', 50, { car: [40, 50, 0] }), d: Q('보조배터리 추천', 50, { plane: [25, 50, 0], cafe: [3, 50, 0] }) } });
+ok('물건을 바로 물은 답변만 묶고, 근거 질문을 남긴다', () => { assert.deepEqual([U.use(tb, 'earbuds', 'subway').n, U.use(tb, 'earbuds', 'subway').of, U.use(tb, 'earbuds', 'subway').slug], [40, 100, 'a']); assert.equal(U.use(tb, 'battery', 'car'), null); assert.equal(U.measured(tb, 'umbrella'), false); });
+ok('가는 곳을 바꾸면 확인할 물건이 바뀐다. 열 편이 안 되면 말하지 않는다', () => {
+  const it = [{ id: 1, k: 'earbuds' }, { id: 2, k: 'battery' }], w = p => U.watch(tb, p, it).map(x => x.i.k).join();
+  assert.equal(w(['subway']), 'earbuds'); assert.equal(w(['plane']), 'battery'); assert.equal(w(['gym']), ''); assert.equal(U.watch(tb, ['cafe'], [it[1]]).length, 0); assert.equal(U.missing(tb, ['subway'], new Set(['battery']))[0].k, 'earbuds');
+});
+ok('찾기 지도는 AI 답변에 많이 나온 곳을 먼저 보여 준다', () => {
+  const mk = (k, t) => H.make({ item: { n: '물건', k }, ...H.example(), tb: t }); assert.equal(H.best(mk('earbuds', tb)).n, '지하철'); assert.notEqual(H.best(mk('umbrella', tb)).n, '지하철'); assert.notEqual(H.best(mk('earbuds', {})).n, '지하철');
+});
+{ const G = await import('../js/genrank.js'), good = { from: '2026-11-01', to: '2026-12-20', all: { answers: 9 }, questions: { a: Q('무선 이어폰', 9, {}) } }, no = async () => { throw Error('끊김'); };
+  AbortSignal.timeout ??= () => undefined; const at = async (f, state) => { G.net.state = 'wait'; globalThis.fetch = f; await G.load().catch(() => {}); assert.equal(G.net.state, state); };
+  await at(no, 'bad'); assert.match(G.note(), /받지 못했어요.*다시 받기/); await at(async () => ({ ok: true, json: async () => ({}) }), 'bad');
+  await at(async () => ({ ok: true, json: async () => good }), 'ok'); assert.equal(G.note(), ''); await at(no, 'old'); assert.match(G.note(), /지난번 자료\(11\.1~12\.20 주\)/);
+  ok('자료를 못 받거나 비어 있으면 알리고, 받아 둔 자료가 있으면 그것으로 보여 준다', () => {}); }
 const { readFileSync } = await import('node:fs'); globalThis.fetch = async u => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL('../' + u, import.meta.url))) });
 const R = await import('../js/region.js'); await R.load();
 ok('위치로 지역을 알아내고 이름으로 찾는다', () => { for (const [n, la, ln] of [['전주', 35.8242, 127.148], ['완주', 35.9047, 127.1622], ['부산', 35.1151, 129.0415], ['경기 광주', 37.4294, 127.2551], ['제주', 33.5104, 126.4914], ['', 35.68, 139.76]]) assert.equal(R.nameAt(la, ln), n); for (const g of R.find('경')) assert.equal(R.nameAt(g.la, g.ln), g.n); const j = R.find('제주')[0]; assert.ok(j.la > 33.45, '제주는 한라산이 아니라 시내'); assert.equal(R.find('전주시')[0].n, '전주'); assert.equal(R.find('고성').length, 2); assert.equal(R.find('없는곳').length, 0); });

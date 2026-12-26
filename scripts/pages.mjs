@@ -158,7 +158,7 @@ home = put(home, 'finds', L.map(o => `<a href="find/${o[0]}/">${nm(o[0])}</a>`).
 home = put(home, 'asks', Q.map(([s, q]) => `<li><a href="ask/${s}/">${esc(q.text)}</a></li>`).join(''));
 home = put(home, 'places', P.map(o => `<a href="place/${o.p}/">${o.name}</a>`).join(' '));
 home = put(home, 'facts', `<ul class="plain">${Object.keys(tb).map(k => ({ k, s: U.spots(tb, k)[0] })).filter(x => x.s?.n >= U.MIN).map(({ k, s }) => `<li>${src(s.slug, U.CALL[k])} 답변 ${n0(s.of)}편 중 ${n0(s.n)}편이 ‘${U.PLACE[s.p][0]}’</li>`).join('')}</ul><p class="sub">출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>`);
-home = put(home, 'gap', `<p class="sub">밖에서 쓰라고 한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버렸을 때 찾는 법을 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요. 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
+home = put(home, 'gap', `<p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버렸을 때 찾는 법도 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요. 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
 { const s = U.use(tb, 'earbuds', 'subway'); if (s) home = put(home, 'tip', `<p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 ${n0(s.of)}편 중 <b>${n0(s.n)}편</b>이 ‘지하철’ 이야기를 했어요. 출처 ${src(s.slug, 'GenRank.com')}, ${wk}</p>`); }
 home = home.replace(/(property="og:image" content=")[^"]*/, `$1${abs('og.png') || 'og.png'}`);
 writeFileSync('index.html', home);

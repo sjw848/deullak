@@ -24,7 +24,7 @@ function draw(t, d) {
   g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
   /* 해와 달 */
   if (mode === 'hot' || mode === 'clear' || mode === 'dry') {
-    const big = mode === 'hot', x = W * (big ? .95 : .89), y = big ? H * .055 : H * .08, r = big ? 50 + Math.sin(t * 1.6) * 2 : 28;
+    const big = mode === 'hot', x = W * (big ? .95 : .89), y = big ? H * .055 : 44, r = big ? 50 + Math.sin(t * 1.6) * 2 : 20;
     g.globalAlpha = big ? 1 : .55; g.strokeStyle = SUN; g.lineWidth = big ? 7 : 4;
     for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * (big ? .16 : .05), k = big && i % 2 ? 10 + Math.sin(t * 2.4 + i) * 4 : 0; g.beginPath(); g.moveTo(x + Math.cos(a) * (r + 12), y + Math.sin(a) * (r + 12)); g.lineTo(x + Math.cos(a) * (r + (big ? 28 : 21) + k), y + Math.sin(a) * (r + (big ? 28 : 21) + k)); g.stroke(); }
     g.fillStyle = SUN; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1;

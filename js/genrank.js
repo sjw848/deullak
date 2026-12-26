@@ -64,11 +64,11 @@ export function basis(k, stops) {
   if (!data) return note();
   if (!U.measured(tb, k)) return '<p class="sub gr">이 물건은 GenRank.com이 재지 않아서, 머문 시간과 전에 찾은 곳으로만 순서를 정했어요.</p>';
   const l = stops.map(s => ({ s, u: U.use(tb, k, U.placeOf(s.n)) })).filter(x => x.u).sort((a, b) => b.u.n - a.u.n);
-  if (!l.length) return `<p class="sub gr">들른 곳 가운데 AI가 ${callOf(k)} 답변에서 말한 곳이 없어요. 머문 시간으로 순서를 정했어요.</p>`;
+  if (!l.length) return `<p class="sub gr">남은 곳은 AI의 ${callOf(k)} 답변에 나오지 않았어요. 머문 시간으로 순서를 정했어요.</p>`;
   return `<p class="sub gr"><b>꺼내 쓴 곳부터 찾아요.</b> ${cite(k, U.placeOf(l[0].s.n))}</p>${net.state === 'old' ? note() : ''}`;
 }
 /* 물건 찾기 지도에 보이는 사실: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
-export const gap = () => { const o = data?.all.outside; return o ? `<div class="gap2"><p><b>${num(o.n)}</b><span>밖에서 쓰라고 한<br>AI 답변</span></p><p class="z"><b>${num(o.find)}</b><span>그중 잃어버렸을 때<br>찾는 법을 말한 답</span></p></div><p class="sub">출처 ${link('', 'GenRank.com')}, ${weeks()}. 들고 다니는 물건 답변 ${num(data.all.answers)}편에서 셌어요.</p>` : note(); };
+export const gap = () => { const o = data?.all.outside; return o ? `<div class="gap2"><p><b>${num(o.n)}</b><span>밖에서 쓰는 곳을<br>말한 AI 답변</span></p><p class="z"><b>${num(o.find)}</b><span>그중 잃어버렸을 때<br>찾는 법도 말한 답</span></p></div><p class="sub">출처 ${link('', 'GenRank.com')}, ${weeks()}. 들고 다니는 물건 답변 ${num(data.all.answers)}편에서 셌어요.</p>` : note(); };
 /* 오늘 권할 물건 하나. first는 방금 누른 날씨 탭이나 곳 */
 export function pick(first) {
   const t = st.trip; if (!data || t?.ph !== 'out') return null;

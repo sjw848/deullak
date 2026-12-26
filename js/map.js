@@ -36,7 +36,7 @@ function build() {
     let ok = 0, bad = 0;
     tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'paper', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a>' })
       .on('tileload', () => { ok++; if (gone || ok === 1) $('map-n').hidden = true; gone = false; })
-      .on('tileerror', () => { if (++bad < 3 || ok) return; if (N.inBox([map.getCenter().lat, map.getCenter().lng])) example(); else { gone = true; lost(); } }).addTo(map);
+      .on('tileerror', () => { if (++bad < 3 || ok) return; if (h?.ex || mode === 'home' && !st.places.length && st.trip.trail.length < 2 || N.inBox([map.getCenter().lat, map.getCenter().lng])) example(); else { gone = true; lost(); } }).addTo(map);
   }
   layer = L.layerGroup().addTo(map); map.setView([37.5595, 126.931], 14);
   /* 십자를 맞출 때는 지도를 콕 누르면 그 자리가 십자 밑으로 온다. 밀지 않아도 된다 */
@@ -124,7 +124,7 @@ const draw = {
       const s = h.stops[i - 1], w = !s.ride ? `${s.n}에서 나올 때` : s.stay === undefined ? '차에서 내릴 때' : `${s.n}에서 내릴 때`;
       return { top, count, fit: where, html: `${strip(i)}<h2>${esc(w)}, ${josa(it, '이', '가')} 있었나요?</h2>
         <p class="sub">${h.auto && !h.log.length ? `${timeSay(h.seen)}에 다 있다고 확인해서 앞의 ${h.auto}곳은 뺐어요.` : h.plain ? '기억나는 만큼만 답하세요.' : `${timeSay(s.t1)}쯤이에요. 기억나는 만큼만 답하세요.`}</p>
-        <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>${G.basis(h.item.k, h.stops)}` };
+        <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>${G.basis(h.item.k, H.rest(h))}` };
     }
     if (!B) return { top, count, fit: h.stops.map(s => [s.la, s.ln]), html: `${strip(0)}<h2>들른 곳에는 없었어요</h2><p class="sub">누가 주워서 맡겼을 수 있어요. 주운 물건에도 없으면 분실 신고를 해 두세요.</p>
       <div class="two">${police()}<a class="b on" href="${REPORT}" target="_blank" rel="noopener" data-rep>분실 신고</a></div><div class="lks">${lk('copy', '적을 것 복사')}${un}${lk('restart', '처음부터 다시')}</div><p class="sub" id="cp" role="status">신고는 경찰민원24에서 로그인하고 해요.</p>
@@ -132,7 +132,7 @@ const draw = {
     const f = H.rest(h).slice(1), g = T.foundAt(B.n, h.item.n), why = g.same ? `전에도 여기서 ${josa(it, '을', '를')} ${g.same}번 찾았어요.` : g.other ? '전에 다른 물건을 여기서 찾은 적이 있어요.' : n === 1 ? '남은 곳이 여기뿐이에요.' : '', u = use(G.tb, h.item.k, placeOf(B.n));
     return {
       top, count, fit: where, html: `${strip(0)}<h2>${esc(B.n)}부터 찾아보세요</h2><p class="sub">${h.plain || B.way ? '' : `${spanSay(B.t0, B.t1)}, ${durSay(B.t1 - B.t0)}${B.ride ? ' 동안 탐' : ' 머묾'}. `}${why}${f.length ? ` 다음은 ${esc(f.map(s => s.n).join(', '))}.` : ''}${B.ride ? ' 내린 뒤라면 유실물센터에 먼저 물어보세요.' : ''}</p>
-        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>${u ? `<p class="sub gr">${G.cite(h.item.k, placeOf(B.n))}</p>` : G.basis(h.item.k, h.stops)}`
+        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>${u ? `<p class="sub gr">${G.cite(h.item.k, placeOf(B.n))}</p>` : G.basis(h.item.k, H.rest(h))}`
     };
   },
   nav() {
