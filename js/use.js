@@ -23,7 +23,7 @@ export function table(data) {
   const o = {};
   for (const [slug, q] of Object.entries(data?.questions || {})) {
     const k = kindOf(q.text); if (!k || !q.places) continue;
-    const x = o[k] ??= { answers: 0, at: {}, qs: [] }; x.answers += q.answers; x.qs.push(slug);
+    const x = o[k] ??= { answers: 0, at: {}, qs: [] }; x.answers += q.answers; x.qs.push(slug); (x.asks ??= []).push(q.text);
     for (const p in PLACE) {
       const [n, of] = q.places[p] || [0, q.answers], a = x.at[p] ??= { n: 0, of: 0, top: 0, slug: '' };
       a.n += n; a.of += of; if (n > a.top) { a.top = n; a.slug = slug; }

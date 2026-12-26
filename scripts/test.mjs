@@ -317,7 +317,16 @@ const { readdirSync, existsSync } = await import('node:fs'), at = p => new URL('
 ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 파일은 없다', () => {
   const SHELL = new Function('return ' + /const SHELL = (\[[\s\S]*?\]);\n/.exec(readFileSync(at('sw.js'), 'utf8'))[1])();
   for (const f of SHELL) assert.ok(existsSync(at(f === './' ? 'index.html' : f)), '없는 파일 ' + f);
+  for (const f of ['map/example.jpg', 'map/road.js']) assert.ok(SHELL.includes(f), '끊겼을 때 예시 지도가 깨진다 ' + f);
   for (const f of [...readdirSync(at('js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f), ...readdirSync(at('js/vendor')).map(f => 'js/vendor/' + f), 'css/app.css']) assert.ok(SHELL.includes(f), '목록에 없음 ' + f);
+});
+ok('지갑 답 수는 어느 질문에서 나온 것인지 밝힌다', () => {
+  const one = U.table({ questions: { w: Q('여성 카드지갑 브랜드 추천해 줘', 58, { office: [7, 58, 0] }), b: Q('명품 부럽지 않은 가성비 핸드백은?', 58, {}) } });
+  assert.equal(Rl.headline(one), 'AI에게 ‘여성 카드지갑 브랜드’를 물은 답 58편에는 지하철 얘기가 한 번도 없어요.');
+  assert.deepEqual([Rl.walletAsk(one).noun, Rl.walletAsk(one).slug], ['카드지갑', 'w']);
+  assert.match(Rl.compare(one), /href="https:\/\/www\.genrank\.com\/ko-kr\/q\/w"[^>]*>58편 중 0편<\/a>/);
+  const two = U.table({ questions: { w: Q('여성 카드지갑 브랜드 추천해 줘', 58, {}), m: Q('남자 반지갑 추천해 줘', 58, { subway: [2, 58, 0] }) } });
+  assert.match(Rl.headline(two), /^AI에게 지갑을 물은 질문 2개의 답 116편 중 지하철 얘기는 2편뿐이에요\.$/); assert.deepEqual([Rl.walletAsk(two).noun, Rl.walletAsk(two).slug], ['지갑', '']);
 });
 /* ---------- 앱이 열리는 것 */
 const html = readFileSync(at('index.html'), 'utf8');

@@ -5,7 +5,7 @@
    AI 답변 자료(data/)도 두지 않는다. 앱이 따로 받아 두고 ‘지난번 자료’라고 알리기 때문이다(js/genrank.js).
    사진 배경 지우기 모델(cut/, 19MB)은 커서 두지 않는다. 받는 동안 진행 막대가 보여야 해서다. */
 const KEEP = 'deullak-1';
-const SHELL = ['./', 'index.html', 'css/app.css', 'map/leaflet.css', 'map/leaflet.js', 'js/scene.js', 'manifest.webmanifest', 'icon.svg',
+const SHELL = ['./', 'index.html', 'css/app.css', 'map/leaflet.css', 'map/leaflet.js', 'map/road.js', 'map/example.jpg', 'js/scene.js', 'manifest.webmanifest', 'icon.svg',
   ...['app', 'art', 'backup', 'extra', 'feel', 'genrank', 'hunt', 'log', 'main', 'make', 'map', 'photo', 'place', 'real', 'region', 'repair', 'route', 'sheet', 'shelf', 'store', 'things', 'today', 'trail', 'trip', 'use', 'weather', 'vendor/qrcode'].map(n => `js/${n}.js`)];
 const fresh = r => fetch(r.mode === 'navigate' ? r.url : r, { cache: 'no-cache' });
 self.addEventListener('install', e => e.waitUntil(caches.open(KEEP).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting())));

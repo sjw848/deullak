@@ -81,7 +81,7 @@ ${x ? `${mine.length ? '<h2>AI에게 물은 질문</h2>' : ''}
 const P = Object.entries(U.PLACE).map(([p, [name, off]]) => ({ p, name, off, l: Object.keys(tb).map(k => ({ k, u: U.use(tb, k, p) })).filter(x => x.u?.n >= 5).sort((a, b) => b.u.n / b.u.of - a.u.n / a.u.of) })).filter(x => x.l.length);
 const pct = u => Math.round(u.n / u.of * 100);
 const S = R.SUBWAY, metro = `<h2>지하철에서 실제로 많이 잃는 것</h2>
-<p>${R.headline(tb).replace(/이에요\.$/, '입니다.').replace(/없어요\.$/, '없습니다.')} 지갑은 ${S.year}년에 서울 지하철에서 제일 많이 접수된 유실물입니다.</p>
+<p>${R.headline(tb).replace(/이에요\.$/, '입니다.').replace(/없어요\.$/, '없습니다.')} 지갑은 ${S.year}년에 서울 지하철에서 제일 많이 접수된 유실물입니다.${R.walletAsk(tb).slug ? ` ${src(R.walletAsk(tb).slug, '이 질문 보기')}` : ''}</p>
 ${R.compare(tb)}
 <p class="sub">실제 접수: <a href="${S.src}">서울교통공사 ${S.year}년 통계</a>(보도), 전체 ${n0(S.total)}건. AI 답변: 출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>
 <h2 id="lost">지하철에 두고 내렸다면</h2>
@@ -166,7 +166,7 @@ home = put(home, 'finds', L.map(o => `<a href="find/${o[0]}/">${nm(o[0])}</a>`).
 home = put(home, 'asks', Q.map(([s, q]) => `<li><a href="ask/${s}/">${esc(q.text)}</a></li>`).join(''));
 home = put(home, 'places', P.map(o => `<a href="place/${o.p}/">${o.name}</a>`).join(' '));
 home = put(home, 'facts', `<ul class="plain">${Object.keys(tb).map(k => ({ k, s: U.spots(tb, k)[0] })).filter(x => x.s?.n >= U.MIN).map(({ k, s }) => `<li>${src(s.slug, U.CALL[k])} 답변 ${n0(s.of)}편 중 ${n0(s.n)}편이 ‘${U.PLACE[s.p][0]}’</li>`).join('')}</ul><p class="sub">출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>`);
-home = put(home, 'gap', `<p class="sub">서울 지하철에서 ${S.year}년에 가장 많이 접수된 유실물은 지갑(${n0(S.top[0][2])}건)이지만, ${R.headline(tb)} <a href="place/subway/">견주어 보기</a></p><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버리는 일까지 말한 답은 ${n0(a.outside.lost)}편, 찾는 법도 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
+home = put(home, 'gap', `<p class="sub">서울 지하철에서 ${S.year}년에 가장 많이 접수된 유실물은 지갑(${n0(S.top[0][2])}건)이지만, ${R.headline(tb)} ${R.walletAsk(tb).slug ? `${src(R.walletAsk(tb).slug, '이 질문 보기')} · ` : ''}<a href="place/subway/">견주어 보기</a></p><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버리는 일까지 말한 답은 ${n0(a.outside.lost)}편, 찾는 법도 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
 { const s = U.use(tb, 'earbuds', 'subway'); if (s) home = put(home, 'tip', `<p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 ${n0(s.of)}편 중 <b>${n0(s.n)}편</b>이 ‘지하철’ 이야기를 했어요. 출처 ${src(s.slug, 'GenRank.com')}, ${wk}</p>`); }
 home = home.replace(/(property="og:image" content=")[^"]*/, `$1${abs('og.png') || 'og.png'}`);
 writeFileSync('index.html', home);

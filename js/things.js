@@ -102,8 +102,8 @@ function setting() {
     {
       place: () => placeSheet(setting), out: () => saveSheet(),
       remind: () => remindSheet(), install: () => install(),
-      trail: b => sure(b, '지나온 길과 지도 자리를 다 지울까요?', () => { T.forgetPlaces(); save(); b.textContent = '지웠어요'; }),
-      wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); T.roll(); refresh(true); shut(); app.show('today'); })
+      trail: b => sure(b, '지나온 길과 지도 자리를 다 지울까요?', () => { T.forgetPlaces(); home(); save(); b.textContent = '지웠어요'; }),
+      wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); home(); T.roll(); refresh(true); shut(); app.show('today'); })
     }, render);
   const sure = (b, x, f) => { if (b.dataset.sure) return f(); b.dataset.sure = 1; b.textContent = x; };
   $('s-h').onchange = e => { if (e.target.value) { st.home = e.target.value; save(); } };
