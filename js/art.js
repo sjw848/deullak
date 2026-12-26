@@ -1,5 +1,5 @@
 /* 물건 그림과 이름 맞추기. 굵은 청록 선에 흰색, 청록, 산호색만 쓴다. */
-import { st } from './store.js';
+import { st, TRIAL } from './store.js';
 
 export const INK = '#0f4c4a';
 const I = INK, T = '#3f7f78', H = '#f0633e', W = '#fffdf8', K = '#e9cda6';
@@ -63,6 +63,15 @@ export const ART={
 const WORDS = [['umbrella',/우산|양산|우비/],['bag',/가방|에코백|백팩|장바구니|쇼핑백|크로스백/],['shoes',/신발|실내화|운동화|구두|슬리퍼|체육화/],['pencase',/필통|볼펜|연필|펜슬|^펜$|샤프/],['book',/책|공책|교재|다이어리|수첩|문제집/],['laptop',/노트북|맥북|태블릿|아이패드|패드/],['card',/카드|학생증|신분증|사원증|출입증|면허증|여권/],['battery',/배터리/],['cable',/충전|케이블|어댑터|멀티탭/],['earbuds',/이어폰|에어팟|버즈|헤드폰|헤드셋/],['phone',/휴대폰|핸드폰|스마트폰|아이폰|갤럭시/],['tumbler',/텀블러|물병|물통|보온병|컵|커피/],['lunch',/도시락|반찬/],['gloves',/장갑/],['scarf',/목도리|머플러|스카프/],['hat',/모자|볼캡|비니/],['glasses',/안경|선글라스|렌즈/],['mask',/마스크/],['cream',/선크림|크림|로션|선스틱|치약/],['lipbalm',/립/],['pills',/^약|약$|약통|영양제|비타민|유산균/],['wallet',/지갑/],['keys',/열쇠|차키|집키|^키$/]];
 export const guess = n => { n = n.replace(/\s/g, ''); return WORDS.find(w => w[1].test(n))?.[0] || 'tag'; };
 
+/* 사진은 한 번만 짧은 주소(blob:)로 바꿔 쓴다. 그림 글자를 칸마다 그대로 넣으면 크고 여러 번 나올 때 글이 너무 길어져 화면이 안 그려진다.
+   클로드 안의 시험판은 blob 주소가 막힐 수 있어 그대로 쓴다 */
+const URLS = new Map();
+function short(src) {
+  if (TRIAL) return src;
+  let u = URLS.get(src);
+  if (!u) try { const [head, body] = src.split(','); URLS.set(src, u = URL.createObjectURL(new Blob([Uint8Array.from(atob(body), c => c.charCodeAt(0))], { type: head.slice(5).split(';')[0] }))); } catch { u = src; }
+  return u;
+}
 /* 그림 하나의 모양. 사진으로 넣은 물건은 k가 'p숫자'이고, 윤곽선 점을 0~1로 저장해 둔다. */
 export function shape(k) {
   const p = st.pics?.[k];
@@ -71,7 +80,7 @@ export function shape(k) {
   return {
     n: '', hang: p.hang, h: p.hang ? h + 18 : h, w,
     box: [x - 5, (p.hang ? 0 : y) - 5, w + 10, (p.hang ? h + 18 : h) + 10],
-    art: (p.hang ? L('M0 0V26', 3) : '') + `<image href="${p.src}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,
+    art: (p.hang ? L('M0 0V26', 3) : '') + `<image href="${short(p.src)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`,
     gap: p.pts.map(c => c.map((v, i) => i % 2 ? (y + v * h).toFixed(1) : (i ? 'L' : 'M') + (x + v * w).toFixed(1)).join(' ') + 'Z').join('')
   };
 }

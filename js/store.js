@@ -1,4 +1,5 @@
 /* 저장과 말 다듬기. 모든 자료는 쓰는 폰의 localStorage에만 둔다. */
+import { repair } from './repair.js';
 
 const KEY = 'deullak-2';
 export const st = {};
@@ -25,7 +26,7 @@ let full = false;
 export function load() {
   let d = null;
   try { d = JSON.parse(localStorage.getItem(KEY)); } catch { /* 저장이 막힌 화면 */ }
-  Object.assign(st, first(), d?.things ? d : {});
+  Object.assign(st, first(), repair(d, first(), dayKey));       // 모양이 틀린 값만 기본값으로(repair.js)
   const old = Date.now() - 30 * 864e5;          // 위치 기록은 30일 뒤 지운다
   for (const t of st.trips) if (t.tout < old) t.trail = [];
 }
