@@ -78,7 +78,8 @@ GENRANK_API_KEY=발급받은_키 node scripts/genrank.mjs
 
 ## 쓴 도구와 출처
 
-- 코드와 그림(SVG): Claude의 도움을 받아 만들었습니다.
+- 코드, 그림(SVG), 글: Claude의 도움을 받아 만들었습니다. 무엇을 만들지, 어떤 기능을 넣고 뺄지는 직접 정했습니다.
+- 물건 그림과 진열장 구성: 이미지 AI(Gemini)로 뽑은 시안을 바탕으로 코드로 다시 그렸습니다. 뽑은 그림 파일은 쓰지 않았습니다.
 - 지도 그림: © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright)(ODbL). 움직이는 부분은 Leaflet 1.9.4(BSD-2-Clause, `map/LEAFLET-LICENSE.txt`)
 - 길 자료: [OpenFreeMap](https://openfreemap.org) [© OpenMapTiles](https://www.openmaptiles.org/) Data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - 날씨: [Open-Meteo](https://open-meteo.com/)(CC BY 4.0)
