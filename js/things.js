@@ -112,7 +112,7 @@ function facts() {
   if (!G.data) { $('ai').innerHTML = G.note(); return; }
   const { on, few, off } = sort(G.tb, st.things), names = l => esc(l.map(x => x.n).join(', '));
   $('ai').innerHTML = `${G.net.state === 'old' ? G.note() : ''}${on.length ? `<ul class="ais">${on.map(({ x, s }) => `<li>${thumb(x.k)}<span><b>${esc(x.n)}</b>${G.askLink(s.slug, `답변 ${G.num(s.of)}편 중 ${G.num(s.n)}편`)}</span><em>${PLACE[s.p][0]}</em></li>`).join('')}</ul>` : '<p class="sub">내 물건 가운데 답변에 꺼내 쓰는 곳이 나온 것이 아직 없어요.</p>'}
-    ${few.length ? `<p class="sub">${names(few)}: 답변이 말한 곳이 ${SHOW}편을 넘지 않아 곳을 정하지 않았어요.</p>` : ''}
+    ${few.length ? `<p class="sub">${names(few)}: 답변 ${SHOW}편 이상에 나온 곳이 없어 정하지 않았어요.</p>` : ''}
     ${off.length ? `<p class="sub">${names(off)}: GenRank.com이 재지 않는 물건이에요.</p>` : ''}
     <p class="sub">출처 ${G.link('', 'GenRank.com')}, ${G.weeks()} 측정. 답변에 나온 낱말로 셌어요.</p>`;
 }
