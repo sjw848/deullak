@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>[시험판] 들락날락 | 두고 온 물건을 지도로 찾기</title>
+<meta name="claude:search" content="나갈 때 챙긴 물건을 돌아와서 확인하고, 없어지면 지도로 찾는 휴대폰 웹 앱. 나무 진열장에서 우산과 지갑을 눌러 챙기면 물건 모양의 빈자리가 남는다. 다닌 곳을 되짚으며 ‘나올 때 있었나요?’에 답하면 지도에서 찾을 곳이 줄어들고 걷는 길을 보여 준다. 따뜻한 흰 바탕에 짙은 청록과 산호색을 쓴 소지품 확인, 분실물 찾기 앱.">
+<meta name="description" content="지하철과 카페를 오가며 이어폰, 보조배터리, 우산을 자주 두고 오는 사람이 현관을 나서기 전에 여는 앱. 오늘 가는 곳을 누르면 거기서 두고 오기 쉬운 물건을 알려 주고, 없어지면 다닌 곳을 되짚어 지도로 찾습니다.">
+<meta name="theme-color" content="#f6f4ee">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="들락날락 | 두고 온 물건을 지도로 찾기">
+<meta property="og:description" content="지하철에서 쓰라던 이어폰, 지하철에 두고 왔다면? 오늘 가는 곳에서 두고 오기 쉬운 물건을 미리 알려 주고, 없어지면 지도로 찾습니다.">
+<meta property="og:image" content="https://sjw848.github.io/deullak/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="map/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div style="position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;background:#d94c28;color:#fff;font-size:11px;line-height:1.4;padding:0 8px;border-radius:99px">시험판</div>
+<div class="app">
+<main id="main">
+
+<section id="today">
+  <canvas id="air" aria-hidden="true"></canvas>
+  <header>
+    <p id="date">들락날락</p>
+    <h1 id="title">오늘 챙길 물건</h1>
+    <p id="line">두고 올 물건을 미리 알고, 없어지면 지도로 찾기</p>
+    <div id="sky" role="group" aria-label="오늘 날씨와 돌아올 시각"></div>
+    <div id="wx" role="status">출근길 현관에서 오늘 가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 줍니다. 돌아와서 빈자리가 남으면 다닌 곳을 되짚어 지도로 찾습니다.</div>
+    <div id="tip"><!--tip--><p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 346편 중 <b>68편</b>이 ‘지하철’ 이야기를 했어요. 출처 <a href="https://www.genrank.com/ko-kr/q/electronics-audio-best-general-3">GenRank.com</a>, 11.1~12.20 주</p><!--/tip--></div>
+  </header>
+  <div id="stand"><svg id="shelf" role="group" aria-label="현관 진열장"></svg></div>
+  <footer>
+    <div id="fact" hidden></div>
+    <button id="live" hidden></button>
+    <p id="hint" role="status"></p>
+    <div id="btns"></div>
+  </footer>
+</section>
+
+<section id="map" hidden>
+  <div id="map-v"></div>
+  <div id="map-t"></div>
+  <p id="map-n" role="status" hidden></p>
+  <svg id="cross" viewBox="0 0 44 44" hidden aria-hidden="true"><path d="M22 3V15M22 29V41M3 22H15M29 22H41"/><circle cx="22" cy="22" r="3"/></svg>
+  <div id="map-r">
+    <button data-m="me" aria-label="내 위치로"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+    <button data-m="all" aria-label="모두 보기"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <div id="map-s">
+    <button id="map-h" data-m="fold" aria-label="창 접고 펴기" aria-expanded="true"></button>
+    <div id="map-b">
+      <h2>무엇을 찾나요?</h2>
+      <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
+      <!--gap--><p class="sub">서울 지하철에서 2025년에 가장 많이 접수된 유실물은 지갑(36,387건)이지만, AI가 지갑을 추천한 답 58편에는 지하철 얘기가 한 번도 없어요. <a href="place/subway/">견주어 보기</a></p><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>1,030편</b> 가운데, 잃어버리는 일까지 말한 답은 32편, 찾는 법도 말한 답은 <b>0편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주</p><!--/gap-->
+    </div>
+  </div>
+</section>
+
+<section id="things" class="page" hidden>
+  <header class="bar"><h1 id="th-t">내 물건</h1><button class="gear" id="th-s">설정</button></header>
+  <p class="sub">물건을 눌러 사진과 챙길 때를 바꾸세요.</p>
+  <div id="th-b"></div>
+  <h2>AI가 꺼내 쓴다고 한 곳</h2>
+  <div id="ai"><!--facts--><ul class="plain"><li><a href="https://www.genrank.com/ko-kr/q/affordable-handbags-offer-quality-ko">가방</a> 답변 289편 중 116편이 ‘회사’</li><li><a href="https://www.genrank.com/ko-kr/q/beauty-suncare-best-sun-stick">선크림</a> 답변 405편 중 59편이 ‘바다·수영장’</li><li><a href="https://www.genrank.com/ko-kr/q/e-readers-overall-ko">전자책 리더기</a> 답변 229편 중 36편이 ‘도서관’</li><li><a href="https://www.genrank.com/ko-kr/q/power-banks-ko">보조배터리</a> 답변 174편 중 80편이 ‘비행기’</li><li><a href="https://www.genrank.com/ko-kr/q/electronics-audio-best-general-3">이어폰·헤드폰</a> 답변 346편 중 68편이 ‘지하철’</li><li><a href="https://www.genrank.com/ko-kr/q/fashion-accessories-best-gloves">장갑</a> 답변 58편 중 29편이 ‘산·캠핑장’</li><li><a href="https://www.genrank.com/ko-kr/q/fashion-accessories-best-scarf">목도리</a> 답변 115편 중 24편이 ‘회사’</li><li><a href="https://www.genrank.com/ko-kr/q/sunglasses-offer-quality-price-ko">선글라스</a> 답변 232편 중 86편이 ‘차’</li></ul><p class="sub">출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주 측정.</p><!--/facts--></div>
+  <div class="more">
+  <h2>가는 곳마다 두고 오기 쉬운 물건</h2>
+  <p class="finds"><!--places--><a href="place/subway/">지하철</a> <a href="place/bus/">버스</a> <a href="place/cafe/">카페</a> <a href="place/office/">회사</a> <a href="place/school/">학교</a> <a href="place/library/">도서관</a> <a href="place/car/">차</a> <a href="place/gym/">헬스장</a> <a href="place/plane/">비행기</a> <a href="place/hill/">산·캠핑장</a> <a href="place/sea/">바다·수영장</a><!--/places--></p>
+  <h2>물건마다 찾는 법</h2>
+  <p class="finds" id="finds"><!--finds--><a href="find/umbrella/">우산</a> <a href="find/wallet/">지갑</a> <a href="find/card/">카드</a> <a href="find/gloves/">장갑</a> <a href="find/scarf/">목도리</a> <a href="find/hat/">모자</a> <a href="find/earbuds/">이어폰</a> <a href="find/battery/">보조배터리</a> <a href="find/phone/">휴대폰</a> <a href="find/glasses/">안경</a> <a href="find/lipbalm/">립밤</a> <a href="find/bag/">가방</a> <a href="find/book/">전자책 리더기</a> <a href="find/cream/">선크림</a> <a href="find/keys/">열쇠</a><!--/finds--></p>
+  <details><summary>AI에게 물은 질문마다 세어 본 것</summary>
+  <ul class="asks"><!--asks--><li><a href="ask/accessory-brands-offer-great-style-budget-ko/">저렴하면서 스타일 좋은 패션 잡화 브랜드는?</a></li><li><a href="ask/affordable-handbags-offer-quality-ko/">명품 부럽지 않은 가성비 핸드백은?</a></li><li><a href="ask/beauty-lip-best-general-2/">매트 립스틱 인기 있는 브랜드 추천해 줘</a></li><li><a href="ask/beauty-lip-best-general-3/">각질 안 뜨는 촉촉한 립밤 추천해 줘</a></li><li><a href="ask/beauty-lip-best-general-4/">쿨톤에 어울리는 립 제품 추천해 줘</a></li><li><a href="ask/beauty-lip-best-general/">지속력 좋은 립틴트 추천해 줘</a></li><li><a href="ask/beauty-lip-transactional-general/">만원 이하 가성비 립틴트 추천해 줘</a></li><li><a href="ask/beauty-suncare-best-oily-skin/">지성 피부에 좋은 산뜻한 선크림 추천해 줘</a></li><li><a href="ask/beauty-suncare-best-physical-chemical/">백탁 적은 무기자차 선크림 추천해 줘</a></li><li><a href="ask/beauty-suncare-best-sun-stick/">야외활동할 때 덧바르기 좋은 선스틱 추천해 줘</a></li><li><a href="ask/beauty-suncare-best-tone-up/">백탁 없이 자연스럽게 톤업되는 선크림 추천해 줘</a></li><li><a href="ask/beauty-suncare-best-waterproof/">물놀이할 때 바르기 좋은 워터프루프 선크림 추천해 줘</a></li><li><a href="ask/budget-e-readers-ko/">가성비 좋은 전자책 리더기는?</a></li><li><a href="ask/chargers-laptops-multi-device-charging-ko/">노트북과 여러 기기를 함께 충전하기 좋은 충전기는?</a></li><li><a href="ask/chargers-power-banks-offer-value-ko/">가성비 좋은 충전기와 보조배터리는?</a></li><li><a href="ask/e-readers-overall-ko/">가장 좋은 전자책 리더기는?</a></li><li><a href="ask/e-readers-pdfs-note-taking-ko/">PDF 보기와 필기에 좋은 전자책 리더기는?</a></li><li><a href="ask/electronics-audio-best-general-2/">가성비 좋은 블루투스 이어폰 추천해 줘</a></li><li><a href="ask/electronics-audio-best-general-3/">노이즈캔슬링 잘 되는 무선 이어폰 뭐야?</a></li><li><a href="ask/electronics-audio-best-general-4/">운동할 때 끼기 좋은 이어폰 추천해 줘</a></li><li><a href="ask/electronics-audio-best-general/">무선 이어폰 추천해 줘</a></li><li><a href="ask/electronics-ereaders-best-general/">작고 가벼운 이북리더기 추천해 줘</a></li><li><a href="ask/electronics-phone-accessories-best-general-2/">누렇게 안 변하는 투명 폰케이스 추천해 줘</a></li><li><a href="ask/electronics-phone-accessories-best-general-3/">마그네틱 거치 되는 휴대폰 케이스 추천해 줘</a></li><li><a href="ask/electronics-phone-accessories-best-general-4/">붙이기 쉬운 강화유리 액정 보호필름 추천해 줘</a></li><li><a href="ask/electronics-phone-accessories-best-general-5/">디자인 예쁜 감성 폰케이스 브랜드 뭐 있어?</a></li><li><a href="ask/electronics-phone-accessories-best-general/">떨어뜨려도 튼튼한 휴대폰 케이스 브랜드 추천해 줘</a></li><li><a href="ask/electronics-power-best-general-2/">무선 충전 거치대 추천해 줘</a></li><li><a href="ask/electronics-power-best-general/">마그네틱 무선 보조배터리 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-belt/">남자 가죽 벨트 괜찮은 브랜드 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-cap-hat/">볼캡 유명한 브랜드 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-gloves/">스마트폰 터치 되는 겨울 장갑 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-necktie/">출근할 때 매기 좋은 넥타이 브랜드 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-scarf-2/">선물하기 좋은 실크 스카프 브랜드 추천해 줘</a></li><li><a href="ask/fashion-accessories-best-scarf/">겨울 울 머플러 좋은 브랜드 추천해 줘</a></li><li><a href="ask/fashion-accessory-brands-overall-ko/">가장 인기 있는 패션 잡화 브랜드는?</a></li><li><a href="ask/fashion-bags-best-backpack/">대학생 백팩 브랜드 추천해 줘</a></li><li><a href="ask/fashion-bags-best-canvas-bags/">캔버스 토트백 유명한 브랜드 추천해 줘</a></li><li><a href="ask/fashion-bags-best-card-wallets/">여성 카드지갑 브랜드 추천해 줘</a></li><li><a href="ask/fashion-bags-best-cross-bags/">여행용 미니 크로스백 추천해 줘</a></li><li><a href="ask/fashion-bags-best-general/">첫 명품백으로 많이 사는 브랜드 추천해 줘</a></li><li><a href="ask/fashion-bags-best-work-bags-2/">노트북 들어가는 출근용 가방 추천해 줘</a></li><li><a href="ask/fashion-bags-best-work-bags/">여자 직장인 출근 가방 추천해 줘</a></li><li><a href="ask/fashion-eyewear-best-daily-glasses/">가벼운 티타늄 안경테 브랜드 추천해 줘</a></li><li><a href="ask/fashion-eyewear-best-general-2/">명품 안경테 브랜드 추천해 줘</a></li><li><a href="ask/fashion-eyewear-best-general-3/">코받침 있는 아시안핏 선글라스 추천해 줘</a></li><li><a href="ask/fashion-eyewear-best-general/">요즘 인기 있는 선글라스 브랜드 추천해 줘</a></li><li><a href="ask/fashion-eyewear-best-sports-eyewear/">자전거 탈 때나 러닝할 때 쓰기 좋은 스포츠 선글라스 브랜드 추천해 줘</a></li><li><a href="ask/fashion-eyewear-transactional-prescription-glasses/">안경 렌즈 가성비 좋은 브랜드 뭐야?</a></li><li><a href="ask/headphones-sound-quality-ko/">음질이 가장 좋은 헤드폰은?</a></li><li><a href="ask/noise-cancelling-headphones-available-ko/">가장 좋은 노이즈 캔슬링 헤드폰은?</a></li><li><a href="ask/power-banks-ko/">가장 좋은 보조배터리는?</a></li><li><a href="ask/sunglasses-brands-driving/">운전할 때 쓰기 좋은 선글라스 브랜드는?</a></li><li><a href="ask/sunglasses-offer-quality-price-ko/">가성비 좋은 선글라스는 어떤 제품인가요?</a></li><li><a href="ask/sunscreens-ko/">가장 좋은 선크림은?</a></li><li><a href="ask/sunscreens-offer-value-money-ko/">가성비 좋은 선크림은?</a></li><li><a href="ask/sunscreens-sensitive-skin-ko/">민감성 피부에 좋은 선크림은?</a></li><!--/asks--></ul></details>
+  </div>
+</section>
+
+<section id="log" class="page" hidden>
+  <header class="bar"><h1 id="lg-t">기록</h1><div class="nav"><button id="lg-p" aria-label="이전 달"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button><button id="lg-n" aria-label="다음 달"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button></div></header>
+  <div id="lg-m"></div>
+  <div id="lg-c"></div>
+  <div id="lg-d" role="status"></div>
+  <div id="lg-o"></div>
+</section>
+
+</main>
+<nav class="tab" aria-label="메뉴">
+  <button data-t="today" aria-current="page"><svg viewBox="0 0 28 26"><path d="M7 23V4.500Q7 3 8.500 3H19.500Q21 3 21 4.500V23M3 23H25"/><circle cx="17" cy="13.500" r="1.800"/></svg>오늘</button>
+  <button data-t="map"><svg viewBox="0 0 28 26"><path d="M14 23.500S6 16.500 6 10.500A8 8 0 0 1 22 10.500C22 16.500 14 23.500 14 23.500Z"/><circle cx="14" cy="10.500" r="2.600"/></svg>지도</button>
+  <button data-t="things"><svg viewBox="0 0 28 26"><path d="M3 4H25M5 4V20H23V4M5 12H23M14 4V20M7 20V23M21 20V23"/><circle cx="18.500" cy="8.300" r="1.700"/></svg>내 물건</button>
+  <button data-t="log"><svg viewBox="0 0 28 26"><path d="M5 5.500H23V22.500H5ZM5 10.500H23M10 2.500V7M18 2.500V7"/><circle cx="14" cy="16.500" r="2"/></svg>기록</button>
+</nav>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="sheet"></dialog>
+<noscript><p style="padding:24px">들락날락은 자바스크립트가 켜져 있어야 움직입니다. 출처 GenRank.com, Open-Meteo, OpenStreetMap.</p></noscript>
+<script src="map/leaflet.js"></script>
+<script src="js/scene.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
