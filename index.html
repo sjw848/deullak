@@ -29,7 +29,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 <div class="app">
 <main id="main">
 <style>
-#today{--mute:#495c58;--hot:#b83f1d;position:relative;isolation:isolate;background:var(--bg);transition:background-color .8s;height:100%;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
+#today{--mute:#495c58;--hot:#b83f1d;position:relative;isolation:isolate;background:var(--bg);transition:background-color .8s;min-height:100%;display:grid;grid-template-rows:auto minmax(206px,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
 #air{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .head{text-align:center}
 .head p{font-size:16px}#line{color:var(--mute)}
@@ -47,20 +47,21 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #tip svg{width:40px;height:36px}#tip b{font-size:17px;line-height:1.3}#tip .up{height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700}#tip .no{height:44px;font-size:22px;color:var(--mute)}
 #tip p{grid-column:1/-1;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute);padding-right:6px}#tip a,.ev a{color:inherit;text-underline-offset:3px}
 @media (max-height:760px){.out #date{display:none}}@media (max-height:600px){#line{display:none}#sky{margin-top:4px}}
-#shelf{margin-top:8px}.foot{padding-top:6px}
+.foot{padding-top:6px}
 .it.in{animation:drop .42s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
 h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
 h1 span{position:relative}
 h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0633e;right:-13px;top:-1px}
-#shelf{display:block;width:100%;height:100%;min-height:0;touch-action:manipulation}
+#stand{position:relative;margin:4px -6px 0}#shelf{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 .it{cursor:pointer;outline:none}.it:focus-visible .hit{stroke:var(--hot);stroke-width:4}
 .it .art,.it .gap{transition:opacity .28s,transform .34s cubic-bezier(.3,1.3,.5,1)}
 .it .gap{opacity:0}
-.it.off .art{opacity:0;transform:translateY(46px) scale(.86)}
+.it.off .art{opacity:0;transform:translateY(24px) scale(.8)}
 .it.off .gap{opacity:1}
 .it text{fill:var(--ink)}.it .why{fill:var(--mute)}
-.it .gap path{fill:var(--bg);stroke:var(--ink);stroke-width:3;stroke-dasharray:9 7;stroke-linejoin:round;opacity:.65}
-.it.miss text{fill:var(--hot)}.it.miss .gap path{stroke:#f0633e;opacity:1}.it.miss .lead{stroke:#f0633e;stroke-dasharray:7 6}
+.it .gap path{fill:rgb(251 241 222/.6);stroke:var(--ink);stroke-width:2.2;stroke-dasharray:6 5;stroke-linejoin:round;opacity:.75}
+.it.off .hit{fill:rgb(15 76 74/.10)}.it.miss .hit{fill:#fbdccf}.it.miss .nm,.it.miss .why{fill:#b83f1d}.it.miss .gap path{stroke:#e0502b;opacity:1}
+.it.miss .hit{animation:call 1.6s ease-in-out infinite}@keyframes call{50%{fill:#f7c3ae}}
 .it.lock{cursor:default}
 .foot{display:grid;gap:8px}
 #hint{text-align:center;color:var(--mute);font-size:15px}#hint:empty{display:none}
@@ -74,7 +75,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
   <canvas id="air" aria-hidden="true"></canvas>
   <div class="head"><p id="date"></p><h1><span id="title"></span></h1><p id="line">나갈 때 누르고, 없어지면 지도로 찾기</p>
     <div id="sky" role="group" aria-label="오늘 날씨와 귀가"></div><div id="wxl" role="status"></div></div>
-  <svg id="shelf" viewBox="40 378 592 714" role="group" aria-label="현관 선반"></svg>
+  <div id="stand"><svg id="shelf" role="group" aria-label="현관 진열장"></svg></div>
   <div class="foot"><div id="tip" hidden></div><button id="live" hidden></button><p id="hint" role="status"></p><div id="btns"></div></div>
 </section>
 
@@ -96,13 +97,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 <style>
 #mine,#log{padding:26px 24px 28px}
 .gear{flex:none;height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:10px;font-weight:700;font-size:15px}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;margin-top:14px}
-.row3>button{position:relative;display:grid;grid-template-rows:104px auto;justify-items:center;text-align:center;padding:0 2px 6px;z-index:1}
-.row3 svg.th{width:84px;height:92px;align-self:end;margin-bottom:1px}
-.row3::before{content:"";position:absolute;left:-6px;right:-6px;top:103px;height:13px;background:#e9cda6;border:2.4px solid var(--ink);border-radius:3px}
-.row3 .nm{margin-top:20px;font-weight:800;font-size:16px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row3 .st{font-size:14px;line-height:1.35;color:var(--mute)}.row3 .st.hot{color:var(--hot);font-weight:700}
-.row3 .pl2{width:70px;height:80px;align-self:end;margin-bottom:6px;border:2.4px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font-size:32px;line-height:1;color:#f0633e;background:var(--bg)}
+#things{margin:14px -6px 0}#things svg{display:block;margin:auto}#things .it .gap{display:none}
 .pickg.w6{gap:8px;margin:8px 0 4px}.pickg.w6 button{min-height:48px;padding:4px}.pickg.w6 [aria-pressed=true]{background:#dfe7e1;border:2px solid var(--ink);font-weight:800}
 .hist{list-style:none;margin:0;padding:0}.hist li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}.hist em{font-style:normal;color:var(--hot);font-weight:700}.hist em.ok{color:var(--ink)}
 .sk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;border:2px dashed #f0633e;border-radius:14px;padding:12px 14px 12px 10px;margin-top:14px}.sk svg{width:54px;height:58px}.sk b{font-size:18px;display:block;line-height:1.3}.sk .two{grid-column:1/-1;margin:8px 0 0}.sk .b{min-height:48px;font-size:16px}
@@ -322,28 +317,36 @@ function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],wher
 /* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
 function check(){const k=key(now());if(!st.day||(st.day.date!==k&&!['away','back'].includes(st.day.ph))){newDay();return true}}
 
-/* 선반 */
-const wood=n=>{let s=`<path d="M84 548H606V664L618 672V600L606 548Z" fill="#e2dfd3"/>`+P('M84 540H588V600H84Z',K)+`<path d="M130 562q40-8 84 0M300 556q60 8 120 0M470 566q40-6 80 0" fill="none" stroke="#d3ab7c" stroke-width="2"/>`;
-  for(let i=1;i<n;i++){const x=98+476/n*i;s+=P(`M${x-7} 544L${x+7} 534V600H${x-7}Z`,'#f1dab8')}
-  s+=P('M84 618H588V664H84Z','#e4c498')+`<path d="M130 646q70-8 150 0M360 640q80 8 170 0" fill="none" stroke="#cfa676" stroke-width="2"/>`+P('M80 598H592V618H80Z','#f1dab8');
-  for(const x of[151,245,337,428,522])s+=P(`M${x-5} 634Q${x} 628 ${x+5} 634V648H${x-5}Z`,'#d9b88b');
-  return s+P('M69 548L98 534V678H84L69 626Z','#f1dab8')+P('M603 548L574 534V678H588L603 626Z','#f1dab8')};
+/* 진열장: 물건마다 한 칸. 자리 크기에 맞춰 줄 수를 정하고, 칸마다 같은 자리에 이름표를 단다.
+   cells: {id,k,n,y} 또는 {plus:1}. 화면 픽셀 그대로 그리므로 글자 크기가 늘 같다 */
+/* 우산은 칸 모양에 맞춰 가장 크게 들어가는 각도로 기댄다 */
+const lean=(k,h)=>{let b=null;for(let t=8;t<=56;t+=2){const a=t*Math.PI/180,c=Math.cos(a),d=Math.sin(a),q=[[-36,-15],[38,-15],[38,46],[-85,310],[-84,418],[-64,418],[-18,170]].map(([x,y])=>[x*c-y*d,x*d+y*c]),X=q.map(p=>p[0]),Y=q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=Math.min(k/(x1-x0),h/(y1-y0));if(!b||z>b.z)b={z,t,x:x0,y:y0,w:x1-x0,h:y1-y0}}return b};
+/* 이름은 칸에 맞게 줄이고, 그래도 넘치면 끝을 자른다 */
+const fitT=(x,w,f,m)=>{const l=[...x].reduce((n,c)=>n+(c.charCodeAt(0)>255?.92:.56),0),z=Math.min(f,w/l);if(z>=m)return[x,z.toFixed(1)];let o='',n=0;for(const c of x){n+=c.charCodeAt(0)>255?.92:.56;if((n+.8)*m>w)break;o+=c}return[o+'…',m]};
+function cabinet(cells,W,H,o={}){
+  const n=cells.length||1,top=o.top??16,foot=o.foot??15,side=13;let best=null;
+  for(let c=1;c<=Math.min(n,o.cols||5);c++){if(o.cols&&c!==Math.min(o.cols,n))continue;const q=Math.ceil(n/c),cw=Math.min(o.max||178,(W-side*2)/c),ch=Math.min(o.maxh||220,(H-top-foot)/q),lh=ch<112?35:43,v=Math.min(cw-14,(ch-lh-8)*1.12)-(cw<78?(78-cw)*1.5:0)-(n%c&&q>1?3:0);if(!best||v>best.v)best={c,q,cw,ch,lh,v}}
+  const{c,q,cw,ch,lh}=best,w=cw*c,h=ch*q,x0=(W-w)/2,y0=top+Math.max(0,(H-top-foot-h)/2),R=(x,y,w,h,f,e='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" stroke="${I}" stroke-width="2.4" stroke-linejoin="round" ${e}/>`,big=lh>40;
+  let s=`<path d="M${x0+w+7} ${y0+4}l9 10v${h+4}l-9-4z" fill="${I}" opacity=".12"/>`+R(x0+14,y0+h+4,22,foot-5,'#e4c498')+R(x0+w-36,y0+h+4,22,foot-5,'#e4c498')+R(x0-7,y0-2,w+14,h+8,'#e4c498','rx="3"');
+  for(let r=0;r<q;r++){const row=cells.slice(r*c,r*c+c),m=row.length||1,k=w/m,y=y0+r*ch,ih=ch-lh;
+    row.forEach((t,i)=>{const x=x0+i*k,cx=x+k/2,lab=(a,b,hot)=>{const[A1,F1]=fitT(a,k-10,big?17:15,12.5),[B1,F2]=fitT(b||'',k-9,big?14:13,11.5);return`<text class="nm" x="${cx.toFixed(1)}" y="${(y+ih+(big?19:15.5)).toFixed(1)}" text-anchor="middle" font-size="${F1}" font-weight="800">${esc(A1)}</text>${b?`<text class="why" x="${cx.toFixed(1)}" y="${(y+ih+(big?35.500:29.500)).toFixed(1)}" text-anchor="middle" font-size="${F2}"${hot?' style="fill:#b83f1d;font-weight:700"':''}>${esc(B1)}</text>`:''}`},
+       /* 칸 안쪽, 위 그늘, 옆 그늘, 이름표 판 */
+       box=(cls)=>`<rect class="hit" x="${(x+3).toFixed(1)}" y="${(y+3).toFixed(1)}" width="${(k-6).toFixed(1)}" height="${(ih-3).toFixed(1)}" fill="transparent"/>`,back=R(x+3,y+3,k-6,ih-3,'#f0d9b4')+`<path d="M${x+4.500} ${y+4.500}H${x+k-4.500}V${y+13}H${x+13}V${y+ih-1.500}H${x+4.500}Z" fill="#cfa676" opacity=".55"/>`+R(x+1,y+ih,k-2,lh-1,'#fbf1de','rx="2"'),room=ih-12;
+      if(t.plus){const u=Math.min(k-34,room-6,74);s+=back+`<g class="it" id="${o.id||'plus'}" ${o.plus||''} tabindex="0" role="button" aria-label="${o.say||'오늘 물건 더하기'}">${box()}<rect x="${cx-u/2}" y="${y+8+(room-u)/2}" width="${u}" height="${u}" rx="9" fill="#fbf1de" fill-opacity=".7" stroke="${I}" stroke-width="2.400" stroke-dasharray="7 6"/><path d="M${cx-u*.2} ${y+8+room/2}h${u*.4}M${cx} ${y+8+room/2-u*.2}v${u*.4}" stroke="#d94c28" stroke-width="4" stroke-linecap="round"/>${lab('더하기','')}</g>`;return}
+      const a=A(t.k),u=a.rot&&lean(k-20,room-4),b=u?[u.x,u.y,u.w,u.h]:a.box,z=Math.min((k-22)/b[2],room/b[3],o.zmax||1.7),ox=cx-(b[0]+b[2]/2)*z,um=a.rot,hang=a.hang&&!um,oy=hang?y+4-Math.min(0,b[1]+4)*z:um?y+7+(room-b[3]*z)/2-b[1]*z:y+ih-3;
+      s+=back+(hang?`<path d="M${cx-6} ${y+4}h12v6a6 6 0 0 1-12 0z" fill="#d9b88b" stroke="${I}" stroke-width="2"/>`:'')+`<g class="it" tabindex="0" role="button" ${o.attr||'data-id'}="${t.id}">${box()}<g transform="translate(${ox.toFixed(1)} ${oy.toFixed(1)}) scale(${z.toFixed(3)}) rotate(${u?u.t:0})"><g class="gap"><path d="${a.gap}" vector-effect="non-scaling-stroke"/></g><g class="art">${a.art}${t.k==='tag'?`<text x="0" y="86" text-anchor="middle" font-size="25" font-weight="800">${esc([...t.n].slice(0,2).join(''))}</text>`:''}</g></g>${lab(t.n,t.y,t.hot)}</g>`});
+  }
+  s+=R(x0-13,y0-13,w+26,14,'#f1dab8','rx="3"');
+  if(o.air==='snow'){let d=`M${x0-15} ${y0-11}`;const m=Math.round(w/34);for(let i=0;i<m;i++){const a=x0-15+(w+30)*i/m,b=x0-15+(w+30)*(i+1)/m,k=9+7*Math.abs(Math.sin(i*2.300+1));d+=`C${a} ${y0-13-k} ${b} ${y0-13-k} ${b} ${i<m-1?y0-17:y0-11}`}s+=P(d+`Q${x0+w/2} ${y0-7} ${x0-15} ${y0-11}Z`,'#fffdf8')}
+  if(o.air==='cold')s+=[.05,.17,.3,.46,.61,.78,.93].map((f,i)=>P(`M${x0+w*f-5} ${y0+h+6}h10l-4 ${[14,9,17,11,15,8,13][i]}z`,'#eef6f6')).join('');
+  return s}
+let shW=0,shH=0;
 let came=[];
 function build(){
-  const D=st.day,edit=D.ph==='out',flat=D.items.filter(t=>!A(t.k).hang),hang=D.items.filter(t=>A(t.k).hang).sort((a,b)=>(b.k==='umbrella')-(a.k==='umbrella'));
-  const n=Math.max(1,flat.length+(edit?1:0)),sw=476/n,tight=sw<150;let s=wood(n);
-  const one=(t,x,y,lab,hit,z=1)=>{const a=A(t.k);return`<g class="it" tabindex="0" role="button" data-id="${t.id}"><rect class="hit" x="${hit[0]}" y="${hit[1]}" width="${hit[2]}" height="${hit[3]}" rx="12" fill="transparent"/><g transform="translate(${x} ${y}) scale(${z})"><g class="gap"><path d="${a.gap}"/></g><g class="art">${a.art}${t.k==='tag'?`<text x="0" y="86" text-anchor="middle" font-size="25" font-weight="800">${esc([...t.n].slice(0,2).join(''))}</text>`:''}</g></g>${lab}</g>`};
-  const txt=(x,y,t,an)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="28" font-weight="800">${esc(t.n.length>7?t.n.slice(0,6)+'…':t.n)}</text><text class="why" x="${x}" y="${y+29}" text-anchor="${an}" font-size="24">${esc(t.y)}</text>`;
-  flat.forEach((t,i)=>{const x=98+sw*(i+.5),y0=tight&&i%2===0?404:470,a=A(t.k),z=Math.min(1,(sw-8)/a.box[2]),top=600-a.h*z;s+=one(t,x,600,txt(x,y0,t,'middle')+`<path class="lead" d="M${x} ${y0+39}V${Math.max(y0+41,top-4)}" stroke="${I}" stroke-width="2.4"/>`,[x-sw/2+4,y0-28,sw-8,600-y0+26],z)});
-  if(edit){const w=Math.min(104,sw-22),x=98+sw*(flat.length+.5);s+=`<g class="it" id="plus" tabindex="0" role="button" aria-label="오늘 물건 더하기"><rect class="hit" x="${x-w/2}" y="452" width="${w}" height="136" rx="10" fill="var(--bg)" stroke="${I}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${x-19} 520h38M${x} 501v38" stroke="${H}" stroke-width="5" stroke-linecap="round"/></g>`}
-  const um=hang[0]?.k==='umbrella',hn=hang.length-(um?1:0),many=hn>(um?2:3),hx=um?[245,...(many?[0,1,2,3,4,5].map(i=>372+i*184/(hn-1)):[404,540])]:many?[0,1,2,3,4,5,6].map(i=>130+i*412/(hn-1)):[170,337,504];
-  let ly=0;hang.forEach((t,i)=>{const x=hx[i],y=648,a=A(t.k);let dn=0;if(many&&t.k!=='umbrella'){if(ly&&Math.abs(a.h-ly)<58)dn=ly+62-a.h;ly=a.h+dn}
-    s+=t.k==='umbrella'?one(t,x,y,`<path class="lead" d="M219 834H254" stroke="${I}" stroke-width="2.4"/>`+txt(264,837,t,'start'),[158,634,130,280],.62)
-     :one(t,x,y,txt(x,y+a.h+36+dn,t,'middle'),[x-(many?40:62),634,many?80:124,a.h+92+dn])});
-  if(air==='snow'){const cap=(x0,x1,y,h)=>{let d=`M${x0} ${y+4}`;const n=Math.round((x1-x0)/46);for(let i=0;i<n;i++){const a=x0+(x1-x0)*i/n,b=x0+(x1-x0)*(i+1)/n,k=h*(.7+.5*Math.abs(Math.sin(i*2.3+x0)));d+=`C${a} ${y-k} ${b} ${y-k} ${b} ${y-(i<n-1?h*.35:-4)}`}return P(d+`Q${(x0+x1)/2} ${y+9} ${x0} ${y+4}Z`,'#fffdf8')};s=s.replace('<g class="it"',cap(80,592,540,15)+'<g class="it"')+cap(66,100,536,17)+cap(572,606,536,17)}
-  if(air==='cold')s=s.replace('<g class="it"',[112,196,290,384,470,560].map((x,i)=>P(`M${x-8} 664H${x+8}L${x+1} ${664+[26,17,31,20,28,16][i]}Z`,'#eef6f6')).join('')+'<g class="it"');
-  const low=hang.length?Math.max(...hang.map(t=>t.k==='umbrella'?912:648+A(t.k).h+82+(many?62:0))):690,up=tight&&flat.length?374:438;
-  $('shelf').setAttribute('viewBox',`40 ${up} 592 ${low-up}`);$('shelf').innerHTML=s;for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
+  const D=st.day,e=$('stand'),W=shW=e.clientWidth||354,H=shH=e.clientHeight||240;
+  $('shelf').setAttribute('viewBox',`0 0 ${W} ${H}`);$('shelf').innerHTML=cabinet([...D.items,...(D.ph==='out'?[{plus:1}]:[])],W,H,{air,top:air==='snow'?30:16,foot:air==='cold'?25:15});
+  for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
+new ResizeObserver(()=>{const e=$('stand');if(st&&e.clientWidth&&(Math.abs(e.clientWidth-shW)>1||Math.abs(e.clientHeight-shH)>1))build()}).observe($('stand'));
 function paint(){
   const D=st.day,n=D.items.length,r=n-D.off.length,back=D.ph==='back';
   for(const g of $('shelf').querySelectorAll('[data-id]')){const id=+g.dataset.id,t=D.items.find(x=>x.id===id),has=D.off.includes(id);
@@ -778,8 +781,8 @@ const lostOf=n=>[...Object.entries(st.rec).filter(([,q])=>q.lost.some(i=>i.n===n
  seekL=()=>{const c=key(new Date(now()-14*864e5));return Object.entries(st.rec).filter(([d,q])=>d>=c&&q.lost.length&&!q.found).sort((a,b)=>b[0].localeCompare(a[0]))};
 function things(){
   $('mt1').textContent=st.things.length?`내 물건 ${cnt(st.things.length)}`:'내 물건';
-  const cell=t=>{const l=lostOf(t.n),seek=seekL().some(([,q])=>q.lost.some(i=>i.n===t.n));return`<button data-i="${t.id}">${thumb(t.k).replace('<svg ','<svg class="th" preserveAspectRatio="xMidYMax meet" ')}<span class="nm">${esc(t.n)}</span><span class="st${seek?' hot':''}">${seek?'찾는 중':l.length?`${l.length}번 잃어버림`:WHEN[t.w]}</span></button>`},
-   all=[...st.things.map(cell),'<button data-add aria-label="물건 더하기"><span class="pl2" aria-hidden="true">+</span><span class="nm">더하기</span></button>'];let h='';for(let i=0;i<all.length;i+=3)h+=`<div class="row3">${all.slice(i,i+3).join('')}</div>`;$('things').innerHTML=h;
+  const W=$('things').clientWidth||342,cs=[...st.things.map(t=>{const l=lostOf(t.n),hot=seekL().some(([,q])=>q.lost.some(i=>i.n===t.n));return{id:t.id,k:t.k,n:t.n,hot,y:hot?'찾는 중':l.length?`${l.length}번 잃음`:WHEN[t.w]}}),{plus:1}],q=Math.ceil(cs.length/3),H=q*128+36;
+  $('things').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="내 물건 진열장">${cabinet(cs,W,H,{cols:3,attr:'data-i',id:'addmine',plus:'data-add',say:'물건 더하기',max:200})}</svg>`;
   const c=st.cond;cityList();$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice;$('bt-w').checked=!!st.awake;bts()}
 /* 물건 하나 */
 function item(id){
@@ -857,7 +860,7 @@ async function facts(){
   $('ai-s').innerHTML=`AI 답변 ${n(ai.all.answers)}편 가운데 들고 다니기 좋다고 한 답은 ${n(T.carry)}편, 잃어버리는 일을 말한 답은 <b>${n(T.lost)}편</b>입니다.`;
   $('ai-l').innerHTML=mine.map(g=>{const x=ai.groups[g],t=x.topics;return`<li>${thumb(ART[g]?g:'tag')}<span><a href="${G}c/${ai.categories[g]}" target="_blank" rel="noopener">${GN[g]}</a> 답변 ${n(x.answers)}편. 휴대 ${n(t.carry)}편, 분실 <strong>${n(t.lost)}편</strong></span></li>`}).join('')||'<li style="display:block">아직 짝이 되는 자료가 없습니다. 이어폰이나 보조배터리를 더하면 나옵니다.</li>';
   $('ai-r').innerHTML=`출처 <a href="${G}" target="_blank" rel="noopener">GenRank.com</a>, ${wk(ai.from)} 주부터 ${wk(ai.to)} 주까지 측정. 답변에 나온 낱말로 셌습니다.`}
-$('things').onclick=e=>{const b=e.target.closest('button');if(!b)return;'add'in b.dataset?choose(false):item(+b.dataset.i)};
+$('things').onclick=e=>{const b=e.target.closest('.it');if(!b)return;'add'in b.dataset?choose(false):item(+b.dataset.i)};$('things').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('things').onclick(e)}};
 $('openset').onclick=()=>$('setd').showModal();$('setd').onclick=e=>{if(e.target===$('setd')||e.target.closest('[data-c]'))$('setd').close()};
 $('g-on').onchange=e=>{st.trk.on=e.target.checked;save();track()};$('g-gap').onchange=e=>{st.trk.gap=+e.target.value;save();track()};
 $('v-on').onchange=e=>{st.voice=e.target.checked;save();say('음성 안내를 켰습니다.')};
