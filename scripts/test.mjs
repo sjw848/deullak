@@ -107,6 +107,30 @@ ok('이름표는 휴대전화 번호나 카카오톡 오픈채팅 주소만 담�
   assert.equal(Mk.tag('https://open.kakao.com/o/sAbC123').qr, 'https://open.kakao.com/o/sAbC123'); assert.equal(Mk.tag('open.kakao.com/o/sAbC123').show, '카카오톡 오픈채팅');
   for (const x of ['', '12345', 'https://evil.example/o/1', 'https://open.kakao.com.evil.com/o/x', '02-123-4567', '010-1234-56789012']) assert.equal(Mk.tag(x), null, x);
 });
+/* ---------- 읽어 주기와 진동: 되는 폰에서만 */
+const F = await import('../js/feel.js');
+ok('진동은 되는 폰에서만 한다. 빠진 물건은 끊어서 알린다', () => {
+  const got = []; assert.equal(F.buzz('go', {}), false); assert.equal(F.buzz('go', undefined), false);
+  const nav = { vibrate: p => (got.push(p), true) }; assert.equal(F.buzz('go', nav), true); F.buzz('miss', nav); F.buzz('found', nav);
+  assert.equal(typeof got[0], 'number'); assert.ok(got[1].length >= 3 && got[2].length >= 3); assert.ok([got[0], ...got[1], ...got[2]].every(ms => ms > 0 && ms <= 100), '짧게');
+});
+ok('읽어 주기 단추는 소리로 읽을 수 있는 폰에서만 보인다', () => {
+  const g = v => ({ SpeechSynthesisUtterance: class {}, speechSynthesis: { getVoices: () => v } });
+  assert.equal(F.canRead({}), false); assert.equal(F.canRead({ speechSynthesis: {} }), false);
+  assert.equal(F.canRead(g([])), true);                                   // 목록을 늦게 주는 브라우저
+  assert.equal(F.canRead(g([{ lang: 'en-US' }])), false); assert.equal(F.canRead(g([{ lang: 'en-US' }, { lang: 'ko_KR' }])), true);
+});
+ok('질문은 한국어로 읽고, 질문이 바뀌거나 화면을 벗어나면 멈춘다', () => {
+  const log = []; globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+  globalThis.speechSynthesis = { speaking: false, getVoices: () => [{ lang: 'ko-KR', name: '유나' }], speak: u => log.push([u.text, u.lang, u.voice?.name]), cancel: () => log.push('멈춤') };
+  F.read('식당에서 나올 때, 우산이 있었나요?'); assert.deepEqual(log.at(-1), ['식당에서 나올 때, 우산이 있었나요?', 'ko-KR', '유나']);
+  let k = log.length; F.keepReading('식당에서 나올 때, 우산이 있었나요?'); assert.equal(log.length, k, '같은 질문을 다시 그릴 때는 계속 읽는다');
+  F.keepReading('카페에서 나올 때, 우산이 있었나요?'); assert.equal(log.at(-1), '멈춤');
+  k = log.length; F.stopReading(); F.keepReading(''); assert.equal(log.length, k, '읽고 있지 않으면 건드리지 않는다');
+  F.read('하나'); F.stopReading(); assert.equal(log.at(-1), '멈춤');
+  delete globalThis.speechSynthesis; delete globalThis.SpeechSynthesisUtterance;
+  let failed = 0; F.read('셋', () => failed++); F.stopReading(); assert.equal(failed, 1);
+});
 /* 오프라인용 목록에서 파일 하나가 빠지거나 없는 이름이 들어가면, 끊겼을 때 화면이 안 뜨거나 담기가 통째로 실패한다 */
 const { readdirSync, existsSync } = await import('node:fs'), at = p => new URL('../' + p, import.meta.url);
 ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 파일은 없다', () => {

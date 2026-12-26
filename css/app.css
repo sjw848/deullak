@@ -1,5 +1,5 @@
 /* 바탕, 청록, 산호, 나무. 진열장이 주인공이고 나머지는 조용하게 둔다. */
-:root{color-scheme:light;--bg:#f6f4ee;--paper:#f6f4ee;--ink:#0f4c4a;--coral:#f0633e;--hot:#b83f1d;--mute:#4d605c;--line:#cdd3ca;--soft:#e4e9e1;--card:#fbf1de}
+:root{color-scheme:light;--bg:#f6f4ee;--paper:#f6f4ee;--ink:#0f4c4a;--coral:#f0633e;--hot:#b23b1b;--mute:#4d605c;--line:#cdd3ca;--soft:#e4e9e1;--card:#fbf1de}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;overscroll-behavior:none}
@@ -21,7 +21,7 @@ main{overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain;posit
 .lk{min-height:44px;padding:0 4px;display:inline-flex;align-items:center;font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:5px}
 .th{display:block;width:48px;height:50px}
 input[type=text],input[type=time],select{height:50px;padding:0 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:17px}
-input::placeholder{color:#74857f}
+input::placeholder{color:#5f716b}
 input[type=checkbox]{width:28px;height:28px;accent-color:var(--ink)}
 label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -48,7 +48,7 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .gone .art{opacity:0;transform:translateY(26px) scale(.8)}.gone .gap{opacity:1}.gone .glow{fill:rgb(15 76 74/.09)}
 .lost .why,.call .why,.call .nm{fill:var(--hot);font-weight:700}.lost .gap path{stroke:#d94c28}
 .call .glow{fill:rgb(240 99 62/.26)}.call .gap path{stroke:#d94c28;fill:#fff4ec;stroke-width:2.8}
-.stay{cursor:default}.stay .art{opacity:.32}.stay .nm,.stay .why{opacity:.6}.lock{cursor:default}
+.stay{cursor:default}.stay .art{opacity:.32}.stay .nm{fill:var(--mute);font-weight:600}.lock{cursor:default}
 .noplus [data-plus]{display:none}
 .it.in .art{animation:drop .45s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
 /* 물건이 많아 길어져도 큰 단추는 늘 보인다 */
@@ -103,6 +103,11 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .lks{display:flex;flex-wrap:wrap;gap:0 18px;margin:6px 0 -8px}
 .now{margin-top:4px;font-size:18px;font-weight:600;line-height:1.4}
 .steps{margin-top:16px;border-top:1px solid var(--line)}.steps li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps span{flex:none;width:58px;color:var(--mute);font-variant-numeric:tabular-nums}
+/* 묻는 화면: 질문 옆의 읽어 주기. 화면 읽기에만 들리는 글(.vh) */
+.qline{display:flex;align-items:center;gap:10px}.qline h2{flex:1}
+.say{flex:none;width:58px;height:52px;display:grid;justify-items:center;align-content:center;gap:2px;border:1.5px solid #a9b6ae;border-radius:12px;background:#fff;font-size:11.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.say svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* AI가 말하지 않은 것 */
 .rule{margin-top:6px;font-size:14px;line-height:1.5}.rule summary{display:flex;align-items:center;min-height:44px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.rule dt{margin-top:6px;font-weight:800}.rule p{margin-top:8px}.rule a{text-decoration:underline;text-underline-offset:3px}
 #map-n button{min-height:32px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -111,14 +116,14 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 .strip li{position:relative;display:grid;justify-items:center;padding-top:20px;text-align:center;font-size:14px;line-height:1.25;font-weight:700}
 .strip li::before{content:"";position:absolute;top:0;width:14px;height:14px;border-radius:50%;background:var(--coral);border:3px solid var(--ink);z-index:1}
 .strip li+li::after{content:"";position:absolute;top:5px;right:calc(50% + 7px);width:calc(100% - 14px);height:4px;background:#d94c28}
-.strip .off{color:#64756f;font-weight:500;text-decoration:line-through}.strip .off::before{background:var(--paper);border:2px dashed #8b9c95}
+.strip .off{color:var(--mute);font-weight:500;text-decoration:line-through}.strip .off::before{background:var(--paper);border:2px dashed #8b9c95}
 .strip .off+li::after,.strip li.off::after{height:0;background:none;border-top:2px dashed #a4b1a9;top:6px}
-.strip i{position:absolute;top:-42px;height:40px}.strip i .th{width:44px;height:40px}.strip small{font-size:12.5px;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}.strip .off small{color:#64756f;font-weight:500}.strip span{padding:0 2px;overflow-wrap:anywhere}
+.strip i{position:absolute;top:-42px;height:40px}.strip i .th{width:44px;height:40px}.strip small{font-size:12.5px;font-weight:700;color:var(--hot);font-variant-numeric:tabular-nums}.strip .off small{color:var(--mute);font-weight:500}.strip span{padding:0 2px;overflow-wrap:anywhere}
 /* 지도 위 이름표와 핀 */
 .tag,.drop,.me{position:absolute;pointer-events:none}
 .tag{transform:translate(-50%,-50%)}.tag b,.drop b{display:block;white-space:nowrap;padding:3px 11px;border:2px solid var(--ink);border-radius:9px;background:var(--card);font-size:15px;font-weight:700;color:var(--ink);line-height:1.45}
-.tag.off b{border:2px dashed #8b9c95;background:#f1f1ea;color:#5f716b;font-weight:500}.tag.up{transform:translate(-50%,-150%)}
-.drop{transform:translate(-50%,-100%);display:grid;justify-items:center;padding-bottom:12px}.drop i{display:grid;place-items:center;width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;border:4px solid var(--coral)}.drop i .th{transform:rotate(45deg);width:50px;height:50px}.drop b{position:absolute;top:100%;background:#d94c28;border-color:#d94c28;color:#fff}.drop.q i{border-color:var(--ink)}.drop.q b{background:var(--ink);border-color:var(--ink)}
+.tag.off b{border:2px dashed #8b9c95;background:#f1f1ea;color:var(--mute);font-weight:500}.tag.up{transform:translate(-50%,-150%)}
+.drop{transform:translate(-50%,-100%);display:grid;justify-items:center;padding-bottom:12px}.drop i{display:grid;place-items:center;width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;border:4px solid var(--coral)}.drop i .th{transform:rotate(45deg);width:50px;height:50px}.drop b{position:absolute;top:100%;background:var(--hot);border-color:var(--hot);color:#fff}.drop.q i{border-color:var(--ink)}.drop.q b{background:var(--ink);border-color:var(--ink)}
 .me{width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 0 0 7px rgb(15 76 74/.24)}
 
 /* 내 물건, 기록 */
@@ -148,17 +153,17 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 .prog{height:12px;margin:18px 0 8px;border-radius:6px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
 #toast{position:fixed;z-index:9;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));width:min(100% - 24px,456px);padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--paper);font-size:15.5px;line-height:1.4;cursor:pointer}#toast.low{top:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.finds{display:flex;flex-wrap:wrap;gap:4px 18px}.finds a{min-height:44px;display:inline-flex;align-items:center}
+.finds{display:flex;flex-wrap:wrap;gap:4px 6px}.finds a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 /* 낮은 폰: 지도가 보이는 자리를 넓힌다 */
-@media(max-height:720px){#map-r{grid-auto-flow:column;top:calc(66px + env(safe-area-inset-top))}#map-s{max-height:62%}.pick button{height:84px}.pick .th{height:40px}.strip{padding-top:34px;margin-bottom:8px}.strip i{top:-36px}.b{min-height:52px}#map-b h2{font-size:20px}.how{font-size:15px;line-height:1.45;margin-top:8px}.two{margin-top:10px}#map-t{min-height:46px;top:calc(8px + env(safe-area-inset-top))}#map-t button{height:42px}#map-h{height:20px}#map-b{padding-bottom:12px}.pick button{gap:2px}.drop i{width:52px;height:52px}.drop i .th{width:40px;height:40px}.tag b,.drop b{font-size:14px;padding:1px 8px}}
+@media(max-height:720px){#map-r{top:calc(62px + env(safe-area-inset-top))}#map-s{max-height:62%}.pick button{height:84px}.pick .th{height:40px}.strip{padding-top:34px;margin-bottom:8px}.strip i{top:-36px}.b{min-height:52px}#map-b h2{font-size:20px}.how{font-size:15px;line-height:1.45;margin-top:8px}.two{margin-top:10px}#map-t{min-height:46px;top:calc(8px + env(safe-area-inset-top))}#map-t button{height:42px}#map-h{height:20px}#map-b{padding-bottom:12px}.pick button{gap:2px}.drop i{width:52px;height:52px}.drop i .th{width:40px;height:40px}.tag b,.drop b{font-size:14px;padding:1px 8px}}
 @media(max-height:600px){.how{font-size:14px}.pick button{height:76px;width:78px}#cross{width:40px;height:40px;margin:-20px}}
 .in h2+.big{margin-top:12px}
 /* 아주 낮은 창에서도 AI 추천의 출처까지 한 화면에 보이게 */
-@media(max-height:800px){#date{display:none}#today{grid-template-rows:auto minmax(176px,1fr)}#tip{padding:7px 10px 7px;margin-top:4px}#go{margin:0 -10px 5px}#go button{min-height:40px}.rec .up,.rec .no{min-height:40px;height:40px}#tip p{margin-top:1px;font-size:13px;line-height:1.35}#wx{min-height:36px}#sky button{height:46px}#btns .b{min-height:48px}h1{font-size:30px}}
+@media(max-height:800px){#date{display:none}#today{grid-template-rows:auto minmax(176px,1fr)}#tip{padding:7px 10px 7px;margin-top:4px}#go{margin:0 -10px 5px}#go button{min-height:40px}.rec .up,.rec .no{min-height:40px;height:40px}#tip p{margin-top:1px;font-size:13px;line-height:1.35}#wx{min-height:36px;padding-top:0}#sky button{height:46px}#btns .b{min-height:48px}h1{font-size:30px}}
 .gr{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.gr b{color:var(--hot)}
 .asks li{border-top:1px solid var(--line)}.asks a{display:flex;align-items:center;min-height:46px}
 /* 날씨 지역 */
-#wx button.on{min-height:40px;padding:0 14px;border-radius:11px;background:var(--ink);color:var(--paper);text-decoration:none}
+#wx button.on{min-height:44px;padding:0 14px;border-radius:11px;background:var(--ink);color:var(--paper);text-decoration:none}
 /* 들른 곳 고르기: 누른 순서가 번호로 남고, 다음 단추는 늘 아래에 있다 */
 .went{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}.went:empty{display:none}
 .went button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px 0 9px;border:2px solid var(--ink);border-radius:12px;background:var(--soft);font-size:16px;font-weight:800}
@@ -170,10 +175,10 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 
 .rh{margin-top:14px;font-size:15.5px;font-weight:700}.rep{margin-top:6px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4;user-select:text}.rep div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.rep dt{flex:0 0 58px;color:var(--mute)}.rep dd{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}#cp{margin-top:8px}
 summary{min-height:48px;display:flex;align-items:center;gap:8px;margin-top:20px;font-size:17px;font-weight:700;cursor:pointer;list-style:none;border-top:1px solid var(--line)}summary::-webkit-details-marker{display:none}summary::after{content:"";margin-left:auto;width:9px;height:9px;border:solid var(--ink);border-width:0 2.6px 2.6px 0;transform:rotate(45deg)}[open]>summary::after{transform:rotate(225deg)}.more h2{margin:26px 0 8px}
-@media(min-height:601px) and (max-height:660px){#today{padding-top:6px}#line{margin-top:0}#sky{margin-top:5px}#sky button{height:40px}#wx{min-height:30px;padding-top:2px}#wx button.on{min-height:32px}#tip,#fact,#live,#hint{margin-top:5px}#tip{padding-top:5px;padding-bottom:5px}#go{margin-bottom:2px}#go button{min-height:36px}.when li{min-height:32px}#btns{padding-top:6px;padding-bottom:6px}#btns .b{min-height:44px}h1{font-size:28px}}
+@media(min-height:601px) and (max-height:660px){#today{padding-top:6px}#line{margin-top:0}#sky{margin-top:5px}#sky button{height:44px}#wx{min-height:30px}#tip,#fact,#live,#hint{margin-top:5px}#tip{padding-top:5px;padding-bottom:5px}#go{margin-bottom:2px}#go button{min-height:36px}.when li{min-height:32px}#btns{padding-top:6px;padding-bottom:6px}#btns .b{min-height:44px}h1{font-size:28px}}
 @media(max-height:800px){#tip .dry{display:none}}
 @media(max-height:680px){.when li+li{display:none}}
-@media(max-height:600px){#sky button{height:42px}#sky{margin-top:6px}#wx{min-height:32px}#wx button.on{min-height:34px}#tip,#live,#hint{margin-top:5px}#tip p{font-size:12.5px;line-height:1.3}.when li{min-height:34px}h1{font-size:27px}#line{margin-top:0}}
+@media(max-height:600px){#sky button{height:44px}#sky{margin-top:6px}#wx{min-height:32px}#tip,#live,#hint{margin-top:5px}#tip p{font-size:12.5px;line-height:1.3}.when li{min-height:34px}h1{font-size:27px}#line{margin-top:0}}
 @media(min-width:700px){body{background:#e6e8df}.app{box-shadow:0 0 0 2px var(--ink)}body:has(.f){background:var(--paper)}}
 @media(max-width:340px){#map-t{gap:5px;padding:0 10px}#map-t b{font-size:16px}#map-t button{width:36px;margin-left:-8px}#map-t em{padding:2px 6px;font-size:13px}}
 
@@ -200,3 +205,17 @@ summary{min-height:48px;display:flex;align-items:center;gap:8px;margin-top:20px;
 .tagimg{display:block;width:100%;height:auto;margin-top:12px;border-radius:8px}
 .in .two+.sub{margin-top:10px}
 #btns .pair{flex:1 0 100%;display:flex;justify-content:center;gap:22px;margin-bottom:-12px}#btns .pair .lk{flex:none;margin:0}
+/* 모양이 작아도 누르는 곳은 44px. 레이아웃은 그대로 두고 눌리는 자리만 넓힌다 */
+#sky button,#go button,.rec .up,.rec .no,#fact .tocmp,#map-t button,#map-n button,.ais span a{position:relative}
+#sky button::after,#go button::after,.rec .up::after,.rec .no::after,#fact .tocmp::after,#map-t button::after,#map-n button::after,.ais span a::after,#map-h::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+/* 첫 화면의 ‘지하철 비교’ 글자는 아래의 큰 단추에 가리지 않게 위로 넓힌다 */
+#fact .tocmp::after{top:auto;bottom:3px;transform:translateX(-50%)}
+/* 접는 손잡이는 가운데만 아래위로 넓힌다. 지도 출처 글을 덮지 않게 */
+#map-h{position:relative;z-index:2}#map-h::before{width:44px;height:44px}
+/* 가로로 미는 줄은 넘친 곳이 잘리므로 여백 안에 담는다 */
+@media(max-height:660px){#go{padding-block:4px;margin-top:-2px;margin-bottom:0}}
+/* 칸이 좁은 달력: 화면 끝까지 써서 날짜 칸을 넓힌다 */
+@media(max-width:340px){#lg-c{gap:4px 0;margin-inline:-16px}}
+/* 아주 낮은 폰(주소창이 있는 작은 아이폰): 진열장 이름표가 큰 단추 뒤로 숨지 않게 한다.
+   두 줄이 되면 물건이 알아볼 만한 크기를 지키고, 나머지는 밀어서 본다 */
+@media(max-height:600px){#line{display:none}#today{grid-template-rows:auto minmax(calc(var(--rows,1) * 86px + 44px),1fr)}#btns{padding-top:10px;padding-bottom:8px}}

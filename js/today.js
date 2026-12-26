@@ -12,6 +12,7 @@ import { addSheet } from './things.js';
 import { teaser, compareSheet, remindSheet } from './extra.js';
 import { placeSheet } from './place.js';
 import { app } from './app.js';
+import { buzz } from './feel.js';
 
 let peek = '', drawn = '', offer = null, W0 = 0, H0 = 0, dropped = 0;
 const NM = { rain: '비', cold: '추위', dry: '건조', sun: '햇볕' };
@@ -34,6 +35,7 @@ const air = () => { const s = W.sky(NM[peek] && peek); return s === 'snow' || s 
 function shelf() {
   const t = st.trip, box = $('stand'), n = t.items.length + 1, cells = [...t.items.map(i => ({ ...i, ...look(t, i) })), { plus: 1, say: '오늘 물건 더하기' }];
   box.style.minHeight = n > 8 ? `${Math.ceil(n / 4) * 104 + 44}px` : '';
+  $('today').style.setProperty('--rows', Math.ceil(n / Math.max(2, Math.floor((box.clientWidth - 28) / 70))));      // 진열장이 몇 줄일지. 아주 낮은 폰에서 줄마다 자리를 지킨다(app.css)
   const w = W0 = box.clientWidth, h = H0 = box.clientHeight; if (!w || !h) return;
   const sig = JSON.stringify([w, h, air(), cells.map(c => [c.id, c.n, c.k, c.y])]);
   if (sig !== drawn) {
@@ -42,7 +44,7 @@ function shelf() {
     if (dropped) { $('shelf').querySelector(`[data-id="${dropped}"]`)?.classList.add('in'); dropped = 0; }
   }
   $('shelf').classList.toggle('noplus', t.ph !== 'out');
-  for (const c of cells) if (c.id) { const g = $('shelf').querySelector(`[data-id="${c.id}"]`), keep = g.classList.contains('in'); g.setAttribute('class', `it ${c.cls}${keep ? ' in' : ''}`); g.setAttribute('aria-label', c.say); }
+  for (const c of cells) if (c.id) { const g = $('shelf').querySelector(`[data-id="${c.id}"]`), keep = g.classList.contains('in'); g.setAttribute('class', `it ${c.cls}${keep ? ' in' : ''}`); g.setAttribute('aria-label', c.say); /^(stay|lock)$/.test(c.cls) ? g.setAttribute('aria-disabled', 'true') : g.removeAttribute('aria-disabled'); }
 }
 
 function skyBar() {
@@ -116,7 +118,7 @@ export function render() {
   if (T.roll()) { peek = ''; save(); }
   T.sync(W.need, W.why);
   const t = st.trip, out = t.ph === 'out', [h, p, b] = words(t);
-  $('date').textContent = `${mdSay(t.date)} ${WD[weekday(t.date)]}요일`; $('title').textContent = h;
+  $('date').textContent = `${mdSay(t.date)} ${WD[weekday(t.date)]}요일`; if ($('title').textContent !== h) $('title').textContent = h;      // 바뀔 때만 화면 읽기가 말한다
   $('hint').textContent = p; $('btns').innerHTML = b;
   $('line').hidden = $('sky').hidden = $('wx').hidden = !out;
   if (out) skyBar(); else peek = '';
@@ -142,11 +144,11 @@ function leave(all) {
 const huntLost = t => { const i = t.items.find(T.isLost); if (i) app.hunt(i, t); };
 
 const acts = {
-  go: () => leave(true), some: () => leave(false),
+  go: () => { buzz('go'); leave(true); }, some: () => leave(false),
   seen: () => { T.seenAll(st.trip); if (st.trk.on) point(true); save(); render(); },
   home: () => { if (st.trk.on) point(true); T.arrive(st.trip); save(); track(); render(); },
   all: () => { T.finish(st.trip, true); save(); render(); },
-  none: () => { T.finish(st.trip); save(); render(); huntLost(st.trip); },
+  none: () => { buzz('miss'); T.finish(st.trip); save(); render(); huntLost(st.trip); },
   map: () => huntLost(st.trip),
   again: () => { T.fresh(); save(); render(); },
   remind: () => remindSheet(),
@@ -161,7 +163,7 @@ export function init() {
     if (i.miss) { const l = T.lostNow().find(l => l.item.n === i.n); return app.hunt(l.item, l.trip); }
     if (t.ph === 'out') i.got = !i.got;
     else if (t.ph === 'away' && i.got) return app.hunt(i, t);
-    else if (t.ph === 'back' && i.got) { i.home = !i.home; if (!T.left(t).length) T.finish(t); }
+    else if (t.ph === 'back' && i.got) { i.home = !i.home; if (!T.left(t).length) T.finish(t); else if (T.left(t).length === 1 && T.taken(t).length > 1) buzz('miss'); }     // 빈자리 하나가 붉어지는 순간
     else if (t.ph === 'done' && T.isLost(i)) return app.hunt(i, t);
     else return;
     save(); render();

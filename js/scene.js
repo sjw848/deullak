@@ -24,12 +24,12 @@ function draw(t, d) {
   g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
   /* 해와 달 */
   if (mode === 'hot' || mode === 'clear' || mode === 'dry') {
-    const big = mode === 'hot', x = W * (big ? .95 : .89), y = big ? H * .055 : 44, r = big ? 50 + Math.sin(t * 1.6) * 2 : 20;
+    const big = mode === 'hot', x = big ? W * .95 : W - 34, y = big ? H * .055 : 24, r = big ? 50 + Math.sin(t * 1.6) * 2 : 15, from = big ? 12 : 8, to = big ? 28 : 15;     // 맑은 날의 해는 작게 구석에. 글을 덮지 않게
     g.globalAlpha = big ? 1 : .55; g.strokeStyle = SUN; g.lineWidth = big ? 7 : 4;
-    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * (big ? .16 : .05), k = big && i % 2 ? 10 + Math.sin(t * 2.4 + i) * 4 : 0; g.beginPath(); g.moveTo(x + Math.cos(a) * (r + 12), y + Math.sin(a) * (r + 12)); g.lineTo(x + Math.cos(a) * (r + (big ? 28 : 21) + k), y + Math.sin(a) * (r + (big ? 28 : 21) + k)); g.stroke(); }
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * (big ? .16 : .05), k = big && i % 2 ? 10 + Math.sin(t * 2.4 + i) * 4 : 0; g.beginPath(); g.moveTo(x + Math.cos(a) * (r + from), y + Math.sin(a) * (r + from)); g.lineTo(x + Math.cos(a) * (r + to + k), y + Math.sin(a) * (r + to + k)); g.stroke(); }
     g.fillStyle = SUN; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.globalAlpha = 1;
   }
-  if (mode === 'night') { const x = W * .86, y = H * .1; g.fillStyle = '#f3e3b4'; g.beginPath(); g.arc(x, y, 27, 0, TAU); g.fill(); g.fillStyle = BG.night; g.beginPath(); g.arc(x - 12, y - 7, 23, 0, TAU); g.fill(); }
+  if (mode === 'night') { const x = W - 34, y = 30; g.fillStyle = '#f3e3b4'; g.beginPath(); g.arc(x, y, 19, 0, TAU); g.fill(); g.fillStyle = BG.night; g.beginPath(); g.arc(x - 8, y - 5, 16, 0, TAU); g.fill(); }
   /* 구름 */
   g.fillStyle = mode === 'rain' ? '#cdd7d3' : mode === 'cloud' ? '#dde1dc' : '#fffdf8';
   for (const c of C) { c.x += (c.v + wind * .4) * d; if (c.x > W + 110 * c.s) c.x = -110 * c.s; cloud(c.x, c.y, c.s, mode === 'clear' ? .9 : mode === 'cold' || mode === 'night' ? .6 : .85); }

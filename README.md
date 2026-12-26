@@ -119,6 +119,7 @@ API 키는 GitHub Actions의 비밀 값 `GENRANK_API_KEY`로만 읽습니다. �
 | `js/weather.js`, `js/scene.js` | 날씨와 날씨 배경 |
 | `js/region.js`, `js/place.js` | 전국 167개 시·군 가운데 지금 있는 지역을 폰 안에서 알아내기, 지역 고르기 |
 | `js/trail.js` | 지나온 길 기록 |
+| `js/feel.js` | 찾기 질문 읽어 주기(speechSynthesis)와 짧은 진동. 되는 폰에서만 |
 | `js/photo.js`, `cut/` | 사진 배경 지우기. 처음 쓸 때만 약 19MB를 받음 |
 | `js/things.js`, `js/log.js` | 내 물건, 기록 |
 | `js/real.js` | 실제 지하철 유실물 통계, 유실물센터, AI 답변과 견주는 표 |

@@ -4,6 +4,7 @@ import * as T from './trip.js';
 import { thumb } from './art.js';
 import { app } from './app.js';
 import { remindSheet } from './extra.js';
+import { buzz } from './feel.js';
 
 let y, m, sel = null;
 const lostIn = t => t.items.filter(i => i.got && !i.home);
@@ -39,5 +40,5 @@ export function init() {
   $('lg-p').onclick = () => move(-1); $('lg-n').onclick = () => move(1);
   $('lg-c').onclick = e => { const k = e.target.closest('[data-d]')?.dataset.d; if (k) { sel = sel === k ? null : k; render(); } };
   $('lg-d').onclick = e => { const g = e.target.closest('[data-go]')?.dataset.go; if (g === 'today') app.show('today'); if (g === 'remind') remindSheet(); };
-  $('lg-m').onclick = e => { const b = e.target.closest('button'); if (!b) return; const l = T.lostNow()[+(b.dataset.h ?? b.dataset.f)]; if (b.dataset.h) return app.hunt(l.item, l.trip); T.found(l.trip, l.item, null); save(); render(); };
+  $('lg-m').onclick = e => { const b = e.target.closest('button'); if (!b) return; const l = T.lostNow()[+(b.dataset.h ?? b.dataset.f)]; if (b.dataset.h) return app.hunt(l.item, l.trip); buzz('found'); T.found(l.trip, l.item, null); save(); render(); };
 }

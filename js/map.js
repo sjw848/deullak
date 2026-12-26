@@ -8,7 +8,8 @@ import * as G from './genrank.js';
 import { PLACE, placeOf, spots, use } from './use.js';
 import { moved } from './weather.js';
 import { thumb, guess } from './art.js';
-import { sheet, shut } from './sheet.js';
+import { sheet, shut, toast } from './sheet.js';
+import { buzz, canRead, read, stopReading, keepReading } from './feel.js';
 import { app } from './app.js';
 import { sources, centerSheet } from './extra.js';
 import { POLICE, compare } from './real.js';
@@ -48,7 +49,7 @@ function build() {
 /* 아래 창에 가리지 않는 곳 */
 const pad = () => { const s = $('map-s').offsetHeight; $('map').style.setProperty('--sh', s + 'px'); return s; };
 /* 핀 높이만큼 위를 비운다. 작은 폰에서는 남은 자리에 맞춰 줄인다 */
-const pads = () => { const s = pad(), room = $('map').clientHeight - s; return { paddingTopLeft: [58, Math.min(162, Math.max(66, room * .52))], paddingBottomRight: [72, s + Math.min(62, room * .2)] }; };
+const pads = () => { const s = pad(), room = $('map').clientHeight - s; return { paddingTopLeft: [58, Math.min(162, Math.max(66, room * .52))], paddingBottomRight: [92, s + Math.min(62, room * .2)] }; };      /* 오른쪽은 지도 단추 자리 */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* 앞의 확대 움직임이 남아 있으면 먼저 끝낸다. 안 그러면 새로 맞춘 자리가 덮인다(Leaflet 1.9.4) */
 function settle() { map.stop(); if (map._animatingZoom) map._onZoomTransitionEnd(); }
@@ -65,12 +66,13 @@ const pts = l => l.filter(q => q.la != null).map(q => [q.la, q.ln]);
 
 /* ---------- 들른 곳 띠: 답할 때마다 찾을 곳이 줄어드는 것이 보인다 */
 function strip(i) {
-  return `<ol class="strip" style="--n:${h.stops.length}">${h.stops.map((s, x) => `<li class="${H.alive(h, x) ? 'on' : 'off'}${i === x + 1 ? ' ask' : ''}${!i && s === H.best(h) ? ' best' : ''}">${i === x + 1 || !i && s === H.best(h) ? `<i>${thumb(h.item.k)}</i>` : ''}<span>${esc(s.n)}</span>${(u => u ? `<small>${G.num(u.n)}편</small>` : '')(use(G.tb, h.item.k, placeOf(s.n)))}</li>`).join('')}</ol>`;
+  return `<ol class="strip" style="--n:${h.stops.length}" aria-label="들른 곳">${h.stops.map((s, x) => `<li class="${H.alive(h, x) ? 'on' : 'off'}${i === x + 1 ? ' ask' : ''}${!i && s === H.best(h) ? ' best' : ''}">${i === x + 1 || !i && s === H.best(h) ? `<i>${thumb(h.item.k)}</i>` : ''}<span>${esc(s.n)}</span>${(u => u ? `<small>${G.num(u.n)}편</small>` : '')(use(G.tb, h.item.k, placeOf(s.n)))}${H.alive(h, x) ? '' : '<em class="vh">뺀 곳</em>'}</li>`).join('')}</ol>`;
 }
 
 /* ---------- 화면마다 그리기 */
 const lk = (a, x) => `<button class="lk" data-m="${a}">${x}</button>`, bt = (a, x, on) => `<button class="b${on ? ' on' : ''}" data-m="${a}">${x}</button>`;
 const police = on => `<a class="b${on ? ' on' : ''}" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`;
+const SPEAK = '<button class="say" data-m="say" aria-label="질문 읽어 주기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 9Q18 12 16 15M19 6Q23.500 12 19 18"/></svg>읽어 주기</button>';
 /* 다닌 곳에 없을 때 분실 신고에 적을 것. 기록에 있는 것만 쓴다 */
 const report = () => {
   const l = h.stops.filter((s, i) => i >= h.lo && i < h.hi), a = l[0], z = l.at(-1), memo = st.things.find(x => x.n === h.item.n)?.memo;
@@ -134,7 +136,7 @@ const draw = {
     const edit = h.plain && !h.ex ? lk('edit', '들른 곳 고치기') : '', nick = s => /^머문 곳 \d+$/.test(s?.n) ? lk('name', '이름 붙이기') : '', top = `${it} 찾기`, count = n, un = h.log.length ? lk('undo', '한 번 되돌리기') : '', where = pts(H.rest(h));
     if (i) {
       const s = h.stops[i - 1], w = !s.ride ? `${s.n}에서 나올 때` : s.stay === undefined ? '차에서 내릴 때' : `${s.n}에서 내릴 때`;
-      return { top, count, list: flat, fit: where, html: `${strip(i)}<h2>${esc(w)}, ${josa(it, '이', '가')} 있었나요?</h2>
+      return { top, count, list: flat, fit: where, html: `${strip(i)}<div class="qline"><h2>${esc(w)}, ${josa(it, '이', '가')} 있었나요?</h2>${canRead() ? SPEAK : ''}</div>
         <p class="sub">${h.auto && !h.log.length ? `${timeSay(h.seen)}에 다 있다고 확인해서 앞의 ${h.auto}곳은 뺐어요.` : h.plain ? '기억나는 만큼만 답하세요.' : `${timeSay(s.t1)}쯤이에요. 기억나는 만큼만 답하세요.`}</p>
         <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>${G.basis(h.item.k, H.rest(h), h.plain)}` };
     }
@@ -173,7 +175,7 @@ export const refresh = () => { if (h && !Object.keys(h.tb).length) h.tb = G.tb; 
 export function render(refit = true, keep = false) {
   if (app.tab !== 'map') return; if (!map) build(); layer.clearLayers();
   const o = draw[mode](), s = $('map-s'), y = $('map-b').scrollTop; if (me && mode !== 'nav') dot(me);
-  $('map-b').innerHTML = o.html; $('map-b').scrollTop = keep ? y : 0; s.className = o.list ? 'list' : o.fixed ? 'fixed' : mode; s.classList.toggle('low', false);
+  $('map-b').innerHTML = o.html; keepReading($('map-b').querySelector('.qline h2')?.textContent || ''); $('map-b').scrollTop = keep ? y : 0; s.className = o.list ? 'list' : o.fixed ? 'fixed' : mode; s.classList.toggle('low', false);
   $('map-t').innerHTML = `${mode === 'home' ? '' : `<button data-m="back" aria-label="그만 찾기"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>`}<b>${o.top}</b>${(h?.ex && ['hunt', 'nav'].includes(mode)) ? '<em>예시</em>' : ''}${o.count != null ? `<span>찾을 곳 <strong>${o.count}</strong>곳</span>` : ''}`;
   $('map-t').hidden = !o.top; $('cross').toggleAttribute('hidden', !o.cross); note = ''; pad();
   if (refit && o.fit && !o.list) fit(o.fit);
@@ -195,7 +197,7 @@ function near() { const p = me || (st.places.at(-1) && [st.places.at(-1).la, st.
 export function show() { render(); if (mode === 'pick' && P.pin) pinOn(); }
 export function home() { N.stop(); h = P = null; mode = 'home'; }
 /* 화면을 떠날 때 길 안내는 멈춘다 */
-export function leave() { if (mode === 'nav') { N.stop(); mode = 'hunt'; } }
+export function leave() { stopReading(); if (mode === 'nav') { N.stop(); mode = 'hunt'; } }
 
 function put(n, q) {
   const c = q || !P.pin ? null : map.containerPointToLatLng(middle()), p = q || (c && { la: +c.lat.toFixed(5), ln: +c.lng.toFixed(5) }), l = P.list.filter(x => x.la != null).at(-1);
@@ -214,8 +216,11 @@ function look(r) {
   const go = () => { if (mode !== 'nav') return g.remove(); for (const e = Math.min(l.length, i + Math.ceil(l.length / 20)); i < e; i++) L.circleMarker(l[i], { renderer: c, radius: 3, weight: 0, fillColor: '#3f7f78', fillOpacity: .5, interactive: false }).addTo(g); setTimeout(i < l.length ? go : () => g.remove(), i < l.length ? 40 : 800); }; go();
 }
 
+/* 대답한 단추는 사라지므로 새 질문에 초점을 둔다. 화면 읽기가 이어서 읽는다 */
+const turned = () => { render(); const e = $('map-b').querySelector('h2'); if (e) { e.tabIndex = -1; e.focus({ preventScroll: true }); } };
 const acts = {
   metro: () => centerSheet(),
+  say: () => read($('map-b').querySelector('.qline h2').textContent, () => toast('이 폰에서는 소리로 읽지 못했어요.')),
   want: b => { const w = wants()[+b.dataset.v]; hunt(w.i, w.trip); },
   other: () => { sheet(`<h2>무엇을 찾나요?</h2><div class="new"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div><div class="two"><button class="b" data-a="x">닫기</button><button class="b on" data-a="ok">지도로 찾기</button></div>`, { ok: () => ok() }); const ok = () => { const n = $('nn').value.trim(); if (!n) return $('nn').focus(); shut(); hunt({ n, k: st.things.find(x => x.n === n)?.k || guess(n) }); }; $('nn').oninput = () => { $('pv').innerHTML = thumb(guess($('nn').value)); }; $('nn').onkeydown = e => { if (e.key === 'Enter') ok(); }; },
   ex: () => { h = H.make({ tb: G.tb, item: P?.item && !P.trip ? P.item : sample(), ...H.example() }); h.home = H.example().home; P = null; mode = 'hunt'; render(); },
@@ -224,15 +229,15 @@ const acts = {
   pop: () => { P.list.pop(); render(false); },
   drop: b => { P.list.splice(+b.dataset.v, 1); P.pre = false; render(false, true); }, pin: () => pinOn(), nopin: () => { P.pin = false; render(false); },
   ready: () => { if (P.trip) { P.trip.stops = P.list; save(); } h = H.make({ tb: G.tb, item: P.item, trip: P.trip, ...H.fromPicks(P.list) }); mode = 'hunt'; render(); },
-  yes: () => { H.answer(h, 'yes'); render(); }, no: () => { H.answer(h, 'no'); render(); }, dunno: () => { H.answer(h, 'dunno'); render(); },
-  undo: () => { H.undo(h); render(); }, gone: () => { H.notHere(h); render(); },
+  yes: () => { H.answer(h, 'yes'); turned(); }, no: () => { H.answer(h, 'no'); turned(); }, dunno: () => { H.answer(h, 'dunno'); turned(); },
+  undo: () => { H.undo(h); turned(); }, gone: () => { H.notHere(h); render(); },
   name: () => {
     const i = H.ask(h), s = i ? h.stops[i - 1] : H.best(h);
     const ok = v => { if (!v) return $('nn').focus(); s.n = v; if (!h.ex) { st.places = st.places.filter(p => p.n !== v); st.places.push({ n: v, la: +s.la.toFixed(5), ln: +s.ln.toFixed(5) }); save(); } shut(); render(false); };
     sheet(`<h2>${esc(s.n)}은 어디인가요?</h2><p class="sub">${spanSay(s.t0, s.t1)}에 있던 곳이에요. 다음부터 이 이름으로 나와요.</p><div class="chips">${QUICK.slice(0, 5).map(n => `<button data-a="q" data-v="${n}">${n}</button>`).join('')}</div><div class="new"><input type="text" id="nn" maxlength="12" placeholder="다른 이름 쓰기" aria-label="장소 이름" autocomplete="off"><button class="b on" data-a="ok">붙이기</button></div>`, { q: b => ok(b.dataset.v), ok: () => ok($('nn').value.trim()) });
   },
   edit: () => { const o = h; pick(o.item, o.trip, o.trip?.stops || o.stops.map(({ n, la, ln, ride, stay }) => ({ n, la, ln, ride, stay }))); render(false); },
-  already: () => { T.found(P.trip, P.item, null); done = { item: P.item, at: null }; save(); mode = 'found'; P = null; render(); },
+  already: () => { buzz('found'); T.found(P.trip, P.item, null); done = { item: P.item, at: null }; save(); mode = 'found'; P = null; render(); },
   copy: () => { const no = () => { $('cp').textContent = '복사하지 못했어요. 글을 길게 눌러 복사하세요.'; }; navigator.clipboard ? navigator.clipboard.writeText(report().map(r => r.join(': ')).join('\n')).then(() => { $('cp').textContent = '복사했어요. 신고 화면에 붙여 넣으세요.'; }, no) : no(); },
   restart: () => { while (h.log.length) H.undo(h); render(); },
   go: () => { mode = 'nav'; N.go(H.best(h), h.ex ? h.home : null); },
@@ -240,7 +245,7 @@ const acts = {
   hand: () => N.byHand(),
   stop: () => { N.stop(); mode = 'hunt'; render(); },
   found: () => {
-    const at = H.best(h); done = { item: h.item, at, ex: h.ex }; N.stop();
+    const at = H.best(h); done = { item: h.item, at, ex: h.ex }; N.stop(); buzz('found');
     if (!h.ex) { T.found(h.trip?.ph === 'done' ? h.trip : null, h.item, at); if (h.trip?.ph === 'away') for (const i of h.trip.items) if (i.n === h.item.n) i.seen = Date.now(); save(); }
     mode = 'found'; h = null; render();
   },

@@ -27,7 +27,7 @@
   <canvas id="air" aria-hidden="true"></canvas>
   <header>
     <p id="date">들락날락</p>
-    <h1 id="title">오늘 챙길 물건</h1>
+    <h1 id="title" aria-live="polite">오늘 챙길 물건</h1>
     <p id="line">두고 올 물건을 미리 알고, 없어지면 지도로 찾기</p>
     <div id="sky" role="group" aria-label="오늘 날씨와 돌아올 시각"></div>
     <div id="wx" role="status">출근길 현관에서 오늘 가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 줍니다. 돌아와서 빈자리가 남으면 다닌 곳을 되짚어 지도로 찾습니다.</div>
@@ -43,7 +43,7 @@
 </section>
 
 <section id="map" hidden>
-  <div id="map-v"></div>
+  <div id="map-v" role="region" aria-label="지도"></div>
   <div id="map-t"></div>
   <p id="map-n" role="status" hidden></p>
   <svg id="cross" viewBox="0 0 44 44" hidden aria-hidden="true"><path d="M22 3V15M22 29V41M3 22H15M29 22H41"/><circle cx="22" cy="22" r="3"/></svg>
