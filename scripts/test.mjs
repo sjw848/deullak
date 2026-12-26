@@ -71,8 +71,13 @@ ok('가는 곳을 바꾸면 확인할 물건이 바뀐다. 열 편이 안 되면
 ok('찾기 지도는 AI 답변에 많이 나온 곳을 먼저 보여 준다', () => {
   const mk = (k, t) => H.make({ item: { n: '물건', k }, ...H.example(), tb: t }); assert.equal(H.best(mk('earbuds', tb)).n, '지하철'); assert.notEqual(H.best(mk('umbrella', tb)).n, '지하철'); assert.notEqual(H.best(mk('earbuds', {})).n, '지하철');
 });
-{ const G = await import('../js/genrank.js'), good = { from: '2026-11-01', to: '2026-12-20', all: { answers: 9 }, questions: { a: Q('무선 이어폰', 9, {}) } }, no = async () => { throw Error('끊김'); };
+{ const G = await import('../js/genrank.js'), good = { from: '2026-11-01', to: '2026-12-20', categories: {}, groups: {}, all: { answers: 9 }, questions: { a: Q('무선 이어폰', 9, {}) } }, no = async () => { throw Error('끊김'); };
   AbortSignal.timeout ??= () => undefined; const at = async (f, state) => { G.net.state = 'wait'; globalThis.fetch = f; await G.load().catch(() => {}); assert.equal(G.net.state, state); };
+  /* 화면이 읽는 칸이 빠진 자료는 새로 받았든 받아 둔 것이든 쓰지 않는다. 쓰면 그리다가 멈춘다 */
+  const odd = [{ all: { answers: 5 } }, { ...good, groups: undefined }, { ...good, from: undefined }, { ...good, categories: undefined }, { ...good, groups: { hat: {} } }];
+  for (const d of odd) { mem['deullak-genrank'] = JSON.stringify(d); await at(no, 'bad'); assert.equal(G.data, null); await at(async () => ({ ok: true, json: async () => d }), 'bad'); assert.equal(G.data, null); }
+  delete mem['deullak-genrank'];
+  ok('모양이 다른 AI 자료는 받아 둔 것이어도 쓰지 않는다', () => {});
   await at(no, 'bad'); assert.match(G.note(), /받지 못했어요.*다시 받기/); await at(async () => ({ ok: true, json: async () => ({}) }), 'bad');
   await at(async () => ({ ok: true, json: async () => good }), 'ok'); assert.equal(G.note(), ''); await at(no, 'old'); assert.match(G.note(), /지난번 자료\(11\.1~12\.20 주\)/);
   ok('자료를 못 받거나 비어 있으면 알리고, 받아 둔 자료가 있으면 그것으로 보여 준다', () => {});
@@ -114,4 +119,35 @@ ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 
   for (const f of SHELL) assert.ok(existsSync(at(f === './' ? 'index.html' : f)), '없는 파일 ' + f);
   for (const f of [...readdirSync(at('js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f), ...readdirSync(at('js/vendor')).map(f => 'js/vendor/' + f), 'css/app.css']) assert.ok(SHELL.includes(f), '목록에 없음 ' + f);
 });
+/* ---------- 앱이 열리는 것 */
+const html = readFileSync(at('index.html'), 'utf8');
+ok('바깥 서버의 모양새 파일은 화면을 붙잡지 않는다. 글꼴 서버가 멈춰도 화면이 뜨고 눌린다', () => {
+  const out = html.match(/<link[^>]+rel="stylesheet"[^>]*href="https?:[^>]*>/g) || [];
+  assert.ok(out.length); for (const l of out) assert.match(l, /media="print" onload="this\.media='all'"/, l);
+});
+ok('첫 화면에 필요한 코드는 한꺼번에 받는다. 하나씩 따라가며 받으면 느린 통신에서 눌러도 반응이 없는 시간이 길다', () => {
+  const seen = new Set(), walk = f => { if (seen.has(f)) return; seen.add(f); for (const m of readFileSync(at(f), 'utf8').matchAll(/^(?:import|export)\s[^\n]*?from\s+'(\.[^']+)'/gm)) walk(new URL(m[1], 'file:///' + f).pathname.slice(1)); };
+  walk('js/main.js'); const pre = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]);
+  assert.deepEqual([...pre].sort(), [...seen].sort());
+});
+/* sw.js 를 가짜 캐시, 가짜 통신, 손으로 넘기는 시계로 돌린다 */
+const sw = () => {
+  const on = {}, store = new Map(), timers = [], asked = [], put = [], whole = [];
+  const res = body => ({ ok: true, body, clone() { return res(body); } }), key = r => new URL(r.url ?? r, 'https://a.b/').href.split('?')[0];
+  const cache = { match: async r => store.get(key(r)), put: async (r, a) => { put.push(a.body); store.set(key(r), a); }, addAll: async l => { whole.push(l.length); } };
+  new Function('self', 'caches', 'fetch', 'location', 'setTimeout', 'Request', readFileSync(at('sw.js'), 'utf8'))(
+    { addEventListener: (k, f) => on[k] = f }, { open: async () => cache }, r => new Promise((ok, no) => asked.push({ url: key(r), ok: b => ok(res(b)), no })), { origin: 'https://a.b' }, f => timers.push(f), class { constructor(u) { this.url = u; } });
+  const get = (path, mode = 'no-cors', id = 'w1') => { let got; const e = { request: { url: 'https://a.b/' + path, method: 'GET', mode }, clientId: mode === 'navigate' ? '' : id, resultingClientId: mode === 'navigate' ? id : '', respondWith: p => got = p, waitUntil: () => {} }; on.fetch(e); return got; };
+  return { get, asked, put, whole, keep: (path, body) => store.set('https://a.b/' + path, res(body)), late: () => timers.splice(0).forEach(f => f()), tick: () => new Promise(r => setImmediate(r)) };
+};
+{ const a = sw(); a.keep('', '담은 화면'); a.keep('js/main.js', '담은 코드');
+  const page = a.get('', 'navigate'); a.late(); assert.equal((await page).body, '담은 화면');
+  assert.equal((await a.get('js/main.js')).body, '담은 코드'); assert.equal(a.asked.length, 1, '담아 둔 것으로 연 화면은 코드도 담아 둔 것을 쓴다');
+  a.asked[0].ok('늦게 온 새 화면'); await a.tick(); await a.tick();
+  assert.deepEqual(a.put, [], '늦게 온 화면 하나만 담으면 옛 코드와 섞인다'); assert.equal(a.whole.length, 1, '통신이 살아 있으면 모두 한꺼번에 새로 담는다');
+  const b = sw(); b.keep('', '담은 화면'); const fast = b.get('', 'navigate'); b.asked[0].ok('새 화면'); assert.equal((await fast).body, '새 화면');
+  const code = b.get('js/main.js'); await b.tick(); b.asked[1].ok('새 코드'); assert.equal((await code).body, '새 코드'); await b.tick(); assert.deepEqual(b.put, ['새 화면', '새 코드']);
+  const c = sw(); let done = false; const first = c.get('', 'navigate'); first.then(() => done = true); c.late(); await c.tick(); await c.tick(); assert.equal(done, false, '담은 것이 없으면 통신을 기다린다'); c.asked[0].ok('첫 화면'); assert.equal((await first).body, '첫 화면');
+  const d = sw(); d.keep('', '담은 화면'); d.keep('js/main.js', '담은 코드'); const off = d.get('?x=1', 'navigate'); d.asked[0].no(Error('끊김')); assert.equal((await off).body, '담은 화면'); assert.equal((await d.get('js/main.js')).body, '담은 코드'); assert.equal(d.asked.length, 1);
+  ok('통신이 멈춘 듯 느리면 담아 둔 화면과 코드로 함께 열고, 새 것과 섞지 않는다', () => {}); }
 console.log(`${n}개 모두 통과`);
