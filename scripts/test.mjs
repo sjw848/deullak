@@ -31,6 +31,24 @@ ok('물건 이름을 고치면 두고 온 기록과 찾은 기록도 새 이름�
   const x = st.things.find(t => t.n === '우산'); T.rename(x, '장우산');
   assert.equal(x.n, '장우산'); assert.equal(it('장우산').id, x.id); assert.equal(T.lostOf('장우산').length, 2); assert.equal(T.lostOf('우산').length, 0); assert.ok(T.lostNow().some(l => l.item.n === '장우산'));
 });
+ok('찾는 중이거나 들고 나간 물건은 이름을 바꿀 수 없다', () => {
+  const thing = n => st.things.find(t => t.n === n);
+  got('지갑'); T.leave(st.trip, false); assert.match(T.renameBlock(thing('지갑')), /들고 나간/); assert.equal(T.renameBlock(thing('우산'), '장우산'), '');
+  T.arrive(st.trip); T.finish(st.trip); assert.match(T.renameBlock(thing('지갑')), /찾는 중/);
+  T.found(st.trip, it('지갑'), null); assert.equal(T.renameBlock(thing('지갑'), '새지갑'), '');
+});
+ok('다른 물건이 있거나 지난 기록에 쓴 이름으로는 바꾸지 않는다', () => {
+  const wallet = st.things.find(t => t.n === '지갑');
+  T.leave(st.trip, false); T.arrive(st.trip); T.finish(st.trip);
+  assert.match(T.renameBlock(wallet, '장갑'), /이미 있어요/);
+  st.trips.push({ date: '2026-01-02', items: [{ id: 90, n: '목도리', k: 'scarf', got: true, home: true }, { id: 91, n: '모자', k: 'hat', got: false }] }); st.finds.push({ d: '2026-01-01', t: '책', k: 'book', n: '카페' });
+  assert.match(T.renameBlock(wallet, '목도리'), /지난 기록/); assert.match(T.renameBlock(wallet, '책'), /지난 기록/); assert.equal(T.renameBlock(wallet, '모자'), '');
+});
+ok('그림 종류가 바뀌면 지난 기록의 그림도 함께 바뀐다', () => {
+  got('지갑'); T.leave(st.trip, false); T.arrive(st.trip); it('지갑').home = true; T.finish(st.trip); st.finds.push({ d: '2026-01-01', t: '지갑', k: 'wallet', n: '카페' });
+  const x = st.things.find(t => t.n === '지갑'); T.rename(x, '에어팟', 'earbuds');
+  assert.deepEqual([x.k, it('에어팟').k, st.finds.at(-1).k], ['earbuds', 'earbuds', 'earbuds']);
+});
 /* ---------- 지도 없이 곳 이름만 골라 찾기 */
 ok('오늘 가는 곳은 그대로 들른 곳 목록이 된다. 지하철과 버스는 탈것이다', () => {
   assert.deepEqual(H.picksOf(['subway', 'cafe', '없는곳']), [{ n: '지하철', ride: 1, stay: 0 }, { n: '카페', stay: 1 }]);
