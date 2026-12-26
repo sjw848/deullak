@@ -3,6 +3,7 @@ import { st, save, $, esc, cnt, josa, WD, weekday, mdSay, hourSay, timeSay } fro
 import * as T from './trip.js';
 import * as W from './weather.js';
 import * as G from './genrank.js';
+import { PLACE } from './use.js';
 import { track, point, gps } from './trail.js';
 import { cabinet } from './shelf.js';
 import { thumb } from './art.js';
@@ -15,17 +16,19 @@ let peek = '', drawn = '', offer = null, W0 = 0, H0 = 0, dropped = 0;
 const NM = { rain: '비', cold: '추위', dry: '건조', sun: '햇볕' };
 const deg = x => x < 0 ? `영하 ${-x}도` : `${x}도`;
 
-/* 칸마다 지금 모습 */
+/* 칸마다 지금 모습. 오늘 가는 곳에서 많이 꺼내는 물건은 이름표에 그 곳을 적는다 */
+let care = {};
 function look(t, i) {
   const lost = t.items.filter(T.isLost).length;
   if (i.miss) return { cls: 'gone lost', y: '찾는 중', say: `${i.n}, 찾는 중. 누르면 지도로 찾기` };
-  if (t.ph === 'out') return { cls: i.got ? 'gone' : '', y: i.y, say: `${i.n}, ${i.y}, ${i.got ? '챙겼음' : '진열장에 있음'}` };
+  const c = care[i.id], y = c ? `${PLACE[c][0]}에서 확인` : i.y;
+  if (t.ph === 'out') return { cls: `${i.got ? 'gone' : ''}${c ? ' care' : ''}`, y, say: `${i.n}, ${y}, ${i.got ? '챙겼음' : '진열장에 있음'}` };
   if (!i.got) return { cls: 'stay', y: i.y, say: `${i.n}, 집에 둠` };
-  if (t.ph === 'away') return { cls: 'gone', y: i.y, say: `${i.n}, 들고 나감. 누르면 지도로 찾기` };
+  if (t.ph === 'away') return { cls: `gone${c ? ' care' : ''}`, y, say: `${i.n}, 들고 나감. 누르면 지도로 찾기` };
   if (i.home || i.found) return { cls: t.ph === 'done' ? 'lock' : '', y: i.y, say: `${i.n}, 가져왔음` };
   return { cls: t.ph === 'done' || lost === 1 && T.taken(t).length > 1 ? 'gone call' : 'gone', y: i.y, say: `${i.n}, 아직 없음` };
 }
-const air = () => { const s = W.sky(peek); return s === 'snow' || s === 'cold' ? s : ''; };
+const air = () => { const s = W.sky(NM[peek] && peek); return s === 'snow' || s === 'cold' ? s : ''; };
 
 function shelf() {
   const t = st.trip, box = $('stand'), n = t.items.length + 1, cells = [...t.items.map(i => ({ ...i, ...look(t, i) })), { plus: 1, say: '오늘 물건 더하기' }];
@@ -43,27 +46,39 @@ function shelf() {
 
 function skyBar() {
   const c = W.cond(), w = st.wx, v = w ? { rain: c.p + '%', cold: w.T + '°', dry: w.H + '%', sun: '지수 ' + Math.round(c.u) } : {};
-  $('sky').innerHTML = Object.entries(NM).map(([k, n]) => `<button data-c="${k}" aria-pressed="${c[k]}"><span>${k === 'rain' && c.snow ? '눈' : n}</span><small>${v[k] ?? '-'}</small></button>`).join('')
+  $('sky').innerHTML = Object.entries(NM).map(([k, n]) => `<button data-c="${k}" aria-pressed="${c[k]}"><span>${k === 'rain' && c.snow ? '눈' : n}</span><small>${v[k] ?? (W.net.state === 'fail' ? '켜기' : '···')}</small></button>`).join('')
     + `<button data-c="late" class="late"><span><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M3 1H8L7.3 5L9.5 7.5H1.5L3.7 5ZM5.5 7.5V12" fill="#f0633e" stroke="#0f4c4a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>늦은 귀가</span><small>${hourSay(st.home.slice(0, 2))}</small></button>`;
   const by = Object.keys(NM).filter(k => c[k + 'M']), src = ' <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>', say = { rain: `${c.now ? '지금' : hourSay(c.when ?? 0) + '에'} ${c.snow ? '눈' : '비'}`, cold: '추움', dry: '건조함', sun: '햇볕 셈' };
   const first = st.city.by === 'first', place = `<button data-w="place"${first ? ' class="on"' : ''}>${first ? '내 지역으로' : '지역 바꾸기'}</button>`;
   let x, b = '';
   if (by.length) { x = `${by.map(k => `${josa(k === 'rain' && c.snow ? '눈' : NM[k], '을', '를')} 직접 ${c[k] ? '켰어요' : '껐어요'}`).join(', ')}.`; b = w ? '<button data-w="auto">날씨대로</button>' : ''; }
-  if (!w && W.net.state === 'fail') { x = '날씨를 받지 못했어요. 탭을 직접 켜세요.'; b = '<button data-w="again">다시 받기</button>'; }
+  if (!w && W.net.state === 'fail') { x = '날씨를 받지 못했어요. 오늘 날씨를 직접 누르세요.'; b = '<button data-w="again">다시 받기</button>'; }
   else if (!x && !w) x = `${esc(st.city.n)} 날씨를 ${W.net.tries ? '다시 ' : ''}받는 중이에요.`;
   else if (!x) { const on = Object.keys(NM).filter(k => c[k]); x = first ? `지금은 서울 날씨예요. ${w.ex ? '예시 ' : ''}${deg(w.T)}.${w.ex ? '' : src}` : `${esc(st.city.n)} ${w.ex ? '예시 ' : ''}${deg(w.T)}. ${on.length ? on.map(k => say[k]).join(', ') : '따로 챙길 날씨는 아니에요'}.${w.ex ? '' : src}`; b = place; }
   $('wx').innerHTML = `<span>${x}</span>${b}`;
 }
 function scene() {
-  if (!self.Scene) return; const m = W.sky(peek), w = st.wx || {}, e = $('wx');
+  if (!self.Scene) return; const m = W.sky(NM[peek] && peek), w = st.wx || {}, e = $('wx');
   $('today').style.setProperty('--bg', Scene.bg[m]);
-  Scene.set($('air'), m, { amt: peek ? .7 : .35 + (w.mm || 0) / 3, wind: w.wd || 0, thunder: w.k >= 95, top: e.hidden ? 100 : e.offsetTop + e.offsetHeight });
+  Scene.set($('air'), m, { amt: NM[peek] ? .7 : .35 + (w.mm || 0) / 3, wind: w.wd || 0, thunder: w.k >= 95, top: e.hidden ? 100 : e.offsetTop + e.offsetHeight });
 }
+/* 오늘 가는 곳과, 거기서 두고 오기 쉬운 물건. 숫자는 GenRank.com의 AI 답변에서 온다 */
 function tip() {
-  const o = offer = G.pick(peek), e = $('tip'); e.hidden = !o && !G.bad; e.classList.toggle('bad', !o && G.bad);
-  if (!o) { if (G.bad) e.innerHTML = '<span>AI 추천 자료를 받지 못했어요. 물건 챙기기는 그대로 돼요.</span><button data-t="again">다시 받기</button>'; return; }
-  const n = G.nameOf(o.k);
-  e.innerHTML = `${thumb(o.k)}<b>${n}도 챙길까요?</b><button class="up" data-t="up">올리기</button><button class="no" data-t="no" aria-label="${n} 안 챙김"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button><p>${G.told(o.k, o.w)}</p>`;
+  const t = st.trip, e = $('tip'), out = t.ph === 'out', left = $('go')?.scrollLeft || 0, W3 = G.watch(); offer = out ? G.pick(peek) : null;
+  e.hidden = !out && !(t.ph === 'away' && W3.length); if (e.hidden) return;
+  const chips = out ? `<div class="gohead" id="go-t">오늘 가는 곳</div><div id="go" role="group" aria-labelledby="go-t">${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div>` : '';
+  let x;
+  if (!G.data) x = G.note();
+  else if (offer) {
+    const o = offer, n = G.nameOf(o.k);
+    x = `<div class="rec">${thumb(o.k)}<b>${n}도 챙길까요?</b><button class="up" data-t="up">올리기</button><button class="no" data-t="no" aria-label="${n} 안 챙김"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button><p>${o.p ? G.cite(o.k, o.p) : G.told(o.k, o.w)}</p></div>`;
+  } else if (W3.length) {
+    const top = W3.find(w => w.p === peek) || W3[0];
+    x = `<ul class="when">${[top, ...W3.filter(w => w !== top)].slice(0, out ? 2 : 3).map(w => `<li>${thumb(w.i.k)}<span>${PLACE[w.p][0]}에서 ${PLACE[w.p][1]}</span><b>${esc(w.i.n)} 확인</b></li>`).join('')}</ul><p>${G.cite(top.i.k, top.p)}</p>`;
+  } else x = `<p class="stat"><span>${t.plan.length ? `${t.plan.map(p => PLACE[p][0]).join(', ')}에서 꺼낸다고 한 답이 열 편을 넘는 물건이 지금 진열장에는 없어요.` : '가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 드려요.'}</span></p>`;
+  const dry = out ? W.dryAt() : null, um = dry != null && t.items.some(i => i.k === 'umbrella' && !i.miss);
+  e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 그 뒤에 들르는 곳에 우산을 두고 오기 쉬워요.</p>` : '');
+  if (out) $('go').scrollLeft = left;
 }
 function live() {
   const t = st.trip, e = $('live'), n = t.trail.length; e.hidden = t.ph !== 'away'; if (e.hidden) return;
@@ -100,7 +115,9 @@ export function render() {
   $('date').textContent = `${mdSay(t.date)} ${WD[weekday(t.date)]}요일`; $('title').textContent = h;
   $('hint').textContent = p; $('btns').innerHTML = b;
   $('line').hidden = $('sky').hidden = $('wx').hidden = !out;
-  if (out) { skyBar(); tip(); } else { peek = ''; $('tip').hidden = true; }
+  if (out) skyBar(); else peek = '';
+  care = {}; if (out || t.ph === 'away') for (const w of G.watch()) care[w.i.id] ??= w.p;
+  tip();
   live(); if (app.tab !== 'today') return; shelf(); scene();
 }
 
@@ -153,10 +170,13 @@ export function init() {
     if (a === 'place') placeSheet(render);
   };
   $('tip').onclick = e => {
-    const a = e.target.closest('[data-t]')?.dataset.t, o = offer; if (a === 'again') { e.target.disabled = true; return G.load().then(render, render); } if (!a || !o) return;
+    if (e.target.closest('[data-again]')) { G.net.state = 'wait'; G.load(render).then(render, render); return render(); }
+    const p = e.target.closest('[data-p]')?.dataset.p;
+    if (p) { peek = T.go(p) ? p : ''; save(); render(); return $('go').querySelector(`[data-p="${p}"]`)?.focus({ preventScroll: true }); }
+    const a = e.target.closest('[data-t]')?.dataset.t, o = offer; if (!a || !o) return;
     (st.trip.asked ??= []).push(o.w);
     if (a === 'no') st.skip.push(o.w + o.k);
-    else { const x = { id: st.next++, n: G.nameOf(o.k), k: o.k, w: o.w }; st.things.push(x); dropped = x.id; toast(`${josa(x.n, '을', '를')} 오늘 진열장과 내 물건에 넣었어요.`); }
+    else { const x = { id: st.next++, n: G.nameOf(o.k), k: o.k, w: o.p ? 'always' : o.w }; st.things.push(x); dropped = x.id; toast(`${josa(x.n, '을', '를')} 오늘 진열장과 내 물건에 넣었어요.`); }
     save(); render();
   };
   $('live').onclick = () => { if (!st.trk.on) { st.trk.on = st.trk.asked = true; save(); track(); } else if (st.trip.trail.length) app.show('map'); };

@@ -2,6 +2,7 @@
 import { st, save, wipe, $, esc, josa, mdSay, TRIAL } from './store.js';
 import * as T from './trip.js';
 import * as G from './genrank.js';
+import { spots, PLACE, measured } from './use.js';
 import { cabinet } from './shelf.js';
 import { thumb, guess, ART } from './art.js';
 import { sheet, shut, toast } from './sheet.js';
@@ -49,7 +50,7 @@ export function addSheet(today, done) {
 }
 
 function item(id) {
-  const x = st.things.find(t => t.id === id), l = T.lostOf(x.n), miss = T.lostNow().find(q => q.item.n === x.n), fact = G.told(x.k, x.w) || G.told(x.k, 'always');
+  const x = st.things.find(t => t.id === id), l = T.lostOf(x.n), miss = T.lostNow().find(q => q.item.n === x.n), sp = spots(G.tb, x.k)[0], fact = sp?.n >= 5 ? G.cite(x.k, sp.p) : G.told(x.k, x.w) || G.told(x.k, 'always');
   sheet(`<div class="big">${thumb(x.k)}</div><h2>${esc(x.n)}</h2>${miss ? `<p class="sub hot">${mdSay(miss.trip.date)}에 두고 온 뒤 아직 못 찾았어요.</p>` : ''}
     <div class="two"><label class="b">사진으로 바꾸기<input type="file" id="tf" accept="image/*"></label><button class="b on" data-a="hunt">지도로 찾기</button></div>
     <h3>언제 챙길까요?</h3>${whenBtns(x.w)}
@@ -98,17 +99,20 @@ export function render() {
   const w = $('th-b').clientWidth, lost = new Set(T.lostNow().map(l => l.item.n)), n = st.things.length + 1, c = Math.min(3, n), r = Math.ceil(n / c), h = r * 158 + 44;
   const cells = [...st.things.map(x => ({ ...x, y: lost.has(x.n) ? '찾는 중' : WHEN[x.w], cls: lost.has(x.n) ? 'gone lost' : '', say: `${x.n}, ${WHEN[x.w]}` })), { plus: 1, say: '물건 더하기' }];
   $('th-b').innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="group" aria-label="내 물건 진열장">${cabinet(cells, w, h, { cols: c }).svg}</svg>`;
-  G.load().then(facts, () => { $('ai').innerHTML = '<p class="sub">지금은 자료를 불러오지 못했어요. 물건 챙기기는 그대로 쓸 수 있어요.</p>'; });
+  facts(); if (!G.data) G.load(facts).then(facts, facts);
 }
+/* 내 물건마다: AI가 가장 많이 꺼내 쓴다고 한 곳 */
 function facts() {
-  const d = G.data, a = d.all, mine = [...new Set(st.things.map(x => G.PAIR[x.k]).filter(g => d.groups[g]))];
-  $('ai').innerHTML = `<p>AI 답변 <b>${G.num(a.answers)}편</b> 가운데 들고 다니기 좋다고 한 답은 ${G.num(a.topics.carry)}편, 잃어버리는 일을 말한 답은 <b>${G.num(a.topics.lost)}편</b>뿐이었어요.</p>
-    <ul class="ais">${mine.map(g => { const x = d.groups[g]; return `<li>${thumb(ART[g] ? g : 'tag')}<span>${G.link(g, G.GROUP[g])} 답변 ${G.num(x.answers)}편</span><em class="${x.topics.lost ? '' : 'zero'}">분실 ${G.num(x.topics.lost)}편</em></li>`; }).join('')}</ul>
+  if (!G.data) { $('ai').innerHTML = G.note(); return; }
+  const l = st.things.map(x => ({ x, s: spots(G.tb, x.k)[0] })), on = l.filter(q => q.s?.n >= 5), off = l.filter(q => !measured(G.tb, q.x.k)).map(q => q.x.n);
+  $('ai').innerHTML = `${G.net.state === 'old' ? G.note() : ''}${on.length ? `<ul class="ais">${on.map(({ x, s }) => `<li>${thumb(x.k)}<span><b>${esc(x.n)}</b>${G.askLink(s.slug, `답변 ${G.num(s.of)}편 중 ${G.num(s.n)}편`)}</span><em>${PLACE[s.p][0]}</em></li>`).join('')}</ul>` : '<p class="sub">내 물건 가운데 답변에 꺼내 쓰는 곳이 나온 것이 아직 없어요.</p>'}
+    ${off.length ? `<p class="sub">${esc(off.join(', '))}: GenRank.com이 재지 않는 물건이에요.</p>` : ''}
     <p class="sub">출처 ${G.link('', 'GenRank.com')}, ${G.weeks()} 측정. 답변에 나온 낱말로 셌어요.</p>`;
 }
 export function init() {
   const tap = e => { const g = e.target.closest('.it'); if (g) 'plus' in g.dataset ? addSheet(false, render) : item(+g.dataset.id); };
   $('th-b').onclick = tap; $('th-b').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } };
   $('th-s').onclick = setting;
-  if (TRIAL) { for (const e of document.querySelectorAll('.finds,.asks')) { e.previousElementSibling.remove(); e.remove(); } }     // 시험판에는 물건별 페이지를 올리지 않는다
+  $('ai').onclick = e => { if (e.target.closest('[data-again]')) { G.net.state = 'wait'; G.load(facts).then(facts, facts); facts(); } };
+  if (TRIAL) { for (const e of document.querySelectorAll('.more')) e.remove(); }     // 시험판에는 물건별 페이지를 올리지 않는다
 }

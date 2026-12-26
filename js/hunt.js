@@ -4,9 +4,10 @@
    있었으면 그곳까지는 빠지고, 없었으면 그 뒤가 빠진다. lo~hi가 아직 남은 곳이다. */
 import { st, far } from './store.js';
 import { foundAt } from './trip.js';
+import { pull } from './use.js';
 
-export function make({ item, stops, line = [], seen = 0, trip = null, ex = false, plain = false }) {
-  const h = { item, stops: [...stops], line, trip, ex, plain, lo: 0, hi: stops.length, skip: [], gone: [], log: [], auto: 0 };
+export function make({ item, stops, line = [], seen = 0, trip = null, ex = false, plain = false, tb = {} }) {
+  const h = { item, tb, stops: [...stops], line, trip, ex, plain, lo: 0, hi: stops.length, skip: [], gone: [], log: [], auto: 0 };
   if (seen) {
     const n = stops.filter(s => s.t1 <= seen).length;
     if (n === stops.length && n) {               // 모든 곳을 나온 뒤에도 있었다면 돌아오는 길에서 없어졌다
@@ -19,10 +20,10 @@ export function make({ item, stops, line = [], seen = 0, trip = null, ex = false
   return h;
 }
 
-/* 있을 만한 정도: 오래 머문 곳, 탈것, 전에도 찾은 곳 */
+/* 있을 만한 정도: AI 답변에서 이 물건을 꺼내 쓴다고 한 곳(GenRank.com, 0~3), 오래 머문 곳, 탈것, 전에도 찾은 곳 */
 export function weight(h, s) {
   const f = foundAt(s.n, h.item.n);
-  return (s.way ? 1.2 : s.ride ? 1.6 : 1 + (h.plain ? 0 : Math.min(2, (s.t1 - s.t0) / 36e5))) + f.same * 2 + f.other;
+  return (s.way ? 1.2 : s.ride ? 1.6 : 1 + (h.plain ? 0 : Math.min(2, (s.t1 - s.t0) / 36e5))) + pull(h.tb, h.item.k, s.n) + f.same * 2 + f.other;
 }
 /* 아직 남은 곳을 있을 만한 순서로 */
 export const rest = h => h.stops.filter((s, i) => i >= h.lo && i < h.hi && !h.gone.includes(i)).sort((a, b) => weight(h, b) - weight(h, a));

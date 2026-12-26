@@ -4,7 +4,8 @@ import { st, save, $, esc, josa, timeSay, spanSay, durSay, farSay, TRIAL, mdSay,
 import * as T from './trip.js';
 import * as H from './hunt.js';
 import * as N from './route.js';
-import { gap } from './genrank.js';
+import * as G from './genrank.js';
+import { PLACE, placeOf, spots, use } from './use.js';
 import { moved } from './weather.js';
 import { thumb, guess } from './art.js';
 import { sheet, shut } from './sheet.js';
@@ -15,6 +16,8 @@ const RIDE = /버스|지하철|전철|택시|기차|차$/, QUICK = ['카페', '�
 let mode = 'home', h = null, P = null, map = null, layer = null, pic = null, note = '', done = null, me = null;
 
 /* ---------- 지도 */
+const lost = () => { $('map-n').innerHTML = '지도 그림을 받지 못했어요. 들른 곳과 길은 그대로 보여요. <button data-m="tiles">다시 받기</button>'; $('map-n').hidden = false; };
+let tiles = null, gone = false;
 const pin = (q, html, z = 0) => L.marker([q.la, q.ln], { icon: L.divIcon({ className: '', iconSize: [0, 0], html }), zIndexOffset: z, interactive: false, keyboard: false }).addTo(layer);
 const line = (p, color, weight, o) => p.length > 1 && L.polyline(p, { color, weight, lineCap: 'round', lineJoin: 'round', interactive: false, ...o }).addTo(layer);
 const tag = (q, cls = '', x = esc(q.n)) => pin(q, `<div class="tag ${cls}"><b>${x}</b></div>`, cls ? 0 : 400);
@@ -31,9 +34,9 @@ function build() {
   if (TRIAL) { example(); map.setMinZoom(13); map.setMaxBounds(L.latLngBounds(N.BOX).pad(1)); }
   else {
     let ok = 0, bad = 0;
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'paper', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a>' })
-      .on('tileload', () => { ok++; $('map-n').hidden = true; })
-      .on('tileerror', () => { if (++bad < 3 || ok) return; if (N.inBox([map.getCenter().lat, map.getCenter().lng])) example(); else $('map-n').hidden = false; }).addTo(map);
+    tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'paper', attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a>' })
+      .on('tileload', () => { ok++; if (gone || ok === 1) $('map-n').hidden = true; gone = false; })
+      .on('tileerror', () => { if (++bad < 3 || ok) return; if (N.inBox([map.getCenter().lat, map.getCenter().lng])) example(); else { gone = true; lost(); } }).addTo(map);
   }
   layer = L.layerGroup().addTo(map); map.setView([37.5595, 126.931], 14);
   /* 십자를 맞출 때는 지도를 콕 누르면 그 자리가 십자 밑으로 온다. 밀지 않아도 된다 */
@@ -57,7 +60,7 @@ function center(la, ln, z) { settle(); const s = map.getSize(); map.setView(map.
 
 /* ---------- 들른 곳 띠: 답할 때마다 찾을 곳이 줄어드는 것이 보인다 */
 function strip(i) {
-  return `<ol class="strip" style="--n:${h.stops.length}">${h.stops.map((s, x) => `<li class="${H.alive(h, x) ? 'on' : 'off'}${i === x + 1 ? ' ask' : ''}${!i && s === H.best(h) ? ' best' : ''}">${i === x + 1 || !i && s === H.best(h) ? `<i>${thumb(h.item.k)}</i>` : ''}<span>${esc(s.n)}</span></li>`).join('')}</ol>`;
+  return `<ol class="strip" style="--n:${h.stops.length}">${h.stops.map((s, x) => `<li class="${H.alive(h, x) ? 'on' : 'off'}${i === x + 1 ? ' ask' : ''}${!i && s === H.best(h) ? ' best' : ''}">${i === x + 1 || !i && s === H.best(h) ? `<i>${thumb(h.item.k)}</i>` : ''}<span>${esc(s.n)}</span>${(u => u ? `<small>${G.num(u.n)}편</small>` : '')(use(G.tb, h.item.k, placeOf(s.n)))}</li>`).join('')}</ol>`;
 }
 
 /* ---------- 화면마다 그리기 */
@@ -68,6 +71,8 @@ const report = () => {
   const l = h.stops.filter((s, i) => i >= h.lo && i < h.hi), a = l[0], z = l.at(-1), memo = st.things.find(x => x.n === h.item.n)?.memo;
   return [['물건', h.item.n], memo && ['특징', memo], !h.plain && a && ['때', `${mdSay(dayKey(a.t0))} ${spanSay(a.t0, z.t1)}`], l.length && ['들른 곳', l.map(s => s.n).join(', ')]].filter(Boolean);
 };
+/* 예시로 찾을 물건: AI 답변에 꺼내 쓰는 곳이 가장 많이 나오는 이어폰. 자료를 못 받으면 우산 */
+const sample = () => G.data ? { n: '이어폰', k: 'earbuds' } : { n: '우산', k: 'umbrella' };
 /* 찾을 만한 물건: 못 찾은 것, 들고 나간 것, 내 물건 */
 function wants() {
   const o = [], add = (i, trip, hot) => o.some(x => x.i.n === i.n) || o.push({ i, trip, hot });
@@ -78,31 +83,33 @@ function wants() {
 }
 const draw = {
   home() {
-    const t = st.trip.trail.length > 1 ? st.trip : null, w = wants(), hot = w.filter(x => x.hot), E = H.example();
+    const t = st.trip.trail.length > 1 ? st.trip : null, w = wants(), hot = w.filter(x => x.hot), E = H.example(), Q = sample(), b = E.stops.indexOf(H.best(H.make({ item: Q, ...E, tb: G.tb })));
     if (t) { const l = t.trail.map(p => [p[1], p[2]]); line(l, '#fff', 10); line(l, '#3f7f78', 6); H.stopsOf(t.trail).forEach(s => tag(s)); }
     else if (st.places.length) st.places.forEach(p => tag(p));
     else {                                              // 처음 쓰는 사람에게는 예시 하루로 어떻게 찾는지 보여 준다
-      const l = E.line.map(p => [p[1], p[2]]), k = E.line.findIndex(p => p[0] >= E.stops[2].t1), z = E.line.findIndex(p => p[0] >= E.stops[3].t1);
+      const l = E.line.map(p => [p[1], p[2]]), k = E.line.findIndex(p => p[0] >= E.stops[b - 1].t1), z = E.line.findIndex(p => p[0] >= E.stops[b].t1);
       line(l, '#fff', 9); line(l, '#9fb0a9', 4); line(l.slice(k, z + 1), '#d94c28', 6);
-      E.stops.forEach((s, i) => i === 3 ? drop(s, 'umbrella', s.n) : tag(s, 'off'));
+      E.stops.forEach((s, i) => i === b ? drop(s, Q.k, s.n) : tag(s, 'off'));
     }
     const ex = !t && !st.places.length;
     return {
       top: ex ? '예시: 신촌에서 보낸 하루' : t ? '오늘 지나온 길' : '물건을 찾은 곳', fit: ex ? E.stops.map(s => [s.la, s.ln]) : t ? t.trail.map(p => [p[1], p[2]]) : st.places.map(p => [p.la, p.ln]),
       html: `<h2>무엇을 찾나요?</h2>${hot.length ? `<p class="sub hot">${esc(hot.map(x => x.i.n).join(', '))} 찾는 중</p>` : ''}
         <div class="pick">${w.map((x, i) => `<button data-m="want" data-v="${i}"${x.hot ? ' class="hot"' : ''}>${thumb(x.i.k)}<span>${esc(x.i.n)}</span></button>`).join('')}<button data-m="other"><svg class="th" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 10V30M10 20H30"/></svg><span>다른 물건</span></button></div>
-        <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 물건이 지금 어디 있는지는 앱도 몰라요. 들른 곳마다 “나올 때 있었나요?”를 물어, 답할 때마다 찾을 곳을 줄여요.</p>
-        <div class="two">${bt('ex', '예시로 해 보기')}</div>${gap() ? `<p class="sub gr">${gap()}</p>` : ''}`
+        ${G.gap()}
+        <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
+        <div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`, ex)}</div>`
     };
   },
   pick() {
     P.list.forEach((q, i) => { L.circleMarker([q.la, q.ln], { radius: 6, color: '#0f4c4a', weight: 3, fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(layer); tag(q, 'up', `${i + 1}. ${esc(q.n)}`); });
     line(P.list.map(q => [q.la, q.ln]), '#d94c28', 4, { dashArray: '1 9' });
     const used = new Set(P.list.map(q => q.n)), sv = st.places.filter(p => !used.has(p.n)).slice(-6).reverse();
+    const hot = spots(G.tb, P.item.k).filter(x => x.n >= 5).slice(0, 5), names = [...new Set([...hot.map(x => PLACE[x.p][0]), ...QUICK])], cnt = Object.fromEntries(hot.map(x => [PLACE[x.p][0], x.n]));
     return {
       top: `${esc(P.item.n)} 찾기`, cross: 1, fixed: 1,
       html: `<h2>어디어디 들렀나요?</h2><p class="sub" id="mn" role="status">${note || (P.list.length ? `${P.list.length}곳 넣었어요. 다음 곳도 지도에서 눌러 맞추세요.` : `${P.item.seen ? `${timeSay(P.item.seen)}에 확인했으니, 그 뒤에 들른 곳만요. ` : ''}지도에서 들른 곳을 눌러 십자를 맞추고, 이름을 고르세요. 들른 순서대로요.`)}</p>
-        <div class="chips scroll">${sv.map(p => `<button class="sv" data-m="saved" data-v="${esc(p.n)}">${esc(p.n)}</button>`).join('')}${QUICK.filter(n => !sv.some(p => p.n === n)).map(n => `<button data-m="put" data-v="${n}">${n}</button>`).join('')}</div>
+        <div class="chips scroll">${sv.map(p => `<button class="sv" data-m="saved" data-v="${esc(p.n)}">${esc(p.n)}</button>`).join('')}${names.filter(n => !sv.some(p => p.n === n)).map(n => `<button data-m="put" data-v="${n}">${n}${cnt[n] ? `<small>${cnt[n]}편</small>` : ''}</button>`).join('')}</div>${hot.length ? `<p class="sub small">${G.cite(P.item.k, hot[0].p)}</p>` : ''}
         <div class="new"><input type="text" id="pn" maxlength="12" placeholder="다른 이름 쓰기" aria-label="들른 곳 이름" autocomplete="off" enterkeyhint="done">${bt('named', '넣기')}</div>
         <div class="two">${P.list.length ? bt('pop', '하나 빼기') : bt('ex', '예시로 해 보기')}<button class="b on" data-m="ready"${P.list.length ? '' : ' disabled'}>다 넣었어요</button></div>${P.trip?.ph === 'done' ? `<div class="lks">${lk('already', '벌써 찾았어요')}</div>` : ''}`
     };
@@ -117,15 +124,15 @@ const draw = {
       const s = h.stops[i - 1], w = !s.ride ? `${s.n}에서 나올 때` : s.stay === undefined ? '차에서 내릴 때' : `${s.n}에서 내릴 때`;
       return { top, count, fit: where, html: `${strip(i)}<h2>${esc(w)}, ${josa(it, '이', '가')} 있었나요?</h2>
         <p class="sub">${h.auto && !h.log.length ? `${timeSay(h.seen)}에 다 있다고 확인해서 앞의 ${h.auto}곳은 뺐어요.` : h.plain ? '기억나는 만큼만 답하세요.' : `${timeSay(s.t1)}쯤이에요. 기억나는 만큼만 답하세요.`}</p>
-        <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>` };
+        <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>${G.basis(h.item.k, h.stops)}` };
     }
     if (!B) return { top, count, fit: h.stops.map(s => [s.la, s.ln]), html: `${strip(0)}<h2>들른 곳에는 없었어요</h2><p class="sub">누가 주워서 맡겼을 수 있어요. 주운 물건에도 없으면 분실 신고를 해 두세요.</p>
       <div class="two">${police()}<a class="b on" href="${REPORT}" target="_blank" rel="noopener" data-rep>분실 신고</a></div><div class="lks">${lk('copy', '적을 것 복사')}${un}${lk('restart', '처음부터 다시')}</div><p class="sub" id="cp" role="status">신고는 경찰민원24에서 로그인하고 해요.</p>
       <h3 class="rh">신고할 때 적을 것</h3><dl class="rep">${report().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` };
-    const f = H.rest(h).slice(1), g = T.foundAt(B.n, h.item.n), why = g.same ? `전에도 여기서 ${josa(it, '을', '를')} ${g.same}번 찾았어요.` : g.other ? '전에 다른 물건을 여기서 찾은 적이 있어요.' : n === 1 ? '남은 곳이 여기뿐이에요.' : '';
+    const f = H.rest(h).slice(1), g = T.foundAt(B.n, h.item.n), why = g.same ? `전에도 여기서 ${josa(it, '을', '를')} ${g.same}번 찾았어요.` : g.other ? '전에 다른 물건을 여기서 찾은 적이 있어요.' : n === 1 ? '남은 곳이 여기뿐이에요.' : '', u = use(G.tb, h.item.k, placeOf(B.n));
     return {
       top, count, fit: where, html: `${strip(0)}<h2>${esc(B.n)}부터 찾아보세요</h2><p class="sub">${h.plain || B.way ? '' : `${spanSay(B.t0, B.t1)}, ${durSay(B.t1 - B.t0)}${B.ride ? ' 동안 탐' : ' 머묾'}. `}${why}${f.length ? ` 다음은 ${esc(f.map(s => s.n).join(', '))}.` : ''}${B.ride ? ' 내린 뒤라면 유실물센터에 먼저 물어보세요.' : ''}</p>
-        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>`
+        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>${u ? `<p class="sub gr">${G.cite(h.item.k, placeOf(B.n))}</p>` : G.basis(h.item.k, h.stops)}`
     };
   },
   nav() {
@@ -150,7 +157,7 @@ const draw = {
 const dot = p => pin({ la: p[0], ln: p[1] }, '<div class="me"></div>', 800);
 
 /* 자료가 늦게 오면 첫 화면만 다시 그린다 */
-export const refresh = () => mode === 'home' && render(false, true);
+export const refresh = () => { if (h && !Object.keys(h.tb).length) h.tb = G.tb; if (['home', 'pick', 'hunt'].includes(mode)) render(false, true); };
 export function render(refit = true, keep = false) {
   if (app.tab !== 'map') return; if (!map) build(); layer.clearLayers();
   const o = draw[mode](), s = $('map-s'), y = $('map-b').scrollTop; if (me && mode !== 'nav') dot(me);
@@ -165,7 +172,7 @@ export function render(refit = true, keep = false) {
 export function hunt(item, trip = null) {
   N.stop(); trip ??= T.lostNow().find(l => l.item.n === item.n)?.trip || (st.trip.ph !== 'out' && T.taken(st.trip).some(i => i.n === item.n) ? st.trip : null);
   const tr = trip?.trail || [], stops = tr.length > 1 ? H.stopsOf(tr) : [];
-  if (stops.length) { h = H.make({ item, stops, line: tr, seen: item.seen, trip }); mode = 'hunt'; } else if (trip?.stops?.length) { h = H.make({ item, trip, ...H.fromPicks(trip.stops) }); mode = 'hunt'; } else pick(item, trip);
+  if (stops.length) { h = H.make({ tb: G.tb, item, stops, line: tr, seen: item.seen, trip }); mode = 'hunt'; } else if (trip?.stops?.length) { h = H.make({ tb: G.tb, item, trip, ...H.fromPicks(trip.stops) }); mode = 'hunt'; } else pick(item, trip);
   app.tab === 'map' ? show() : app.show('map');
 }
 function pick(item, trip, list = []) { P = { item, trip, list: [...list] }; mode = 'pick'; h = null; }
@@ -185,7 +192,7 @@ function locate() {
   if (!navigator.geolocation) return tell('이 화면에서는 위치를 쓸 수 없어요. 지도를 손으로 움직이세요.');
   navigator.geolocation.getCurrentPosition(p => { me = [p.coords.latitude, p.coords.longitude]; moved(...me); if (app.tab !== 'map') return; if (mode !== 'nav') render(false, true); center(...me, Math.max(15.5, map.getZoom())); }, () => tell('위치를 쓸 수 없어요. 지도를 손으로 움직이세요.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 3e4 });
 }
-const tell = x => { const e = $('map-n'); e.textContent = x; e.hidden = false; setTimeout(() => { e.hidden = true; e.textContent = '지도 그림을 받지 못했어요. 들른 곳과 길은 그대로 보여요.'; }, 4000); };
+const tell = x => { const e = $('map-n'); e.textContent = x; e.hidden = false; setTimeout(() => { e.hidden = true; if (gone) lost(); }, 4000); };
 /* A*가 살펴본 길목을 잠깐 보여 준다 */
 function look(r) {
   if (calm) return; const g = L.layerGroup().addTo(map), k = Math.ceil(r.look.length / 700), l = r.look.filter((_, i) => i % k === 0), c = L.canvas({ pane: 'look' }); let i = 0;
@@ -195,11 +202,11 @@ function look(r) {
 const acts = {
   want: b => { const w = wants()[+b.dataset.v]; hunt(w.i, w.trip); },
   other: () => { sheet(`<h2>무엇을 찾나요?</h2><div class="new"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div><div class="two"><button class="b" data-a="x">닫기</button><button class="b on" data-a="ok">지도로 찾기</button></div>`, { ok: () => ok() }); const ok = () => { const n = $('nn').value.trim(); if (!n) return $('nn').focus(); shut(); hunt({ n, k: st.things.find(x => x.n === n)?.k || guess(n) }); }; $('nn').oninput = () => { $('pv').innerHTML = thumb(guess($('nn').value)); }; $('nn').onkeydown = e => { if (e.key === 'Enter') ok(); }; },
-  ex: () => { h = H.make({ item: P?.item && !P.trip ? P.item : { n: '우산', k: 'umbrella' }, ...H.example() }); h.home = H.example().home; P = null; mode = 'hunt'; render(); },
+  ex: () => { h = H.make({ tb: G.tb, item: P?.item && !P.trip ? P.item : sample(), ...H.example() }); h.home = H.example().home; P = null; mode = 'hunt'; render(); },
   put: b => put(b.dataset.v), saved: b => put(b.dataset.v, st.places.find(p => p.n === b.dataset.v)),
   named: () => { const n = $('pn').value.trim(); if (!n) { $('pn').focus(); $('mn').textContent = '이름을 먼저 쓰세요.'; return; } put(n); },
   pop: () => { P.list.pop(); render(false); },
-  ready: () => { if (P.trip) { P.trip.stops = P.list; save(); } h = H.make({ item: P.item, trip: P.trip, ...H.fromPicks(P.list) }); mode = 'hunt'; render(); },
+  ready: () => { if (P.trip) { P.trip.stops = P.list; save(); } h = H.make({ tb: G.tb, item: P.item, trip: P.trip, ...H.fromPicks(P.list) }); mode = 'hunt'; render(); },
   yes: () => { H.answer(h, 'yes'); render(); }, no: () => { H.answer(h, 'no'); render(); }, dunno: () => { H.answer(h, 'dunno'); render(); },
   undo: () => { H.undo(h); render(); }, gone: () => { H.notHere(h); render(); },
   name: () => {
@@ -222,12 +229,13 @@ const acts = {
   },
   next: () => { const l = T.lostNow()[0]; hunt(l.item, l.trip); },
   home: () => { home(); render(); }, today: () => { home(); app.show('today'); }, back: () => { home(); render(); },
+  tiles: () => { $('map-n').hidden = true; tiles?.redraw(); },
   me: locate, all: () => { const o = draw[mode](); layer.clearLayers(); render(false, true); if (mode === 'pick') return fit(P.list.map(q => [q.la, q.ln])); if (mode === 'nav') return navFit(); if (o.fit) fit(o.fit); },
   fold: () => { const e = $('map-s'); e.classList.toggle('low'); $('map-h').setAttribute('aria-expanded', !e.classList.contains('low')); setTimeout(pad, 260); }
 };
 function navFit() { const v = N.nav, l = [...(v.r?.line || []), [v.la, v.ln], ...(v.here ? [v.here] : [])]; fit(l); }
 export function init() {
-  $('map').onclick = e => { const b = e.target.closest('[data-m]'); if (b && !b.disabled) acts[b.dataset.m](b); };
+  $('map').onclick = e => { if (e.target.closest('[data-again]')) { G.net.state = 'wait'; G.load(refresh).then(refresh, refresh); return refresh(); } const b = e.target.closest('[data-m]'); if (b && !b.disabled) acts[b.dataset.m](b); };
   $('map').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pn') acts.named(); });
   N.listen(why => {
     if (mode !== 'nav' || app.tab !== 'map') return; render(false, why === 'move');

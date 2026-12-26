@@ -57,6 +57,11 @@ export function cond() {
   for (const k of ['rain', 'cold', 'dry', 'sun']) { o[k] = m[k] ?? !!o.auto[k]; if (m[k] != null) o[k + 'M'] = true; }
   return o;
 }
+/* 돌아오기 전에 비나 눈이 그치는 시각. 끝까지 오거나 안 오면 null */
+export function dryAt() {
+  if (!st.wx) return null; const l = until(st.wx), wet = l.map(x => x[1] >= LIMIT.rain || x[2] >= LIMIT.mm), z = wet.lastIndexOf(true);
+  return z >= 0 && z < l.length - 1 ? l[z + 1][0] : null;
+}
 export function flip(k) {
   const c = cond(); if (st.man?.d !== dayKey()) st.man = { d: dayKey() };
   const v = !c[k]; if (st.wx && v === c.auto[k]) delete st.man[k]; else st.man[k] = v;

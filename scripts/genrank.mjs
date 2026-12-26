@@ -131,7 +131,9 @@ async function main() {
   const owner = Object.fromEntries(Object.entries(plan.q).flatMap(([g, l]) => l.map(s => [s, g]))), c = count(files, s => owner[s]);
   const weeks = [...new Set(files.map(f => f.week_start))].sort();
   const out = { source: 'GenRank.com', updated: new Date().toISOString(), from: weeks[0], to: weeks.at(-1), weeks: weeks.length, complete: !note, categories: plan.cats, topics: Object.fromEntries(TOPICS.map(t => [t[0], t[1]])), places: Object.fromEntries(PLACES.map(p => [p[0], p[1]])), ...c };
-  await writeFile(OUT, JSON.stringify(out, null, 1));
+  /* 자료를 작게: 곳마다 [말한 답, 센 답, 그중 분실을 말한 답]. 한 번도 안 나온 곳은 뺀다. 질문에 이미 든 곳은 [0,0,0]으로 남긴다 */
+  for (const x of [out.all, ...Object.values(out.groups), ...Object.values(out.questions)]) x.places = Object.fromEntries(Object.entries(x.places).filter(([, p]) => p.n || p.of < x.answers).map(([id, p]) => [id, [p.n, p.of, p.lost]]));
+  await writeFile(OUT, JSON.stringify(out, null, 1).replace(/\[\s+(\d+),\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2, $3]'));
   const line = `답변 ${c.all.answers}편, ${out.from}~${out.to}`; console.log(line);
   for (const [id, label] of TOPICS) console.log(String(c.all.topics[id]).padStart(6), label);
   if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, `### ${line}\n\n| 내용 | 편수 |\n|---|---|\n${TOPICS.map(([id, l]) => `| ${l} | ${c.all.topics[id]} |`).join('\n')}\n\n${note}\n\n출처 GenRank.com\n`);

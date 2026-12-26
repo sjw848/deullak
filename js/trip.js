@@ -6,7 +6,7 @@
    done 끝. got인데 home이 아니고 found도 없으면 아직 못 찾은 물건
 
    외출마다 따로 쌓고, 찾음은 물건마다 적는다. */
-import { st, dayKey } from './store.js';
+import { st, dayKey, weekday } from './store.js';
 
 export const taken = t => t.items.filter(i => i.got);
 export const left = t => t.items.filter(i => i.got && !i.home);
@@ -38,11 +38,15 @@ export function sync(need, why) {
 }
 export function fresh() {
   if (st.trip?.ph === 'done') st.trips.push(st.trip);
-  st.trip = { id: Date.now(), date: dayKey(), ph: 'out', items: [], own: [], trail: [], tout: 0, tback: 0 };
+  st.trip = { id: Date.now(), date: dayKey(), ph: 'out', items: [], own: [], plan: lastPlan(dayKey()), trail: [], tout: 0, tback: 0 };
 }
+/* 오늘 가는 곳: 평일은 지난 평일, 주말은 지난 주말에 간 곳을 이어받는다. 처음에는 지하철 */
+const rest = d => [0, 6].includes(weekday(d));
+export const lastPlan = d => [...(records().filter(t => t.plan && rest(t.date) === rest(d)).at(-1)?.plan || ['subway'])];
+export function go(p) { const t = st.trip, on = !t.plan.includes(p); t.plan = on ? [...t.plan, p] : t.plan.filter(x => x !== p); return on; }
 /* 날이 바뀌면 새로 시작한다. 밖에 있거나 확인 중이면 그대로 둔다 */
 export function roll() {
-  const t = st.trip;
+  const t = st.trip; if (t) t.plan ??= lastPlan(t.date);
   if (t && (t.date === dayKey() || t.ph === 'away' || t.ph === 'back')) return false;
   fresh(); return true;
 }

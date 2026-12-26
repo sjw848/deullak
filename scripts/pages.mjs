@@ -1,8 +1,8 @@
-/* 물건마다 따로 있는 "찾는 법" 페이지(find/)와, AI에게 물은 질문마다 세어 본 페이지(ask/)를 만든다: node scripts/pages.mjs https://아이디.github.io/저장소/
+/* 물건마다 "찾는 법" 페이지(find/), 가는 곳마다 두고 오기 쉬운 물건 페이지(place/), AI에게 물은 질문마다 세어 본 페이지(ask/)를 만든다: node scripts/pages.mjs https://아이디.github.io/저장소/
    GenRank 숫자가 새로 오면 다시 돌린다. */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 globalThis.document = { getElementById: () => null };
-const { ART, thumb, guess } = await import('../js/art.js'), { josa } = await import('../js/store.js');
+const { ART, thumb, guess } = await import('../js/art.js'), { josa } = await import('../js/store.js'), U = await import('../js/use.js');
 const BASE = (process.argv[2] || process.env.SITE || '').replace(/\/?$/, '/'), abs = p => BASE === '/' ? '' : BASE + p, d = JSON.parse(readFileSync('data/genrank.json', 'utf8'));
 const dot = s => `${+s.slice(5, 7)}.${+s.slice(8)}`, wk = `${dot(d.from)}~${dot(d.to)} 주`, G = 'https://www.genrank.com/ko-kr/';
 const NAME = { battery: '충전기·보조배터리', earbuds: '이어폰·헤드폰', phone: '휴대폰 액세서리', lipbalm: '립 메이크업', cream: '선크림', glasses: '안경·선글라스', book: '전자책 리더기', wallet: '가방·지갑', hat: '패션 잡화' };
@@ -24,12 +24,19 @@ const L = [
   ['cream', 'cream', '덧바르고 나서 세면대나 돗자리 위에 두고 오기 쉽습니다.', ['세면대 옆', '돗자리와 벤치 위', '가방 옆 주머니']],
   ['keys', '', '문을 연 뒤 다른 물건과 함께 내려놓으면 잊기 쉽습니다.', ['현관문 손잡이와 잠금장치', '신발장 위', '장 본 봉투 안']]
 ];
-const n0 = n => n.toLocaleString('ko'), cat = g => `${G}c/${d.categories[g]}`;
+const n0 = n => n.toLocaleString('ko'), tb = U.table(d), src = (slug, x) => `<a href="${G}q/${slug}">${x}</a>`, cat = g => `${G}c/${d.categories[g]}`;
 const nm = k => k === 'glasses' ? '안경' : k === 'book' ? '전자책 리더기' : ART[k].n, esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 /* 질문이 말하는 물건과 부르는 이름. 짝이 없으면(벨트, 넥타이, 잡화 전체) 비운다 */
 const KIND = { hat: t => /장갑/.test(t) ? 'gloves' : /머플러|스카프|목도리/.test(t) ? 'scarf' : /모자|볼캡|비니/.test(t) ? 'hat' : '', wallet: t => /지갑/.test(t) ? 'wallet' : 'bag' };
 const kind = q => KIND[q.group] ? KIND[q.group](q.text) : q.group;
 const call = (q, k) => ({ glasses: /선글라스/.test(q.text) && '선글라스', earbuds: /헤드폰/.test(q.text) && '헤드폰', battery: !/배터리/.test(q.text) && '충전기', lipbalm: !/립밤/.test(q.text) && '립 제품', scarf: /스카프/.test(q.text) && '스카프' })[k] || nm(k);
+/* 이 물건을 어디서 꺼내 쓴다고 했나 */
+const where = k => { const l = U.spots(tb, k).filter(a => a.n >= 5).slice(0, 5); return l.length ? `<h2>AI가 꺼내 쓴다고 한 곳</h2>
+<p>꺼내 쓴 곳에 두고 오기 쉽습니다. AI의 ${U.CALL[k === 'card' ? 'wallet' : k]} 답변에 어디가 나오는지 세었습니다.</p>
+<ul class="bars">${l.map((a, i) => `<li class="${i ? '' : 'hot'}"><span><a href="../../place/${a.p}/">${U.PLACE[a.p][0]}</a></span><i><u style="width:${(a.n / a.of / (l[0].n / l[0].of) * 100).toFixed(1)}%"></u></i><b>${n0(a.n)}편</b></li>`).join('')}</ul>
+<p class="sub">답변 ${n0(l[0].of)}편 중. 출처 ${src(l[0].slug, 'GenRank.com')}, ${wk} 측정.</p>
+` : ''; };
+const nm2 = k => k === 'glasses' ? '선글라스' : nm(k);
 for (const [k, g, why, spots] of L) {
   const mine = Object.entries(d.questions).filter(([, q]) => kind(q) === k), n = nm(k), x = d.groups[g], title = `${josa(n, '을', '를')} 잃어버렸을 때 찾는 법 | 들락날락`, desc = `${josa(n, '을', '를')} 어디에 뒀는지 모를 때, 다닌 곳을 되짚어 찾을 곳을 줄이는 방법과 먼저 볼 자리 세 곳.`;
   mkdirSync(`find/${k}`, { recursive: true });
@@ -54,7 +61,7 @@ ${BASE === '/' ? '' : `<link rel="canonical" href="${abs(`find/${k}/`)}">\n`}<li
 <h2>다닌 곳을 되짚는 순서</h2>
 <ol><li>오늘 들른 곳을 순서대로 떠올립니다.</li><li>가운데쯤 되는 곳에서 나올 때 ${josa(n, '이', '가')} 있었는지 생각합니다.</li><li>있었으면 그 앞은 빼고, 없었으면 그 뒤를 뺍니다.</li><li>한 곳이 남을 때까지 되풀이하고, 거기부터 찾아봅니다.</li></ol>
 <a class="b on" href="../../#find-${k}">지도에서 ${n} 찾기</a>
-<h2>먼저 볼 자리</h2>
+${where(k)}<h2>먼저 볼 자리</h2>
 <ul class="tips">${spots.map(s => `<li>${s}</li>`).join('')}</ul>
 <h2>그래도 없으면</h2>
 <p>누가 주워서 맡겼을 수 있습니다. <a href="https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201">경찰민원24에서 주운 물건 검색</a>을 해 보고, 거기에도 없으면 <a href="https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-001">분실물 신고</a>를 해 두세요. 버스나 지하철이라면 그 회사의 유실물센터에 물어보세요.</p>
@@ -65,6 +72,43 @@ ${x ? `${mine.length ? '<h2>AI에게 물은 질문</h2>' : ''}
 <p class="sub">출처 <a href="${G}c/${d.categories[g]}">GenRank.com</a>, ${wk} 측정. 답변에 나온 낱말로 셌습니다.</p>` : ''}
 <h2>다른 물건</h2>
 <p class="finds">${L.filter(o => o[0] !== k).map(o => `<a href="../${o[0]}/">${nm(o[0])}</a>`).join(' ')}</p>
+</main>
+</body>
+</html>
+`);
+}
+/* ---------- 가는 곳마다 한 쪽 */
+const P = Object.entries(U.PLACE).map(([p, [name, off]]) => ({ p, name, off, l: Object.keys(tb).map(k => ({ k, u: U.use(tb, k, p) })).filter(x => x.u?.n >= 5).sort((a, b) => b.u.n / b.u.of - a.u.n / a.u.of) })).filter(x => x.l.length);
+const pct = u => Math.round(u.n / u.of * 100);
+for (const { p, name, off, l } of P) {
+  const a = l[0], b = l[1], t = nm2(a.k), title = `${name}에서 두고 오기 쉬운 물건, ${t} | 들락날락`, desc = `AI의 ${U.CALL[a.k]} 답변 ${n0(a.u.of)}편 중 ${n0(a.u.n)}편이 ${name} 이야기를 했습니다. ${name}에서 ${off} 확인할 물건을 숫자로 골랐습니다.`;
+  mkdirSync(`place/${p}`, { recursive: true });
+  writeFileSync(`place/${p}/index.html`, `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:type" content="article"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${abs('og.png') || '../../og.png'}">
+${BASE === '/' ? '' : `<link rel="canonical" href="${abs(`place/${p}/`)}">\n`}<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../css/app.css"><link rel="stylesheet" href="../../css/find.css">
+</head>
+<body>
+<main class="f">
+<a href="../../">들락날락</a>
+<div class="big">${thumb(a.k)}</div>
+<h1>${name}에서 ${off}, ${josa(t, '을', '를')} 확인하세요</h1>
+<p>AI에게 ${josa(U.CALL[a.k], '을', '를')} 추천받은 답변 ${n0(a.u.of)}편 중 <b>${n0(a.u.n)}편(${pct(a.u)}%)</b>이 ${name} 이야기를 했습니다. 꺼내 쓴 물건은 그 자리에 두고 오기 쉽습니다.</p>
+<h2>${name}에서 많이 꺼내는 물건</h2>
+<ul class="bars">${l.map((x, i) => `<li class="${i ? '' : 'hot'}"><span>${src(x.u.slug, U.CALL[x.k])}</span><i><u style="width:${(x.u.n / x.u.of / (a.u.n / a.u.of) * 100).toFixed(1)}%"></u></i><b>${pct(x.u)}%</b></li>`).join('')}</ul>
+<p class="sub">물건 이름을 누르면 가장 많이 나온 질문의 원본이 열립니다. 출처 <a href="${G}">GenRank.com</a>, ${wk} 측정. 질문에 이미 ${josa(name, '이', '가')} 들어 있으면 세지 않았습니다.</p>
+<a class="b on" href="../../#go-${p}">오늘 ${name}에 간다면 앱에서 켜기</a>
+<h2>벌써 두고 왔다면</h2>
+<p>${l.slice(0, 3).filter(x => L.some(o => o[0] === x.k)).map(x => `<a href="../../find/${x.k}/">${nm2(x.k)} 찾는 법</a>`).join(', ')}을 보세요. 다닌 곳을 되짚어 찾을 곳을 줄입니다.</p>
+<h2>다른 곳</h2>
+<p class="finds">${P.filter(o => o.p !== p).map(o => `<a href="../${o.p}/">${o.name}</a>`).join(' ')}</p>
 </main>
 </body>
 </html>
@@ -112,9 +156,11 @@ const put = (h, k, x) => { const r = new RegExp(`<!--${k}-->[\\s\\S]*?<!--/${k}-
 let home = readFileSync('index.html', 'utf8');
 home = put(home, 'finds', L.map(o => `<a href="find/${o[0]}/">${nm(o[0])}</a>`).join(' '));
 home = put(home, 'asks', Q.map(([s, q]) => `<li><a href="ask/${s}/">${esc(q.text)}</a></li>`).join(''));
-home = put(home, 'facts', `<p>AI 답변 <b>${n0(a.answers)}편</b> 가운데 들고 다니기 좋다고 한 답은 ${n0(a.topics.carry)}편, 잃어버리는 일을 말한 답은 <b>${n0(a.topics.lost)}편</b>뿐이었어요.</p><ul class="plain">${Object.entries(d.groups).map(([g, x]) => `<li><a href="${cat(g)}">${NAME[g]}</a> 답변 ${n0(x.answers)}편, 분실 ${n0(x.topics.lost)}편</li>`).join('')}</ul><p class="sub">출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>`);
-home = put(home, 'gap', `<p class="sub gr">AI에게 물건을 추천받은 답변 ${n0(a.answers)}편 중, 잃어버렸을 때 찾는 법을 말한 답은 <b>${n0(a.topics.find)}편</b>이에요. 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
+home = put(home, 'places', P.map(o => `<a href="place/${o.p}/">${o.name}</a>`).join(' '));
+home = put(home, 'facts', `<ul class="plain">${Object.keys(tb).map(k => ({ k, s: U.spots(tb, k)[0] })).filter(x => x.s?.n >= U.MIN).map(({ k, s }) => `<li>${src(s.slug, U.CALL[k])} 답변 ${n0(s.of)}편 중 ${n0(s.n)}편이 ‘${U.PLACE[s.p][0]}’</li>`).join('')}</ul><p class="sub">출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>`);
+home = put(home, 'gap', `<p class="sub">밖에서 쓰라고 한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버렸을 때 찾는 법을 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요. 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
+{ const s = U.use(tb, 'earbuds', 'subway'); if (s) home = put(home, 'tip', `<p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 ${n0(s.of)}편 중 <b>${n0(s.n)}편</b>이 ‘지하철’ 이야기를 했어요. 출처 ${src(s.slug, 'GenRank.com')}, ${wk}</p>`); }
 home = home.replace(/(property="og:image" content=")[^"]*/, `$1${abs('og.png') || 'og.png'}`);
 writeFileSync('index.html', home);
-if (BASE !== '/') writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...L.map(o => `find/${o[0]}/`), ...Q.map(([s]) => `ask/${s}/`)].map(p => `<url><loc>${BASE + p}</loc><lastmod>${d.updated.slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-console.log(`물건 ${L.length}쪽, 질문 ${Q.length}쪽 만듦`);
+if (BASE !== '/') writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...L.map(o => `find/${o[0]}/`), ...P.map(o => `place/${o.p}/`), ...Q.map(([s]) => `ask/${s}/`)].map(p => `<url><loc>${BASE + p}</loc><lastmod>${d.updated.slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+console.log(`물건 ${L.length}쪽, 곳 ${P.length}쪽, 질문 ${Q.length}쪽 만듦`);
