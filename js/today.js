@@ -68,7 +68,7 @@ function tip() {
   const t = st.trip, e = $('tip'), out = t.ph === 'out', left = $('go')?.scrollLeft || 0, W3 = G.watch(); offer = out ? G.pick(peek) : null;
   if (offer && PLACE[peek] && offer.p !== peek && W3.some(w => w.p === peek)) offer = null;      // 방금 누른 곳의 답을 먼저 보여 준다
   e.hidden = !out && !(t.ph === 'away' && W3.length); if (e.hidden) return;
-  const chips = out ? `<div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div>` : '';
+  const chips = out ? `<div class="gorow"><div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div><button data-more aria-label="가는 곳 더 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>` : '';
   let x;
   if (!G.data) x = G.note();
   else if (offer) {
@@ -80,8 +80,12 @@ function tip() {
   } else x = `<p class="stat"><span>${t.plan.length ? `${t.plan.map(p => PLACE[p][0]).join(', ')}에서 꺼낸다고 한 답이 열 편을 넘는 물건이 지금 진열장에는 없어요.` : '가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 드려요.'}</span></p>`;
   const dry = out ? W.dryAt() : null, um = dry != null && t.items.some(i => i.k === 'umbrella' && !i.miss);
   e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 우산은 그 뒤에 두고 오기 쉬워요.</p>` : '');
-  if (out) $('go').scrollLeft = left;
+  if (out) { $('go').scrollLeft = left; $('go').onscroll = goEnd; goEnd(); }
 }
+/* 가는 곳은 한 줄에 다 안 들어간다. 옆으로 미는 줄인 줄 모르거나 마우스를 쓰면 뒤의 곳을 못 누르니 단추를 둔다. 끝에서는 처음으로 */
+const atEnd = g => g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+function goEnd() { const g = $('go'); if (!g?.clientWidth) return; const end = atEnd(g), b = g.nextElementSibling; b.classList.toggle('end', end); b.setAttribute('aria-label', end ? '가는 곳 처음으로' : '가는 곳 더 보기'); }
+function goMore() { const g = $('go'); g.scrollTo({ left: atEnd(g) ? 0 : g.scrollLeft + g.clientWidth - 90, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
 function live() {
   const t = st.trip, e = $('live'), n = t.trail.length; e.hidden = t.ph !== 'away'; if (e.hidden) return;
   const row = (on, x, a) => `<i class="${on ? '' : 'no'}"></i><span>${x}</span>${a ? `<b>${a}</b>` : ''}`;
@@ -149,7 +153,7 @@ const acts = {
   none: () => { T.finish(st.trip); save(); render(); huntLost(st.trip); },
   map: () => huntLost(st.trip),
   again: () => { T.fresh(); save(); render(); },
-  remind: () => remindSheet(),
+  remind: () => remindSheet(added => { if (!added) return; render(); toast('알림은 ‘내 물건’의 설정에서 다시 넣을 수 있어요.'); }),
   undo: () => { const t = st.trip; ({ away: T.unleave, back: T.unarrive, done: T.unfinish })[t.ph]?.(t); save(); track(); render(); }
 };
 export function init() {
@@ -180,6 +184,7 @@ export function init() {
   };
   $('tip').onclick = e => {
     if (e.target.closest('[data-again]')) { G.net.state = 'wait'; G.load(render).then(render, render); return render(); }
+    if (e.target.closest('[data-more]')) return goMore();
     const p = e.target.closest('[data-p]')?.dataset.p;
     if (p) { peek = T.go(p) ? p : ''; save(); render(); return $('go').querySelector(`[data-p="${p}"]`)?.focus({ preventScroll: true }); }
     const a = e.target.closest('[data-t]')?.dataset.t, o = offer; if (!a || !o) return;
