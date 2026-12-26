@@ -31,10 +31,11 @@ export const TOPICS = [
   ['late', '오래 나가 있는 날을 말한 답', /하루\s?종일|장시간|온종일|출퇴근/],
 ];
 
-// 물건을 꺼내 쓰는 곳. 답변 한 편에 그 곳 이야기가 있는지 센다. 카페인, 버스트처럼 다른 말은 뺀다.
+// 물건을 꺼내 쓰는 곳. 답변 한 편에 그 곳 이야기가 있는지 센다. 카페인, 캔버스처럼 다른 말은 뺀다.
+// 질문에 이미 그 곳이 들어 있으면("운전할 때 쓰는 선글라스") AI가 스스로 꺼낸 말이 아니므로 그 곳은 세지 않는다.
 export const PLACES = [
   ['subway', '지하철', /지하철|전철/],
-  ['bus', '버스', /버스(?!트|킹|터)/],
+  ['bus', '버스', /(?<!캔)버스(?!트|킹|터)/],
   ['train', '기차', /기차|KTX|열차/i],
   ['plane', '비행기', /비행기|기내|공항/],
   ['car', '차', /운전|차\s?안|차량|자동차/],
@@ -50,6 +51,8 @@ export const PLACES = [
   ['desk', '책상', /책상|데스크/],
   ['bed', '침대', /침대|취침|잠들기|누워서/],
 ];
+
+const HOME = ['desk', 'bed'];        // 집에서도 쓰는 자리. 밖에서 꺼내는 곳을 셀 때는 뺀다
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let used = 0, last = 0;
@@ -77,7 +80,7 @@ async function get(path, params = {}) {
 const read = f => readFile(f, 'utf8').then(JSON.parse).catch(() => null);
 
 export function count(files, groupOf) {
-  const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])), places: Object.fromEntries(PLACES.map(p => [p[0], 0])) });
+  const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])), places: Object.fromEntries(PLACES.map(p => [p[0], { n: 0, of: 0, lost: 0 }])), outside: { n: 0, lost: 0, find: 0 } });
   const all = blank(), groups = {}, qs = {};
   for (const f of files) {
     const q = f.question, g = groupOf(q.slug); if (!g) continue;
@@ -88,7 +91,13 @@ export function count(files, groupOf) {
       for (const [id, , re] of TOPICS) if (re.test(t)) {
         all.topics[id]++; groups[g].topics[id]++; qs[q.slug].topics[id]++;
       }
-      for (const [id, , re] of PLACES) if (re.test(t)) { all.places[id]++; groups[g].places[id]++; qs[q.slug].places[id]++; }
+      const has = Object.fromEntries(TOPICS.map(([id, , re]) => [id, re.test(t)])), to = [all, groups[g], qs[q.slug]]; let out = false;
+      for (const [id, , re] of PLACES) {
+        if (re.test(q.text)) continue;                                     // 물어본 말에 답한 것은 뺀다
+        const on = re.test(t); if (on && !HOME.includes(id)) out = true;
+        for (const x of to) { x.places[id].of++; if (on) { x.places[id].n++; if (has.lost) x.places[id].lost++; } }
+      }
+      if (out) for (const x of to) { x.outside.n++; if (has.lost) x.outside.lost++; if (has.find) x.outside.find++; }
     }
   }
   return { all, groups, questions: qs };
