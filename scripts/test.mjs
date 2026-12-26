@@ -26,6 +26,20 @@ ok('위치 기록에서 들른 곳과 탈것을 가려낸다', () => {
   const s = H.stopsOf(tr); assert.equal(s.filter(x => x.stay).length, 2); assert.ok(s.some(x => x.ride)); st.places.push({ n: '도서관', la: 37.56, ln: 126.93 }); assert.equal(H.stopsOf(tr).find(x => x.stay).n, '도서관');
 });
 ok('30일 지난 위치는 지운다', () => { st.trips.push({ tout: Date.now() - 31 * 864e5, trail: [[1, 2, 3, 4]], items: [] }); S.save(); S.load(); assert.equal(st.trips[0].trail.length, 0); clear(); });
+/* ---------- 지도 없이 곳 이름만 골라 찾기 */
+ok('오늘 가는 곳은 그대로 들른 곳 목록이 된다. 지하철과 버스는 탈것이다', () => {
+  assert.deepEqual(H.picksOf(['subway', 'cafe', '없는곳']), [{ n: '지하철', ride: 1, stay: 0 }, { n: '카페', stay: 1 }]);
+});
+ok('자리를 안 찍은 곳도 묻고 좁힐 수 있다. 지도 선에는 자리가 있는 곳만 들어간다', () => {
+  const f = H.fromPicks([H.pick('지하철'), { n: '카페', la: 37.5, ln: 127, stay: 1 }, H.pick('학교')]);
+  assert.equal(f.line.length, 1); assert.deepEqual(f.line[0].slice(1), [37.5, 127]);
+  const h = H.make({ item: { n: '우산' }, ...f }), i = H.ask(h); assert.ok(i > 0); H.answer(h, 'no'); assert.equal(H.rest(h).length, i);
+});
+ok('자리를 모르는 곳에서 찾으면 기록에는 남기고, 지도에 둘 저장한 곳에는 넣지 않는다', () => {
+  T.leave(st.trip, true); T.arrive(st.trip); T.finish(st.trip); const before = st.places.length;
+  T.found(st.trip, it('우산'), H.pick('카페'));
+  assert.equal(it('우산').found.n, '카페'); assert.equal(st.places.length, before); assert.deepEqual(T.foundAt('카페', '우산'), { same: 1, other: 0 });
+});
 const { cabinet } = await import('../js/shelf.js');
 ok('낮은 화면에서도 이름표가 잘리지 않게 좁은 칸은 두 줄로 놓는다', () => {
   const cells = [['지갑', 'wallet', '매일'], ['장갑', 'gloves', '체감 1°'], ['보조배터리', 'battery', '비행기 확인'], ['이어폰', 'earbuds', '지하철 확인']].map(([n, k, y], id) => ({ id: id + 1, n, k, y })).concat({ plus: true, say: '더하기' });
@@ -61,7 +75,10 @@ ok('찾기 지도는 AI 답변에 많이 나온 곳을 먼저 보여 준다', ()
   AbortSignal.timeout ??= () => undefined; const at = async (f, state) => { G.net.state = 'wait'; globalThis.fetch = f; await G.load().catch(() => {}); assert.equal(G.net.state, state); };
   await at(no, 'bad'); assert.match(G.note(), /받지 못했어요.*다시 받기/); await at(async () => ({ ok: true, json: async () => ({}) }), 'bad');
   await at(async () => ({ ok: true, json: async () => good }), 'ok'); assert.equal(G.note(), ''); await at(no, 'old'); assert.match(G.note(), /지난번 자료\(11\.1~12\.20 주\)/);
-  ok('자료를 못 받거나 비어 있으면 알리고, 받아 둔 자료가 있으면 그것으로 보여 준다', () => {}); }
+  ok('자료를 못 받거나 비어 있으면 알리고, 받아 둔 자료가 있으면 그것으로 보여 준다', () => {});
+  ok('직접 고른 곳에는 시각이 없으니, 머문 시간으로 순서를 정했다고 말하지 않는다', () => {
+    for (const k of ['gloves', 'umbrella']) { assert.doesNotMatch(G.basis(k, [{ n: '없는곳' }], true), /머문 시간/); assert.match(G.basis(k, [{ n: '없는곳' }], false), /머문 시간/); }
+  }); }
 const { readFileSync } = await import('node:fs'); globalThis.fetch = async u => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL('../' + u, import.meta.url))) });
 const R = await import('../js/region.js'); await R.load();
 ok('위치로 지역을 알아내고 이름으로 찾는다', () => { for (const [n, la, ln] of [['전주', 35.8242, 127.148], ['완주', 35.9047, 127.1622], ['부산', 35.1151, 129.0415], ['경기 광주', 37.4294, 127.2551], ['제주', 33.5104, 126.4914], ['', 35.68, 139.76]]) assert.equal(R.nameAt(la, ln), n); for (const g of R.find('경')) assert.equal(R.nameAt(g.la, g.ln), g.n); const j = R.find('제주')[0]; assert.ok(j.la > 33.45, '제주는 한라산이 아니라 시내'); assert.equal(R.find('전주시')[0].n, '전주'); assert.equal(R.find('고성').length, 2); assert.equal(R.find('없는곳').length, 0); });

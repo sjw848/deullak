@@ -72,5 +72,5 @@ export function found(trip, item, place) {
   const at = place ? { n: place.n, la: place.la, ln: place.ln, t: Date.now() } : { n: '', t: Date.now() };
   if (trip) { const i = trip.items.find(x => x.n === item.n && isLost(x)); if (i) i.found = at; }
   else st.finds.push({ d: dayKey(), t: item.n, k: item.k, n: at.n, la: at.la, ln: at.ln });
-  if (place && !place.way && !place.ride && !st.places.some(p => p.n === place.n)) st.places.push({ n: place.n, la: place.la, ln: place.ln });
+  if (place && place.la != null && !place.way && !place.ride && !st.places.some(p => p.n === place.n)) st.places.push({ n: place.n, la: place.la, ln: place.ln });
 }

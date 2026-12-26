@@ -83,14 +83,14 @@ label input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label.b:
 #map-v{position:absolute;inset:0;background:#e9ebe4;font:inherit;z-index:0}
 .leaflet-tile-pane .paper,.leaflet-overlay-pane img.paper{filter:saturate(.72) sepia(.12) brightness(1.02)}
 .leaflet-container .leaflet-control-attribution{font:12px/1.5 Pretendard,system-ui,sans-serif;background:rgb(255 255 255/.88)}.leaflet-bottom{bottom:var(--sh)}
-#map-t{position:absolute;z-index:2;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:17px}
+#map-t{position:absolute;z-index:4;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;min-height:52px;padding:0 16px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:17px}
 #map-t button{width:44px;height:48px;margin-left:-14px;display:grid;place-items:center}#map-t svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #map-t b{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#map-t em{font-style:normal;font-size:14px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--soft)}#map-t span{white-space:nowrap;font-weight:600}#map-t strong{font-size:27px;font-weight:800;color:var(--hot);letter-spacing:-.03em;vertical-align:-2px}
 #map-n{position:absolute;z-index:2;left:12px;right:72px;top:calc(76px + env(safe-area-inset-top));padding:9px 14px;border-radius:12px;background:var(--ink);color:var(--paper);font-size:14.5px;line-height:1.4}
 #map-r{position:absolute;z-index:2;right:12px;top:calc(76px + env(safe-area-inset-top));display:grid;gap:8px}#map-r button{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--paper);border:2px solid var(--ink)}#map-r svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 #cross{position:absolute;z-index:2;left:50%;top:calc((100% - var(--sh))/2);width:48px;height:48px;margin:-24px;pointer-events:none;stroke:var(--hot);stroke-width:3.6;stroke-linecap:round;fill:var(--hot);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
 #map-s{position:absolute;z-index:3;left:0;right:0;bottom:0;max-height:64%;display:flex;flex-direction:column;border-radius:20px 20px 0 0;background:var(--paper);box-shadow:0 -1px 0 2px var(--ink)}
-#map-s.fixed{height:min(384px,62%)}#map-s.low #map-b{height:52px;overflow:hidden;padding-bottom:0}#map-s.low{height:auto}#map-s.nav{max-height:46%}#map-s.home{max-height:56%}
+#map-s.fixed{height:min(384px,62%)}#map-s.list{top:0;max-height:none;padding-top:calc(74px + env(safe-area-inset-top));border-radius:0;box-shadow:none}#map-s.list #map-h{display:none}#map-s.low #map-b{height:52px;overflow:hidden;padding-bottom:0}#map-s.low{height:auto}#map-s.nav{max-height:46%}#map-s.home{max-height:56%}
 #map-h{flex:none;width:100%;height:28px;display:grid;place-items:center}#map-h::after{content:"";width:44px;height:5px;border-radius:3px;background:#a4b1a9}
 #map-b{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:2px 20px 18px}#map-b .sub{margin-top:4px}
 .pick{display:flex;gap:8px;overflow-x:auto;margin:10px -20px 0;padding:0 20px 6px;scrollbar-width:none}.pick::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
@@ -159,6 +159,12 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 .asks li{border-top:1px solid var(--line)}.asks a{display:flex;align-items:center;min-height:46px}
 /* 날씨 지역 */
 #wx button.on{min-height:40px;padding:0 14px;border-radius:11px;background:var(--ink);color:var(--paper);text-decoration:none}
+/* 들른 곳 고르기: 누른 순서가 번호로 남고, 다음 단추는 늘 아래에 있다 */
+.went{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}.went:empty{display:none}
+.went button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px 0 9px;border:2px solid var(--ink);border-radius:12px;background:var(--soft);font-size:16px;font-weight:800}
+.went i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-size:13px}.went b{font-size:19px;font-weight:500;color:var(--mute)}
+.went:not(:empty)+.chips{margin-top:14px;padding-top:14px;border-top:1.5px dashed #a9b6ae}
+.act{position:sticky;bottom:-18px;display:flex;margin:14px -20px -18px;padding:10px 20px 18px;background:var(--paper)}.act .b{flex:1}
 .small{font-size:14px;margin-top:8px}.chips small{margin-left:5px;font-size:13px;font-weight:500;color:var(--mute)}
 #pl-l{min-height:252px;align-content:flex-start}
 

@@ -4,7 +4,7 @@
    있었으면 그곳까지는 빠지고, 없었으면 그 뒤가 빠진다. lo~hi가 아직 남은 곳이다. */
 import { st, far } from './store.js';
 import { foundAt } from './trip.js';
-import { pull } from './use.js';
+import { pull, PLACE } from './use.js';
 
 export function make({ item, stops, line = [], seen = 0, trip = null, ex = false, plain = false, tb = {} }) {
   const h = { item, tb, stops: [...stops], line, trip, ex, plain, lo: 0, hi: stops.length, skip: [], gone: [], log: [], auto: 0 };
@@ -78,8 +78,14 @@ export function stopsOf(trail) {
   return list;
 }
 
-/* 직접 놓은 곳. 시각은 모르므로 순서만 쓴다 */
-export const fromPicks = P => ({ stops: P.map((p, i) => ({ ...p, t0: i * 20, t1: i * 20 + 5 })), line: P.map((p, i) => [i * 20, p.la, p.ln]), plain: true });
+/* 직접 고른 곳. 지도에 자리를 안 찍어도 된다(묻는 데는 순서만 쓴다). 탈것은 이름으로 안다 */
+const RIDE = /버스|지하철|전철|택시|기차|차$/;
+export const pick = n => ({ n, ...(RIDE.test(n) ? { ride: 1, stay: 0 } : { stay: 1 }) });
+/* '오늘 가는 곳'에서 누른 것 */
+export const picksOf = plan => plan.filter(p => PLACE[p]).map(p => pick(PLACE[p][0]));
+
+/* 직접 놓은 곳. 시각은 모르므로 순서만 쓴다. 지도 선에는 자리를 찍은 곳만 */
+export const fromPicks = P => ({ stops: P.map((p, i) => ({ ...p, t0: i * 20, t1: i * 20 + 5 })), line: P.flatMap((p, i) => p.la == null ? [] : [[i * 20, p.la, p.ln]]), plain: true });
 
 /* 예시: 신촌에서 보낸 하루. 기록에는 남기지 않는다 */
 export function example() {

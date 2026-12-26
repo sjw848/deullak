@@ -60,11 +60,13 @@ export const callOf = k => U.CALL[k === 'card' ? 'wallet' : k];
 /* "AI의 보조배터리 답변 174편 중 80편이 비행기 이야기" */
 export const cite = (k, p) => { const u = U.use(tb, k, p); return u ? `AI의 ${callOf(k)} 답변 ${num(u.of)}편 중 <b>${num(u.n)}편</b>이 ‘${U.PLACE[p][0]}’ 이야기를 했어요. 출처 ${askLink(u.slug, 'GenRank.com')}, ${weeks()}` : ''; };
 /* 찾기 지도의 순서를 무엇으로 정했는지. 자료가 없으면 없다고 말한다 */
-export function basis(k, stops) {
+export function basis(k, stops, plain) {
   if (!data) return note();
-  if (!U.measured(tb, k)) return '<p class="sub gr">이 물건은 GenRank.com이 재지 않아서, 머문 시간과 전에 찾은 곳으로만 순서를 정했어요.</p>';
+  /* 직접 고른 곳(plain)은 머문 시간을 모른다 */
+  const by = plain ? '탈것과 전에 찾은 곳을 먼저 둬요' : '머문 시간으로 순서를 정했어요';
+  if (!U.measured(tb, k)) return '<p class="sub gr">이 물건은 GenRank.com이 재지 않아서, ' + (plain ? '탈것과 전에 찾은 곳을 먼저 둬요.' : '머문 시간과 전에 찾은 곳으로만 순서를 정했어요.') + '</p>';
   const l = stops.map(s => ({ s, u: U.use(tb, k, U.placeOf(s.n)) })).filter(x => x.u).sort((a, b) => b.u.n - a.u.n);
-  if (!l.length) return `<p class="sub gr">남은 곳은 AI의 ${callOf(k)} 답변에 나오지 않았어요. 머문 시간으로 순서를 정했어요.</p>`;
+  if (!l.length) return `<p class="sub gr">남은 곳은 AI의 ${callOf(k)} 답변에 나오지 않았어요. ${by}.</p>`;
   return `<p class="sub gr"><b>꺼내 쓴 곳부터 찾아요.</b> ${cite(k, U.placeOf(l[0].s.n))}</p>${net.state === 'old' ? note() : ''}`;
 }
 /* 물건 찾기 지도에 보이는 사실: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
