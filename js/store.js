@@ -3,7 +3,7 @@
 const KEY = 'deullak-2';
 export const st = {};
 
-const first = () => ({
+export const first = () => ({
   v: 1,
   things: [
     { id: 1, n: '지갑', k: 'wallet', w: 'always' },
@@ -34,6 +34,13 @@ export function save() {
   catch (e) { if (!full && e?.name === 'QuotaExceededError') { full = true; dispatchEvent(new CustomEvent('full')); } }
 }
 export function wipe() { for (const k in st) delete st[k]; Object.assign(st, first()); save(); }
+/* 파일에서 가져온 자료(js/backup.js가 확인한 것)로 바꾼다. 저장이 안 되면 던지고, 지금 자료는 그대로 둔다.
+   지나온 길 기록을 켤지는 이 폰에서 정한 대로 둔다 */
+export function replace(data) {
+  const base = first(), next = { ...base, ...data, trk: { ...base.trk, ...data.trk, on: !!st.trk.on, asked: !!st.trk.asked } };
+  localStorage.setItem(KEY, JSON.stringify(next));
+  for (const k in st) delete st[k]; Object.assign(st, next);
+}
 
 /* 새벽 4시까지는 전날로 친다 */
 const pad = n => String(n).padStart(2, '0');
