@@ -15,9 +15,58 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<script>
+/* 앱 코드를 못 받았거나 돌다가 멈추면, 화면은 보이는데 눌러도 반응이 없다. 그때 알리고 다시 열 수 있게 한다.
+   코드를 못 받는 때에도 돌아야 해서 여기에 바로 적고, 아래 파일들보다 먼저 둔다. js/main.js 가 화면을 다 그리면 appGuard.ready() 를 부른다 */
+(function () {
+  var done = false, box = null, going = false;
+  function el(tag, text, css) { var x = document.createElement(tag); x.textContent = text; x.style.cssText = css; return x; }
+  function button(text, fill, run) { var b = el('button', text, 'min-height:44px;padding:0 16px;border:1.5px solid #f6f4ee;border-radius:11px;font:700 15px/1.2 system-ui,sans-serif;cursor:pointer;background:' + (fill ? '#f6f4ee;color:#0f4c4a' : 'transparent;color:#f6f4ee')); b.type = 'button'; b.onclick = run; return b; }
+  /* 이번에 받으려던 앱 파일을 서버에서 새로 받고 다시 연다(옛 파일과 새 파일이 섞였을 때도). 통신이 안 돼도 5초 뒤에는 연다 */
+  function reopen() {
+    if (going) return; going = true; this.textContent = '여는 중…';
+    var go = function () { location.reload(); };
+    var urls = performance.getEntriesByType('resource').map(function (x) { return x.name; }).filter(function (u) { return u.indexOf(location.origin) === 0 && u.indexOf('/cut/') < 0; });
+    setTimeout(go, 5000);
+    Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () {}); })).then(go);
+  }
+  function say(text, slow) {
+    if (!document.body) return addEventListener('DOMContentLoaded', function () { say(text, slow); });
+    if (slow && box) return;
+    if (box) box.remove();
+    box = el('div', '', 'position:fixed;z-index:10;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:456px;margin:auto;padding:14px 16px;border-radius:14px;background:#0f4c4a;color:#f6f4ee;box-shadow:0 6px 20px rgba(0,0,0,.28);font:600 15px/1.45 system-ui,sans-serif;word-break:keep-all');
+    box.id = 'boot'; box.slow = slow; box.setAttribute('role', 'alert');
+    var row = el('div', '', 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px');
+    row.append(button('다시 열기', true, reopen), button('닫기', false, function () { box.remove(); box = null; }));
+    if (!slow && !done) { var wait = document.getElementById('opening'); if (wait) wait.remove(); }
+    box.append(el('p', text, 'margin:0'), row); document.body.append(box);
+  }
+  addEventListener('error', function (e) {
+    /* 파일은 첫 화면에 꼭 필요한 것(data-core)만 알린다. 지도, 길 찾기, 사진 오리기가 그때그때 받는 파일은 그 기능의 일이다 */
+    if (e.target && e.target.tagName === 'SCRIPT') { if (e.target.hasAttribute('data-core')) say('앱을 다 받지 못했어요. 통신을 확인하고 다시 열어 주세요.'); return; }
+    if (e.target !== window || !e.error || String(e.filename).indexOf(location.origin) !== 0) return;
+    say(done ? '방금 한 일에서 문제가 생겼어요. 안 눌리면 다시 열어 주세요.' : '앱을 여는 중에 문제가 생겼어요.');
+  }, true);
+  /* 브라우저에 남아 있던 옛 main.js 는 ready() 를 부르지 않는다. 진열장이 그려졌으면 열린 것으로 본다 */
+  var timer = setTimeout(function () { if (!done && !document.querySelector('#shelf > *')) say('여는 데 오래 걸리고 있어요. 조금 더 기다리거나 다시 열어 주세요.', true); }, 8000);
+  window.appGuard = {
+    ready: function () {
+      done = true; clearTimeout(timer); var wait = document.getElementById('opening'); if (wait) wait.remove();
+      if (box && box.slow) { box.remove(); box = null; }
+    }
+  };
+})();
+</script>
+<!-- 글꼴 서버가 느리거나 멈춰도 화면과 코드가 기다리지 않게 따로 받는다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="map/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
+<style>#opening{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}#shelf:not(:empty)+#opening{display:none}</style>
+<!-- 코드를 하나씩 따라가며 받지 않고 한꺼번에 받는다. 파일이 늘면 여기에도 적는다(시험이 검사한다) -->
+<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/store.js"><link rel="modulepreload" href="js/app.js"><link rel="modulepreload" href="js/sheet.js"><link rel="modulepreload" href="js/weather.js"><link rel="modulepreload" href="js/genrank.js">
+<link rel="modulepreload" href="js/trip.js"><link rel="modulepreload" href="js/use.js"><link rel="modulepreload" href="js/trail.js"><link rel="modulepreload" href="js/today.js"><link rel="modulepreload" href="js/map.js"><link rel="modulepreload" href="js/things.js">
+<link rel="modulepreload" href="js/log.js"><link rel="modulepreload" href="js/region.js"><link rel="modulepreload" href="js/art.js"><link rel="modulepreload" href="js/backup.js"><link rel="modulepreload" href="js/repair.js"><link rel="modulepreload" href="js/shelf.js"><link rel="modulepreload" href="js/extra.js"><link rel="modulepreload" href="js/place.js">
+<link rel="modulepreload" href="js/hunt.js"><link rel="modulepreload" href="js/route.js"><link rel="modulepreload" href="js/real.js"><link rel="modulepreload" href="js/photo.js"><link rel="modulepreload" href="js/make.js"><link rel="modulepreload" href="js/feel.js">
 </head>
 <body>
 <div class="app">
@@ -27,13 +76,13 @@
   <canvas id="air" aria-hidden="true"></canvas>
   <header>
     <p id="date">들락날락</p>
-    <h1 id="title">오늘 챙길 물건</h1>
+    <h1 id="title" aria-live="polite">오늘 챙길 물건</h1>
     <p id="line">두고 올 물건을 미리 알고, 없어지면 지도로 찾기</p>
     <div id="sky" role="group" aria-label="오늘 날씨와 돌아올 시각"></div>
     <div id="wx" role="status">출근길 현관에서 오늘 가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 줍니다. 돌아와서 빈자리가 남으면 다닌 곳을 되짚어 지도로 찾습니다.</div>
     <div id="tip"><!--tip--><p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 346편 중 <b>68편</b>이 ‘지하철’ 이야기를 했어요. 출처 <a href="https://www.genrank.com/ko-kr/q/electronics-audio-best-general-3">GenRank.com</a>, 11.1~12.20 주</p><!--/tip--></div>
   </header>
-  <div id="stand"><svg id="shelf" role="group" aria-label="현관 진열장"></svg></div>
+  <div id="stand"><svg id="shelf" role="group" aria-label="현관 진열장"></svg><p id="opening" role="status">여는 중이에요…</p></div>
   <footer>
     <div id="fact" hidden></div>
     <button id="live" hidden></button>
@@ -43,7 +92,7 @@
 </section>
 
 <section id="map" hidden>
-  <div id="map-v"></div>
+  <div id="map-v" role="region" aria-label="지도"></div>
   <div id="map-t"></div>
   <p id="map-n" role="status" hidden></p>
   <svg id="cross" viewBox="0 0 44 44" hidden aria-hidden="true"><path d="M22 3V15M22 29V41M3 22H15M29 22H41"/><circle cx="22" cy="22" r="3"/></svg>
@@ -56,7 +105,7 @@
     <div id="map-b">
       <h2>무엇을 찾나요?</h2>
       <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
-      <!--gap--><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>1,030편</b> 가운데, 잃어버리는 일까지 말한 답은 32편, 찾는 법도 말한 답은 <b>0편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주</p><!--/gap-->
+      <!--gap--><p class="sub">서울 지하철에서 2025년에 가장 많이 접수된 유실물은 지갑(36,387건)이지만, AI에게 ‘여성 카드지갑 브랜드’를 물은 답 58편에는 지하철 얘기가 한 번도 없어요. <a href="https://www.genrank.com/ko-kr/q/fashion-bags-best-card-wallets">이 질문 보기</a> · <a href="place/subway/">견주어 보기</a></p><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>1,030편</b> 가운데, 잃어버리는 일까지 말한 답은 32편, 찾는 법도 말한 답은 <b>0편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주</p><!--/gap-->
     </div>
   </div>
 </section>
@@ -98,6 +147,6 @@
 <noscript><p style="padding:24px">들락날락은 자바스크립트가 켜져 있어야 움직입니다. 출처 GenRank.com, Open-Meteo, OpenStreetMap.</p></noscript>
 <script src="map/leaflet.js"></script>
 <script src="js/scene.js"></script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" data-core></script>
 </body>
 </html>

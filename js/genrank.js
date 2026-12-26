@@ -18,7 +18,9 @@ export const nameOf = k => k === 'glasses' ? '선글라스' : ART[k].n;
 export let data = null, tb = {};
 export const net = { state: 'wait' };
 const KEEP = 'deullak-genrank';
-const put = (d, state) => { data = d; tb = U.table(d); net.state = state; return d; };
+const put = (d, state) => { const t = U.table(d); data = d; tb = t; net.state = state; return d; };
+/* 화면이 읽는 칸이 다 있는 자료만 쓴다. 옛 모양이거나 깨진 자료로 그리면 화면을 그리다 멈춘다 */
+const sound = d => !!(d?.all?.answers && d.from && d.to && d.categories && Object.keys(d.questions || {}).length && d.groups && Object.values(d.groups).every(g => g?.topics));
 let busy = null;
 /* 받는 중에 또 부르면 같은 요청을 기다린다. onSlow는 3초가 지나도 안 오면 한 번 부른다 */
 export function load(onSlow) {
@@ -27,12 +29,12 @@ export function load(onSlow) {
     const t = setTimeout(() => { if (!data) { net.state = 'slow'; onSlow?.(); } }, 3000);
     try {
       const r = await fetch('data/genrank.json', { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw Error(r.status);
-      const d = await r.json(); if (!d.all?.answers || !Object.keys(d.questions || {}).length) throw Error('빈 자료');
+      const d = await r.json(); if (!sound(d)) throw Error('빈 자료');
       try { localStorage.setItem(KEEP, JSON.stringify(d)); } catch { /* 저장이 꽉 차도 이번에는 쓸 수 있다 */ }
       return put(d, 'ok');
     } catch (e) {
       let d = data; try { d ||= JSON.parse(localStorage.getItem(KEEP)); } catch { /* 받아 둔 것 없음 */ }
-      if (d?.all?.answers) return put(d, 'old');
+      if (sound(d)) return put(d, 'old');
       net.state = 'bad'; throw e;
     } finally { clearTimeout(t); busy = null; }
   })();
@@ -60,20 +62,23 @@ export const callOf = k => U.CALL[k === 'card' ? 'wallet' : k];
 /* "AI의 보조배터리 답변 174편 중 80편이 비행기 이야기" */
 export const cite = (k, p) => { const u = U.use(tb, k, p); return u ? `AI의 ${callOf(k)} 답변 ${num(u.of)}편 중 <b>${num(u.n)}편</b>이 ‘${U.PLACE[p][0]}’ 이야기를 했어요. 출처 ${askLink(u.slug, 'GenRank.com')}, ${weeks()}` : ''; };
 /* 찾기 지도의 순서를 무엇으로 정했는지. 자료가 없으면 없다고 말한다 */
-export function basis(k, stops) {
+export function basis(k, stops, plain) {
   if (!data) return note();
-  if (!U.measured(tb, k)) return '<p class="sub gr">이 물건은 GenRank.com이 재지 않아서, 머문 시간과 전에 찾은 곳으로만 순서를 정했어요.</p>';
+  /* 직접 고른 곳(plain)은 머문 시간을 모른다 */
+  const by = plain ? '탈것과 전에 찾은 곳을 먼저 둬요' : '머문 시간으로 순서를 정했어요';
+  if (!U.measured(tb, k)) return '<p class="sub gr">이 물건은 GenRank.com이 재지 않아서, ' + (plain ? '탈것과 전에 찾은 곳을 먼저 둬요.' : '머문 시간과 전에 찾은 곳으로만 순서를 정했어요.') + '</p>';
   const l = stops.map(s => ({ s, u: U.use(tb, k, U.placeOf(s.n)) })).filter(x => x.u).sort((a, b) => b.u.n - a.u.n);
-  if (!l.length) return `<p class="sub gr">남은 곳은 AI의 ${callOf(k)} 답변에 나오지 않았어요. 머문 시간으로 순서를 정했어요.</p>`;
+  if (!l.length) return `<p class="sub gr">남은 곳은 AI의 ${callOf(k)} 답변에 나오지 않았어요. ${by}.</p>`;
   return `<p class="sub gr"><b>꺼내 쓴 곳부터 찾아요.</b> ${cite(k, U.placeOf(l[0].s.n))}</p>${net.state === 'old' ? note() : ''}`;
 }
 /* 물건 찾기 지도에 보이는 사실: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
-export const fact = () => { const o = data?.all.outside; return o ? `<p>밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 중 찾는 법은 <b>${num(o.find)}편</b>. 출처 ${link('', 'GenRank.com')}, ${weeks()}</p>` : ''; };
+/* 첫 화면 아래 한 문장: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
+export const fact = (more = '') => { const o = data?.all.outside; return o ? `<p>밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 중 찾는 법은 <b>${num(o.find)}편</b>. 출처 ${link('', 'GenRank.com')}<span class="wk">, ${weeks()}</span>${more}</p>` : ''; };
 const RULE = 'https://github.com/sjw848/deullak/blob/main/scripts/genrank.mjs';
 export const gap = () => {
   const o = data?.all.outside; if (!o) return note();
   const top = Object.entries(data.questions || {}).sort((a, b) => (b[1].outside?.lost || 0) - (a[1].outside?.lost || 0))[0];
-  return `<div class="gap2"><p><b>${num(o.n)}</b><span>밖에서 쓰는 곳을<br>말한 AI 답변</span></p><p class="z"><b>${num(o.find)}</b><span>그중 잃어버렸을 때<br>찾는 법도 말한 답</span></p></div>
+  return `<p class="found">밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 가운데, 잃어버렸을 때 찾는 법까지 말한 답은 <b>${num(o.find)}편</b>이에요.</p>
     <p class="sub">${o.lost ? `잃어버리는 일까지 말한 답은 ${num(o.lost)}편 있었어요. ` : ''}출처 ${link('', 'GenRank.com')}, ${weeks()}. 들고 다니는 물건 답변 ${num(data.all.answers)}편에서 셌어요.</p>
     <details class="rule"><summary>어떻게 셌는지 보기</summary>
       <dl><dt>밖에서 쓰는 곳</dt><dd>지하철, 버스, 카페, 회사, 비행기 같은 14곳 가운데 하나라도 말한 답. 질문에 이미 든 곳은 세지 않아요.</dd>

@@ -2,7 +2,7 @@
    GenRank 숫자가 새로 오면 다시 돌린다. */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 globalThis.document = { getElementById: () => null };
-const { ART, thumb, guess } = await import('../js/art.js'), { josa } = await import('../js/store.js'), U = await import('../js/use.js');
+const { ART, thumb, guess } = await import('../js/art.js'), { josa } = await import('../js/store.js'), U = await import('../js/use.js'), R = await import('../js/real.js');
 const BASE = (process.argv[2] || process.env.SITE || '').replace(/\/?$/, '/'), abs = p => BASE === '/' ? '' : BASE + p, d = JSON.parse(readFileSync('data/genrank.json', 'utf8'));
 const dot = s => `${+s.slice(5, 7)}.${+s.slice(8)}`, wk = `${dot(d.from)}~${dot(d.to)} 주`, G = 'https://www.genrank.com/ko-kr/';
 const NAME = { battery: '충전기·보조배터리', earbuds: '이어폰·헤드폰', phone: '휴대폰 액세서리', lipbalm: '립 메이크업', cream: '선크림', glasses: '안경·선글라스', book: '전자책 리더기', wallet: '가방·지갑', hat: '패션 잡화' };
@@ -80,6 +80,14 @@ ${x ? `${mine.length ? '<h2>AI에게 물은 질문</h2>' : ''}
 /* ---------- 가는 곳마다 한 쪽 */
 const P = Object.entries(U.PLACE).map(([p, [name, off]]) => ({ p, name, off, l: Object.keys(tb).map(k => ({ k, u: U.use(tb, k, p) })).filter(x => x.u?.n >= 5).sort((a, b) => b.u.n / b.u.of - a.u.n / a.u.of) })).filter(x => x.l.length);
 const pct = u => Math.round(u.n / u.of * 100);
+const S = R.SUBWAY, metro = `<h2>지하철에서 실제로 많이 잃는 것</h2>
+<p>${R.headline(tb).replace(/이에요\.$/, '입니다.').replace(/없어요\.$/, '없습니다.')} 지갑은 ${S.year}년에 서울 지하철에서 제일 많이 접수된 유실물입니다.${R.walletAsk(tb).slug ? ` ${src(R.walletAsk(tb).slug, '이 질문 보기')}` : ''}</p>
+${R.compare(tb)}
+<p class="sub">실제 접수: <a href="${S.src}">서울교통공사 ${S.year}년 통계</a>(보도), 전체 ${n0(S.total)}건. AI 답변: 출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>
+<h2 id="lost">지하철에 두고 내렸다면</h2>
+<ol class="tips"><li>내린 시각, 몇 호선, 몇 번째 칸이었는지 적어 둡니다.</li><li>가까운 역 직원이나 <a href="tel:${S.hotline}">${S.hotline}</a>에 바로 알립니다.</li><li>주운 물건은 그날 <a href="${R.POLICE}">경찰민원24</a>에 올라옵니다. 유실물센터에는 일주일만 있고, 그 뒤에는 경찰서로 갑니다.</li></ol>
+<ul class="tel">${S.centers.map(([l, n, t]) => `<li><span><b>${l}</b> ${n}</span><a href="tel:${t}">${t}</a></li>`).join('')}</ul>
+<p class="sub">센터는 평일 9시부터 18시까지 엽니다. 서울 1~8호선 안내입니다. 1호선의 서울역~청량리 밖은 코레일 <a href="tel:${S.korail}">${S.korail}</a>에 물어보고, 9호선은 운영사가 다릅니다. 출처: 서울시 <a href="${S.guide}">센터 안내</a>, <a href="${S.keep}">보관 기간</a>.</p>`;
 for (const { p, name, off, l } of P) {
   const a = l[0], b = l[1], t = nm2(a.k), title = `${name}에서 두고 오기 쉬운 물건, ${t} | 들락날락`, desc = `AI의 ${U.CALL[a.k]} 답변 ${n0(a.u.of)}편 중 ${n0(a.u.n)}편이 ${name} 이야기를 했습니다. ${name}에서 ${off} 확인할 물건을 숫자로 골랐습니다.`;
   mkdirSync(`place/${p}`, { recursive: true });
@@ -101,7 +109,7 @@ ${BASE === '/' ? '' : `<link rel="canonical" href="${abs(`place/${p}/`)}">\n`}<l
 <div class="big">${thumb(a.k)}</div>
 <h1>${name}에서 ${off}, ${josa(t, '을', '를')} 확인하세요</h1>
 <p>AI에게 ${josa(U.CALL[a.k], '을', '를')} 추천받은 답변 ${n0(a.u.of)}편 중 <b>${n0(a.u.n)}편(${pct(a.u)}%)</b>이 ${name} 이야기를 했습니다. 꺼내 쓴 물건은 그 자리에 두고 오기 쉽습니다.</p>
-<h2>${name}에서 많이 꺼내는 물건</h2>
+${p === 'subway' ? metro + '\n' : ''}<h2>${name}에서 많이 꺼내는 물건</h2>
 <ul class="bars">${l.map((x, i) => `<li class="${i ? '' : 'hot'}"><span>${src(x.u.slug, U.CALL[x.k])}</span><i><u style="width:${(x.u.n / x.u.of / (a.u.n / a.u.of) * 100).toFixed(1)}%"></u></i><b>${pct(x.u)}%</b></li>`).join('')}</ul>
 <p class="sub">물건 이름을 누르면 가장 많이 나온 질문의 원본이 열립니다. 출처 <a href="${G}">GenRank.com</a>, ${wk} 측정. 질문에 이미 ${josa(name, '이', '가')} 들어 있으면 세지 않았습니다.</p>
 <a class="b on" href="../../#go-${p}">오늘 ${name}에 간다면 앱에서 켜기</a>
@@ -158,7 +166,7 @@ home = put(home, 'finds', L.map(o => `<a href="find/${o[0]}/">${nm(o[0])}</a>`).
 home = put(home, 'asks', Q.map(([s, q]) => `<li><a href="ask/${s}/">${esc(q.text)}</a></li>`).join(''));
 home = put(home, 'places', P.map(o => `<a href="place/${o.p}/">${o.name}</a>`).join(' '));
 home = put(home, 'facts', `<ul class="plain">${Object.keys(tb).map(k => ({ k, s: U.spots(tb, k)[0] })).filter(x => x.s?.n >= U.MIN).map(({ k, s }) => `<li>${src(s.slug, U.CALL[k])} 답변 ${n0(s.of)}편 중 ${n0(s.n)}편이 ‘${U.PLACE[s.p][0]}’</li>`).join('')}</ul><p class="sub">출처 <a href="${G}">GenRank.com</a>, ${wk} 측정.</p>`);
-home = put(home, 'gap', `<p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버리는 일까지 말한 답은 ${n0(a.outside.lost)}편, 찾는 법도 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
+home = put(home, 'gap', `<p class="sub">서울 지하철에서 ${S.year}년에 가장 많이 접수된 유실물은 지갑(${n0(S.top[0][2])}건)이지만, ${R.headline(tb)} ${R.walletAsk(tb).slug ? `${src(R.walletAsk(tb).slug, '이 질문 보기')} · ` : ''}<a href="place/subway/">견주어 보기</a></p><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>${n0(a.outside.n)}편</b> 가운데, 잃어버리는 일까지 말한 답은 ${n0(a.outside.lost)}편, 찾는 법도 말한 답은 <b>${n0(a.outside.find)}편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="${G}">GenRank.com</a>, ${wk}</p>`);
 { const s = U.use(tb, 'earbuds', 'subway'); if (s) home = put(home, 'tip', `<p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 ${n0(s.of)}편 중 <b>${n0(s.n)}편</b>이 ‘지하철’ 이야기를 했어요. 출처 ${src(s.slug, 'GenRank.com')}, ${wk}</p>`); }
 home = home.replace(/(property="og:image" content=")[^"]*/, `$1${abs('og.png') || 'og.png'}`);
 writeFileSync('index.html', home);

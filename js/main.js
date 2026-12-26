@@ -1,4 +1,4 @@
-import { st, load, save, $ } from './store.js';
+import { st, load, save, $, TRIAL } from './store.js';
 import { app } from './app.js';
 import { toast, hush } from './sheet.js';
 import * as W from './weather.js';
@@ -11,6 +11,8 @@ import * as map from './map.js';
 import * as things from './things.js';
 import * as log from './log.js';
 
+/* AbortSignal.timeout 이 없는 브라우저(iOS 15)에서는 날씨, 자료, 지역, 길 받기가 모두 실패한다. 없을 때만 같은 것을 만든다 */
+AbortSignal.timeout ??= ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 load();
 const TABS = ['today', 'map', 'things', 'log'];
 app.hunt = map.hunt;
@@ -44,3 +46,8 @@ if (!navigator.onLine) toast('인터넷이 끊겨 있어요. 챙기기, 확인, 
 const g = /^#go-(\w+)$/.exec(location.hash); if (g && PLACE[g[1]]) { history.replaceState(null, '', location.pathname); if (st.trip.ph === 'out' && !st.trip.plan.includes(g[1])) { T.go(g[1]); save(); today.render(); } }
 /* #find-우산 처럼 물건 이름이 붙은 주소로 들어오면 바로 찾기를 연다 */
 const f = /^#find-(\w+)$/.exec(location.hash); if (f) import('./art.js').then(({ ART }) => { const a = ART[f[1]]; if (a?.n) { history.replaceState(null, '', location.pathname); map.hunt(st.things.find(x => x.k === f[1]) || { n: f[1] === "glasses" ? "안경" : a.n, k: f[1] }); } });
+window.appGuard?.ready();
+/* 한 번 연 뒤에는 인터넷이 없어도 열리게 (sw.js). 시험판(claude.ai 안)에서는 쓰지 않는다. 막힌 화면에서는 읽기만 해도 오류가 나서 맨 끝에 둔다 */
+try {
+if (!TRIAL) navigator.serviceWorker?.register('sw.js').catch(e => console.warn('sw', e));
+} catch (e) { console.warn('sw', e); }

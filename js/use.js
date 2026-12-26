@@ -23,7 +23,7 @@ export function table(data) {
   const o = {};
   for (const [slug, q] of Object.entries(data?.questions || {})) {
     const k = kindOf(q.text); if (!k || !q.places) continue;
-    const x = o[k] ??= { answers: 0, at: {}, qs: [] }; x.answers += q.answers; x.qs.push(slug);
+    const x = o[k] ??= { answers: 0, at: {}, qs: [] }; x.answers += q.answers; x.qs.push(slug); (x.asks ??= []).push(q.text);
     for (const p in PLACE) {
       const [n, of] = q.places[p] || [0, q.answers], a = x.at[p] ??= { n: 0, of: 0, top: 0, slug: '' };
       a.n += n; a.of += of; if (n > a.top) { a.top = n; a.slug = slug; }
@@ -36,6 +36,13 @@ export const use = (tb, k, p) => { const a = tb[SAME[k] || k]?.at[p]; return a?.
 export const measured = (tb, k) => !!tb[SAME[k] || k];
 /* 많이 꺼내는 곳부터 */
 export const spots = (tb, k) => Object.entries(tb[SAME[k] || k]?.at || {}).filter(([, a]) => a.n).sort((a, b) => b[1].n / b[1].of - a[1].n / a[1].of).map(([p, a]) => ({ p, ...a }));
+/* 내 물건을 셋으로 나눈다: 곳이 다섯 편 이상 나온 것(보여 주기), 재기는 했지만 모자란 것, 재지 않는 것. 권하기는 MIN부터 */
+export const SHOW = 5;
+export function sort(tb, things) {
+  const on = [], few = [], off = [];
+  for (const x of things) { const s = spots(tb, x.k).find(s => s.n >= SHOW); if (s) on.push({ x, s }); else (measured(tb, x.k) ? few : off).push(x); }
+  return { on, few, off };
+}
 /* 찾기 지도에서 더해 줄 무게 0~3: 가장 많이 꺼내는 곳이 3 */
 export function pull(tb, k, name) {
   const a = use(tb, k, placeOf(name)), l = spots(tb, k); return a && l[0].n >= MIN ? 3 * (a.n / a.of) / (l[0].n / l[0].of) : 0;

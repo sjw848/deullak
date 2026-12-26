@@ -9,8 +9,10 @@ import { cabinet } from './shelf.js';
 import { thumb } from './art.js';
 import { sheet, shut, toast, hush } from './sheet.js';
 import { addSheet } from './things.js';
+import { teaser, compareSheet, remindSheet } from './extra.js';
 import { placeSheet } from './place.js';
 import { app } from './app.js';
+import { buzz } from './feel.js';
 
 let peek = '', drawn = '', offer = null, W0 = 0, H0 = 0, dropped = 0;
 const NM = { rain: '비', cold: '추위', dry: '건조', sun: '햇볕' };
@@ -33,6 +35,7 @@ const air = () => { const s = W.sky(NM[peek] && peek); return s === 'snow' || s 
 function shelf() {
   const t = st.trip, box = $('stand'), n = t.items.length + 1, cells = [...t.items.map(i => ({ ...i, ...look(t, i) })), { plus: 1, say: '오늘 물건 더하기' }];
   box.style.minHeight = n > 8 ? `${Math.ceil(n / 4) * 104 + 44}px` : '';
+  $('today').classList.toggle('row1', n <= Math.floor((box.clientWidth - 28) / 70));      // 진열장이 한 줄에 들어가는지(app.css의 아주 낮은 폰)
   const w = W0 = box.clientWidth, h = H0 = box.clientHeight; if (!w || !h) return;
   const sig = JSON.stringify([w, h, air(), cells.map(c => [c.id, c.n, c.k, c.y])]);
   if (sig !== drawn) {
@@ -41,7 +44,7 @@ function shelf() {
     if (dropped) { $('shelf').querySelector(`[data-id="${dropped}"]`)?.classList.add('in'); dropped = 0; }
   }
   $('shelf').classList.toggle('noplus', t.ph !== 'out');
-  for (const c of cells) if (c.id) { const g = $('shelf').querySelector(`[data-id="${c.id}"]`), keep = g.classList.contains('in'); g.setAttribute('class', `it ${c.cls}${keep ? ' in' : ''}`); g.setAttribute('aria-label', c.say); }
+  for (const c of cells) if (c.id) { const g = $('shelf').querySelector(`[data-id="${c.id}"]`), keep = g.classList.contains('in'); g.setAttribute('class', `it ${c.cls}${keep ? ' in' : ''}`); g.setAttribute('aria-label', c.say); /^(stay|lock)$/.test(c.cls) ? g.setAttribute('aria-disabled', 'true') : g.removeAttribute('aria-disabled'); }
 }
 
 function skyBar() {
@@ -67,7 +70,7 @@ function tip() {
   const t = st.trip, e = $('tip'), out = t.ph === 'out', left = $('go')?.scrollLeft || 0, W3 = G.watch(); offer = out ? G.pick(peek) : null;
   if (offer && PLACE[peek] && offer.p !== peek && W3.some(w => w.p === peek)) offer = null;      // 방금 누른 곳의 답을 먼저 보여 준다
   e.hidden = !out && !(t.ph === 'away' && W3.length); if (e.hidden) return;
-  const chips = out ? `<div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div>` : '';
+  const chips = out ? `<div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}<button data-more aria-label="가는 곳 더 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>` : '';
   let x;
   if (!G.data) x = G.note();
   else if (offer) {
@@ -79,7 +82,17 @@ function tip() {
   } else x = `<p class="stat"><span>${t.plan.length ? `${t.plan.map(p => PLACE[p][0]).join(', ')}에서 꺼낸다고 한 답이 열 편을 넘는 물건이 지금 진열장에는 없어요.` : '가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 드려요.'}</span></p>`;
   const dry = out ? W.dryAt() : null, um = dry != null && t.items.some(i => i.k === 'umbrella' && !i.miss);
   e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 우산은 그 뒤에 두고 오기 쉬워요.</p>` : '');
-  if (out) $('go').scrollLeft = left;
+  if (out) { $('go').scrollLeft = left; $('go').onscroll = goEnd; goEnd(); }
+}
+/* 가는 곳은 한 줄에 다 안 들어간다. 옆으로 미는 줄인 줄 모르거나 마우스를 쓰면 뒤의 곳을 못 누르니 단추를 둔다. 끝에서는 처음으로 */
+const atEnd = g => g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
+function goEnd() { const g = $('go'); if (!g?.clientWidth) return; const end = atEnd(g), b = g.querySelector('[data-more]'); b.classList.toggle('end', end); b.setAttribute('aria-label', end ? '가는 곳 처음으로' : '가는 곳 더 보기'); }
+function goMore() { const g = $('go'); g.scrollTo({ left: atEnd(g) ? 0 : g.scrollLeft + g.clientWidth - 90, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+/* 자판으로 옮긴 곳이 단추 밑이나 줄 밖에 남지 않게. 손가락과 마우스로 누를 때는 줄을 움직이지 않는다 */
+function keepSeen({ target: c }) {
+  if (!c.dataset.p || !c.matches(':focus-visible')) return;
+  const g = $('go'), r = c.getBoundingClientRect(), over = r.right - g.querySelector('[data-more]').getBoundingClientRect().left, under = r.left - g.getBoundingClientRect().left;
+  if (over > 0) g.scrollLeft += Math.ceil(over); else if (under < 0) g.scrollLeft += Math.floor(under);
 }
 function live() {
   const t = st.trip, e = $('live'), n = t.trail.length; e.hidden = t.ph !== 'away'; if (e.hidden) return;
@@ -91,6 +104,8 @@ function live() {
 }
 
 const btn = (id, x, on) => `<button class="b${on ? ' on' : ''}" data-b="${id}">${x}</button>`, back = '<button class="lk" data-b="undo">잘못 눌렀어요</button>';
+/* 다 끝난 화면에서: 내일도 열게 하는 알림. 이미 넣었으면 다시 묻지 않는다 */
+const last = undo => { const r = st.remind ? '' : '<button class="lk" data-b="remind">평일 아침에 알려 주기</button>'; return r && undo ? `<div class="pair">${r}${undo}</div>` : r + undo; };
 /* 때마다 제목, 도움말, 단추 */
 function words(t) {
   const all = T.ready(t).length, got = T.taken(t).length, miss = T.left(t).filter(i => !i.found).length;
@@ -105,21 +120,24 @@ function words(t) {
     if (miss > 1) return [`${cnt(miss)} 남았어요`, '가져온 물건을 마저 누르세요.', btn('none', '나머지는 없어요') + btn('all', '다 있어요', 1) + back];
     return ['하나가 비었어요', `${josa(esc(T.left(t)[0].n), '이', '가')} 아직 안 돌아왔어요.`, btn('all', '여기 있어요') + btn('none', '지도로 찾기', 1) + back];
   }
-  if (!miss) return [t.items.some(i => i.found) ? '모두 찾았어요' : `${cnt(got)} 그대로예요`, '오늘 기록에 남겼어요.', btn('again', '또 나가기', 1) + (t.items.some(i => i.found) ? '' : back)];
-  return [miss === 1 ? '하나를 두고 왔어요' : `${cnt(miss)}를 두고 왔어요`, '찾으면 지도에서 ‘여기서 찾았어요’를 눌러 주세요.', btn('again', '또 나가기') + btn('map', '지도로 찾기', 1) + (t.items.some(i => i.found) ? '' : back)];
+  if (!miss) return [t.items.some(i => i.found) ? '모두 찾았어요' : `${cnt(got)} 그대로예요`, '오늘 기록에 남겼어요.', btn('again', '또 나가기', 1) + last(t.items.some(i => i.found) ? '' : back)];
+  return [miss === 1 ? '하나를 두고 왔어요' : `${cnt(miss)}를 두고 왔어요`, '찾으면 지도에서 ‘여기서 찾았어요’를 눌러 주세요.', btn('again', '또 나가기') + btn('map', '지도로 찾기', 1) + last(t.items.some(i => i.found) ? '' : back)];
 }
 
 export function render() {
   if (T.roll()) { peek = ''; save(); }
   T.sync(W.need, W.why);
   const t = st.trip, out = t.ph === 'out', [h, p, b] = words(t);
-  $('date').textContent = `${mdSay(t.date)} ${WD[weekday(t.date)]}요일`; $('title').textContent = h;
+  $('date').textContent = `${mdSay(t.date)} ${WD[weekday(t.date)]}요일`; if ($('title').textContent !== h) $('title').textContent = h;      // 바뀔 때만 화면 읽기가 말한다
   $('hint').textContent = p; $('btns').innerHTML = b;
   $('line').hidden = $('sky').hidden = $('wx').hidden = !out;
   if (out) skyBar(); else peek = '';
   care = {}; if (out || t.ph === 'away') for (const w of G.watch()) care[w.i.id] ??= w.p;
+  /* 지하철 지갑은 AI 답변에 없어도 챙기라고 한다: 실제로 제일 많이 잃는 물건이라서(js/real.js) */
+  if ((out || t.ph === 'away') && t.plan?.includes('subway')) { const w = t.items.find(i => i.k === 'wallet' && !i.miss && (out || i.got)); if (w) care[w.id] ??= 'subway'; }
   tip();
-  const f = $('fact'); f.innerHTML = out ? G.fact() : ''; f.hidden = !f.innerHTML;
+  const f = $('fact'); if (out) { const real = teaser(t.plan || []); f.innerHTML = real + G.fact(real ? ' <button class="tocmp" data-cmp>지하철 비교</button>' : ''); } else f.innerHTML = '';
+  f.hidden = !f.innerHTML;
   live(); if (app.tab !== 'today') return; shelf(); scene();
 }
 
@@ -136,13 +154,14 @@ function leave(all) {
 const huntLost = t => { const i = t.items.find(T.isLost); if (i) app.hunt(i, t); };
 
 const acts = {
-  go: () => leave(true), some: () => leave(false),
+  go: () => { buzz('go'); leave(true); }, some: () => { buzz(T.taken(st.trip).length < T.ready(st.trip).length ? 'miss' : 'go'); leave(false); },
   seen: () => { T.seenAll(st.trip); if (st.trk.on) point(true); save(); render(); },
   home: () => { if (st.trk.on) point(true); T.arrive(st.trip); save(); track(); render(); },
   all: () => { T.finish(st.trip, true); save(); render(); },
-  none: () => { T.finish(st.trip); save(); render(); huntLost(st.trip); },
+  none: () => { buzz('miss'); T.finish(st.trip); save(); render(); huntLost(st.trip); },
   map: () => huntLost(st.trip),
   again: () => { T.fresh(); save(); render(); },
+  remind: () => remindSheet(added => { if (!added) return; render(); toast('알림은 ‘내 물건’의 설정에서 다시 넣을 수 있어요.'); }),
   undo: () => { const t = st.trip; ({ away: T.unleave, back: T.unarrive, done: T.unfinish })[t.ph]?.(t); save(); track(); render(); }
 };
 export function init() {
@@ -154,7 +173,7 @@ export function init() {
     if (i.miss) { const l = T.lostNow().find(l => l.item.n === i.n); return app.hunt(l.item, l.trip); }
     if (t.ph === 'out') i.got = !i.got;
     else if (t.ph === 'away' && i.got) return app.hunt(i, t);
-    else if (t.ph === 'back' && i.got) { i.home = !i.home; if (!T.left(t).length) T.finish(t); }
+    else if (t.ph === 'back' && i.got) { i.home = !i.home; if (!T.left(t).length) T.finish(t); else if (T.left(t).length === 1 && T.taken(t).length > 1) buzz('miss'); }     // 빈자리 하나가 붉어지는 순간
     else if (t.ph === 'done' && T.isLost(i)) return app.hunt(i, t);
     else return;
     save(); render();
@@ -173,6 +192,7 @@ export function init() {
   };
   $('tip').onclick = e => {
     if (e.target.closest('[data-again]')) { G.net.state = 'wait'; G.load(render).then(render, render); return render(); }
+    if (e.target.closest('[data-more]')) return goMore();
     const p = e.target.closest('[data-p]')?.dataset.p;
     if (p) { peek = T.go(p) ? p : ''; save(); render(); return $('go').querySelector(`[data-p="${p}"]`)?.focus({ preventScroll: true }); }
     const a = e.target.closest('[data-t]')?.dataset.t, o = offer; if (!a || !o) return;
@@ -181,6 +201,8 @@ export function init() {
     else { const x = { id: st.next++, n: G.nameOf(o.k), k: o.k, w: o.p ? 'always' : o.w }; st.things.push(x); dropped = x.id; toast(`${josa(x.n, '을', '를')} 오늘 진열장과 내 물건에 넣었어요.`); }
     save(); render();
   };
+  $('tip').addEventListener('focusin', keepSeen);
+  $('fact').onclick = e => { if (e.target.closest('[data-cmp]')) compareSheet(); };
   $('live').onclick = () => { if (!st.trk.on) { st.trk.on = st.trk.asked = true; save(); track(); } else if (st.trip.trail.length) app.show('map'); };
   new ResizeObserver(() => { const e = $('stand'); if (e.clientWidth && (Math.abs(e.clientWidth - W0) > 1 || Math.abs(e.clientHeight - H0) > 1)) { shelf(); scene(); } }).observe($('stand'));
 }
