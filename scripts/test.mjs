@@ -12,6 +12,12 @@ ok('같은 날 또 나가도 앞의 기록이 남는다', () => { T.leave(st.tri
 ok('끝을 되돌려도 확인해 둔 물건은 남는다', () => { T.leave(st.trip, true); T.arrive(st.trip); it('지갑').home = true; T.finish(st.trip); T.unfinish(st.trip); assert.equal(T.left(st.trip).length, 4); T.finish(st.trip, true); T.unfinish(st.trip); assert.equal(T.left(st.trip).length, 4); for (const i of st.trip.items) i.home = true; T.finish(st.trip); T.unfinish(st.trip); assert.equal(T.left(st.trip).length, 5); });
 ok('물건이 스무 개여도 다 나온다', () => { for (let i = 0; i < 15; i++) st.things.push({ id: 100 + i, n: '물건' + i, k: 'tag', w: 'always' }); T.sync(() => true, () => ''); assert.equal(st.trip.items.length, 20); });
 ok('밖에 있으면 날이 바뀌어도 그대로', () => { T.leave(st.trip, true); st.trip.date = '2020-01-01'; assert.equal(T.roll(), false); T.arrive(st.trip); T.finish(st.trip, true); assert.equal(T.roll(), true); assert.equal(st.trips.length, 1); });
+ok('밖에 있는 동안 다른 화면에서 찾은 물건은 찾는 중 표시를 뗀다', () => {
+  T.leave(st.trip, true); T.arrive(st.trip); for (const x of ['우산', '장갑', '립밤', '보조배터리']) it(x).home = true; T.finish(st.trip);
+  T.fresh(); T.sync(() => true, () => ''); T.leave(st.trip, true); T.sync(() => true, () => ''); assert.equal(it('지갑').miss, 1);
+  const l = T.lostNow()[0]; T.found(l.trip, l.item, null); T.sync(() => true, () => '');
+  assert.equal(it('지갑').miss, undefined); assert.equal(it('지갑').got, false);
+});
 ok('여섯 곳은 많아야 다섯 번에 끝난다', () => {
   for (let at = 0; at < 6; at++) { const h = H.make({ item: { n: '우산' }, ...H.example() }); let c = 0, i; while ((i = H.ask(h))) { H.answer(h, at >= i ? 'yes' : 'no'); c++; } assert.ok(c <= 5); assert.equal(H.rest(h).length, 1); assert.equal(h.stops.indexOf(H.best(h)), at); }
 });

@@ -31,8 +31,11 @@ export function foundAt(place, n) {
 
 /* 나가기 전 진열장: 오늘 날씨에 맞는 물건과 오늘만 더한 물건. 이미 누른 것은 그대로 둔다 */
 export function sync(need, why) {
-  const t = st.trip; if (t?.ph !== 'out') return;
-  const old = new Map(t.items.map(i => [i.id, i])), lost = new Set(lostNow().map(l => l.item.n));
+  const t = st.trip; if (!t) return;
+  const lost = new Set(lostNow().map(l => l.item.n));
+  /* 밖에 있거나 확인 중일 때는 진열장을 다시 만들지 않는다. 그사이 다른 화면에서 찾은 물건의 '찾는 중' 표시만 뗀다 */
+  if (t.ph !== 'out') { for (const i of t.items) if (i.miss && !lost.has(i.n)) delete i.miss; return; }
+  const old = new Map(t.items.map(i => [i.id, i]));
   t.items = st.things.filter(x => need(x) || t.own.includes(x.id) || old.get(x.id)?.got || lost.has(x.n))
     .map(x => ({ id: x.id, n: x.n, k: x.k, y: need(x) ? why(x) : '오늘만', got: !lost.has(x.n) && !!old.get(x.id)?.got, ...(lost.has(x.n) ? { miss: 1 } : {}) }));
 }
