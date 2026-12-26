@@ -94,7 +94,7 @@ function setting() {
     <p class="sub" id="s-m" role="status">나간 뒤부터 돌아올 때까지, 앱이 화면에 떠 있을 때만 기록해요. 화면을 끄거나 다른 앱을 보면 멈춰요.</p>
     <div class="row">평일 아침 알림<button class="gear" data-a="remind">${st.remind ? '다시 넣기' : '넣기'}</button></div>
     ${standalone() ? '' : '<div class="row">홈 화면에 두기<button class="gear" data-a="install">두기</button></div>'}
-    <h3>내 자료</h3><p class="sub">물건, 사진, 위치, 기록은 이 폰에만 있어요. 위치는 30일 뒤 지워져요. 지도를 보거나 길을 찾으면 보이는 구역의 자료를 아래 서버에서 받아요.</p>
+    <h3>내 자료</h3><p class="sub">물건, 사진, 위치, 기록은 이 폰에만 있어요. 지나온 길은 30일 뒤 지워져요. 찾은 자리와 지도에 찍은 자리는 ‘위치 기록 지우기’를 누를 때까지 남아요. 지도를 보거나 길을 찾으면 보이는 구역의 자료를 아래 서버에서 받아요.</p>
     ${TRIAL ? '' : '<p class="sub">폰을 바꿀 때는 파일로 저장해서 새 폰에서 가져오세요.</p><div class="two"><button class="b" data-a="out">파일로 저장</button><label class="b">파일에서 가져오기<input type="file" id="s-f"></label></div>'}
     <button class="lk" data-a="trail">위치 기록 지우기</button> <button class="lk" data-a="wipe">모두 지우고 처음부터</button>
     <h3>자료 출처</h3><ul class="plain src"><li>AI 답변: 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a></li><li>날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>지역 경계: 통계청 행정구역 경계 2018, 시내 자리: GeoNames (CC BY 4.0)</li><li>지도: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a></li><li>걷는 길: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>
@@ -102,7 +102,7 @@ function setting() {
     {
       place: () => placeSheet(setting), out: () => saveSheet(),
       remind: () => remindSheet(), install: () => install(),
-      trail: b => sure(b, '지나온 길과 장소를 정말 지울까요?', () => { for (const t of T.records()) t.trail = []; st.trip.trail = []; st.places = []; save(); b.textContent = '지웠어요'; }),
+      trail: b => sure(b, '지나온 길과 지도 자리를 다 지울까요?', () => { T.forgetPlaces(); save(); b.textContent = '지웠어요'; }),
       wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); T.roll(); refresh(true); shut(); app.show('today'); })
     }, render);
   const sure = (b, x, f) => { if (b.dataset.sure) return f(); b.dataset.sure = 1; b.textContent = x; };

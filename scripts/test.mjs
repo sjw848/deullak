@@ -31,6 +31,14 @@ ok('위치 기록에서 들른 곳과 탈것을 가려낸다', () => {
   add(37.55, 126.92, 2); add(37.56, 126.93, 6); add(37.57, 126.95, 1, 2); add(37.585, 126.97, 1, 2); add(37.6, 127.0, 5); add(37.55, 126.92, 2);
   const s = H.stopsOf(tr); assert.equal(s.filter(x => x.stay).length, 2); assert.ok(s.some(x => x.ride)); st.places.push({ n: '도서관', la: 37.56, ln: 126.93 }); assert.equal(H.stopsOf(tr).find(x => x.stay).n, '도서관');
 });
+ok('위치 기록 지우기는 지나온 길과 모든 곳의 자리를 지우고, 이름은 남긴다', () => {
+  const at = { la: 37.5563, ln: 126.9372 }, day = () => ({ date: '2026-12-01', ph: 'done', tout: Date.now(), trail: [[1, 37.5, 127, 5]], stops: [{ n: '카페', ...at, stay: 1 }], items: [{ id: 1, n: '지갑', got: true, found: { n: '카페', ...at, t: 1 } }] });
+  st.trips = [day()]; st.trip = day(); st.places = [{ n: '집', ...at }]; st.finds = [{ d: '2026-12-01', t: '우산', n: '학교', ...at }];
+  T.forgetPlaces();
+  assert.doesNotMatch(JSON.stringify([st.trips, st.trip, st.places, st.finds]), /37\.5|126\.9|"la"|"ln"/);
+  assert.deepEqual([st.trips[0].items[0].found.n, st.trips[0].stops[0].n, st.trip.stops[0].stay, st.finds[0].n, st.places.length, st.trips[0].trail.length], ['카페', '카페', 1, '학교', 0, 0]);
+  st.trips = []; st.trip = null; st.finds = []; clear();
+});
 ok('30일 지난 위치는 지운다', () => { st.trips.push({ tout: Date.now() - 31 * 864e5, trail: [[1, 2, 3, 4]], items: [] }); S.save(); S.load(); assert.equal(st.trips[0].trail.length, 0); clear(); });
 ok('물건 이름을 고치면 두고 온 기록과 찾은 기록도 새 이름을 따라온다', () => {
   T.leave(st.trip, true); T.arrive(st.trip); T.finish(st.trip); st.finds.push({ d: '2026-01-01', t: '우산', k: 'umbrella', n: '카페' });
