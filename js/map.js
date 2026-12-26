@@ -96,9 +96,9 @@ const draw = {
       top: ex ? '예시: 신촌에서 보낸 하루' : t ? '오늘 지나온 길' : '물건을 찾은 곳', fit: ex ? E.stops.map(s => [s.la, s.ln]) : t ? t.trail.map(p => [p[1], p[2]]) : st.places.map(p => [p.la, p.ln]),
       html: `<h2>무엇을 찾나요?</h2>${hot.length ? `<p class="sub hot">${esc(hot.map(x => x.i.n).join(', '))} 찾는 중</p>` : ''}
         <div class="pick">${w.map((x, i) => `<button data-m="want" data-v="${i}"${x.hot ? ' class="hot"' : ''}>${thumb(x.i.k)}<span>${esc(x.i.n)}</span></button>`).join('')}<button data-m="other"><svg class="th" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 10V30M10 20H30"/></svg><span>다른 물건</span></button></div>
-        ${G.gap()}
+        ${ex ? `<div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`, 1)}</div>` : ''}${G.gap()}
         <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
-        <div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`, ex)}</div>`
+        ${ex ? '' : `<div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`)}</div>`}`
     };
   },
   pick() {

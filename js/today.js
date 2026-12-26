@@ -75,7 +75,7 @@ function tip() {
     x = `<div class="rec">${thumb(o.k)}<b>${n}도 챙길까요?</b><button class="up" data-t="up">올리기</button><button class="no" data-t="no" aria-label="${n} 안 챙김"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button><p>${o.p ? G.cite(o.k, o.p) : G.told(o.k, o.w)}</p></div>`;
   } else if (W3.length) {
     const top = W3.find(w => w.p === peek) || W3[0];
-    x = `<ul class="when">${[top, ...W3.filter(w => w !== top)].slice(0, out ? 2 : 3).map(w => `<li>${thumb(w.i.k)}<span>${PLACE[w.p][0]}에서 ${PLACE[w.p][1]}</span><b>${esc(w.i.n)} 확인</b></li>`).join('')}</ul><p>${G.cite(top.i.k, top.p)}</p>`;
+    x = `<ul class="when">${[top, ...W3.filter(w => w !== top)].slice(0, out ? 1 : 3).map(w => `<li>${thumb(w.i.k)}<span>${PLACE[w.p][0]}에서 ${PLACE[w.p][1]}</span><b>${esc(w.i.n)} 확인</b></li>`).join('')}</ul><p>${G.cite(top.i.k, top.p)}</p>`;
   } else x = `<p class="stat"><span>${t.plan.length ? `${t.plan.map(p => PLACE[p][0]).join(', ')}에서 꺼낸다고 한 답이 열 편을 넘는 물건이 지금 진열장에는 없어요.` : '가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 드려요.'}</span></p>`;
   const dry = out ? W.dryAt() : null, um = dry != null && t.items.some(i => i.k === 'umbrella' && !i.miss);
   e.innerHTML = chips + x + (G.data && G.net.state === 'old' ? G.note() : '') + (um ? `<p class="dry">${hourSay(dry)}에 그쳐요. 우산은 그 뒤에 두고 오기 쉬워요.</p>` : '');
@@ -119,6 +119,7 @@ export function render() {
   if (out) skyBar(); else peek = '';
   care = {}; if (out || t.ph === 'away') for (const w of G.watch()) care[w.i.id] ??= w.p;
   tip();
+  const f = $('fact'); f.innerHTML = out ? G.fact() : ''; f.hidden = !f.innerHTML;
   live(); if (app.tab !== 'today') return; shelf(); scene();
 }
 

@@ -31,10 +31,11 @@
     <p id="line">두고 올 물건을 미리 알고, 없어지면 지도로 찾기</p>
     <div id="sky" role="group" aria-label="오늘 날씨와 돌아올 시각"></div>
     <div id="wx" role="status">출근길 현관에서 오늘 가는 곳을 누르면, 거기서 두고 오기 쉬운 물건을 알려 줍니다. 돌아와서 빈자리가 남으면 다닌 곳을 되짚어 지도로 찾습니다.</div>
+    <div id="tip"><!--tip--><p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 346편 중 <b>68편</b>이 ‘지하철’ 이야기를 했어요. 출처 <a href="https://www.genrank.com/ko-kr/q/electronics-audio-best-general-3">GenRank.com</a>, 11.1~12.20 주</p><!--/tip--></div>
   </header>
   <div id="stand"><svg id="shelf" role="group" aria-label="현관 진열장"></svg></div>
   <footer>
-    <div id="tip"><!--tip--><p>지하철에서 내릴 때 이어폰을 확인하세요. AI의 이어폰·헤드폰 답변 346편 중 <b>68편</b>이 ‘지하철’ 이야기를 했어요. 출처 <a href="https://www.genrank.com/ko-kr/q/electronics-audio-best-general-3">GenRank.com</a>, 11.1~12.20 주</p><!--/tip--></div>
+    <div id="fact" hidden></div>
     <button id="live" hidden></button>
     <p id="hint" role="status"></p>
     <div id="btns"></div>
@@ -55,7 +56,7 @@
     <div id="map-b">
       <h2>무엇을 찾나요?</h2>
       <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
-      <!--gap--><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>1,030편</b> 가운데, 잃어버렸을 때 찾는 법도 말한 답은 <b>0편</b>이었어요. 출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주</p><!--/gap-->
+      <!--gap--><p class="sub">지하철, 회사, 비행기처럼 밖에서 쓰는 곳을 말한 AI 답변 <b>1,030편</b> 가운데, 잃어버리는 일까지 말한 답은 32편, 찾는 법도 말한 답은 <b>0편</b>이었어요(분실물 센터, 되찾기, 위치 추적 같은 말로 셌어요). 출처 <a href="https://www.genrank.com/ko-kr/">GenRank.com</a>, 11.1~12.20 주</p><!--/gap-->
     </div>
   </div>
 </section>
