@@ -99,7 +99,7 @@ function setting() {
   $('s-t').onchange = e => { st.trk.on = e.target.checked; st.trk.asked = true; save(); track(); };
   $('s-g').onchange = e => { st.trk.gap = +e.target.value; save(); };
   $('s-w').onchange = e => { st.trk.awake = e.target.checked; save(); track(); };
-  if (!TRIAL) $('s-f').onchange = e => { const f = e.target.files[0]; e.target.value = ''; bring(f); };      // 클로드 안의 시험판은 파일 내려받기가 막혀 있어 두지 않는다
+  if (!TRIAL) $('s-f').onchange = e => { const f = e.target.files[0]; e.target.value = ''; bring(f); };      // 클로드 안의 시험판은 이 방식의 내려받기가 안 될 수 있어 두지 않는다
 }
 
 /* ---------- 내 자료를 파일로 옮기기. 무엇을 담고 어떻게 확인하는지는 js/backup.js */
