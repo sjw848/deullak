@@ -10,9 +10,11 @@ import { moved } from './weather.js';
 import { thumb, guess } from './art.js';
 import { sheet, shut } from './sheet.js';
 import { app } from './app.js';
+import { sources, centerSheet } from './extra.js';
+import { POLICE, compare } from './real.js';
 
-const POLICE = 'https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201', REPORT = 'https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-001';
-const RIDE = /버스|지하철|전철|택시|기차|차$/, QUICK = ['카페', '식당', '학교', '회사', '마트', '버스', '지하철'];
+const REPORT = 'https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-001';
+const METRO = /지하철|전철/, RIDE = /버스|지하철|전철|택시|기차|차$/, QUICK = ['카페', '식당', '학교', '회사', '마트', '버스', '지하철'];
 let mode = 'home', h = null, P = null, map = null, layer = null, pic = null, note = '', done = null, me = null;
 
 /* ---------- 지도 */
@@ -96,8 +98,8 @@ const draw = {
       top: ex ? '예시: 신촌에서 보낸 하루' : t ? '오늘 지나온 길' : '물건을 찾은 곳', fit: ex ? E.stops.map(s => [s.la, s.ln]) : t ? t.trail.map(p => [p[1], p[2]]) : st.places.map(p => [p.la, p.ln]),
       html: `<h2>무엇을 찾나요?</h2>${hot.length ? `<p class="sub hot">${esc(hot.map(x => x.i.n).join(', '))} 찾는 중</p>` : ''}
         <div class="pick">${w.map((x, i) => `<button data-m="want" data-v="${i}"${x.hot ? ' class="hot"' : ''}>${thumb(x.i.k)}<span>${esc(x.i.n)}</span></button>`).join('')}<button data-m="other"><svg class="th" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M20 10V30M10 20H30"/></svg><span>다른 물건</span></button></div>
-        ${ex ? `<div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`, 1)}</div>` : ''}${G.gap()}
-        <p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
+        ${ex ? `<div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`, 1)}</div>` : ''}<p class="how"><b>다닌 곳을 되짚어 찾습니다.</b> 들른 곳마다 “나올 때 있었나요?”를 물어 찾을 곳을 줄이고, AI 답변에서 많이 꺼내 쓴다고 한 곳부터 보여 줘요. 물건이 지금 어디 있는지는 앱도 몰라요.</p>
+        ${G.data ? `<h3 class="rh">지하철에서는 지갑을 제일 많이 잃어요</h3>${compare(G.tb)}<p class="sub src">${sources()}</p>` : ''}<div class="lks">${lk('metro', '지하철에 두고 내렸다면')}</div>${G.gap()}
         ${ex ? '' : `<div class="two">${bt('ex', `예시로 ${Q.n} 찾아보기`)}</div>`}`
     };
   },
@@ -127,12 +129,12 @@ const draw = {
         <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>${G.basis(h.item.k, H.rest(h))}` };
     }
     if (!B) return { top, count, fit: h.stops.map(s => [s.la, s.ln]), html: `${strip(0)}<h2>들른 곳에는 없었어요</h2><p class="sub">누가 주워서 맡겼을 수 있어요. 주운 물건에도 없으면 분실 신고를 해 두세요.</p>
-      <div class="two">${police()}<a class="b on" href="${REPORT}" target="_blank" rel="noopener" data-rep>분실 신고</a></div><div class="lks">${lk('copy', '적을 것 복사')}${un}${lk('restart', '처음부터 다시')}</div><p class="sub" id="cp" role="status">신고는 경찰민원24에서 로그인하고 해요.</p>
+      <div class="two">${police()}<a class="b on" href="${REPORT}" target="_blank" rel="noopener" data-rep>분실 신고</a></div><div class="lks">${lk('copy', '적을 것 복사')}${h.stops.some(s => METRO.test(s.n)) ? lk('metro', '지하철 유실물센터') : ''}${un}${lk('restart', '처음부터 다시')}</div><p class="sub" id="cp" role="status">신고는 경찰민원24에서 로그인하고 해요.</p>
       <h3 class="rh">신고할 때 적을 것</h3><dl class="rep">${report().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` };
     const f = H.rest(h).slice(1), g = T.foundAt(B.n, h.item.n), why = g.same ? `전에도 여기서 ${josa(it, '을', '를')} ${g.same}번 찾았어요.` : g.other ? '전에 다른 물건을 여기서 찾은 적이 있어요.' : n === 1 ? '남은 곳이 여기뿐이에요.' : '', u = use(G.tb, h.item.k, placeOf(B.n));
     return {
       top, count, fit: where, html: `${strip(0)}<h2>${esc(B.n)}부터 찾아보세요</h2><p class="sub">${h.plain || B.way ? '' : `${spanSay(B.t0, B.t1)}, ${durSay(B.t1 - B.t0)}${B.ride ? ' 동안 탐' : ' 머묾'}. `}${why}${f.length ? ` 다음은 ${esc(f.map(s => s.n).join(', '))}.` : ''}${B.ride ? ' 내린 뒤라면 유실물센터에 먼저 물어보세요.' : ''}</p>
-        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>${u ? `<p class="sub gr">${G.cite(h.item.k, placeOf(B.n))}</p>` : G.basis(h.item.k, H.rest(h))}`
+        <div class="two">${B.ride ? police(1) : bt('go', '찾아가기', 1)}${bt('found', '여기서 찾았어요')}</div><div class="lks">${lk('gone', '여기엔 없어요')}${METRO.test(B.n) ? lk('metro', '지하철 유실물센터') : ''}${un}${nick(B)}${B.ride ? '' : `<a class="lk" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`}</div>${u ? `<p class="sub gr">${G.cite(h.item.k, placeOf(B.n))}</p>` : G.basis(h.item.k, H.rest(h))}`
     };
   },
   nav() {
@@ -200,6 +202,7 @@ function look(r) {
 }
 
 const acts = {
+  metro: () => centerSheet(),
   want: b => { const w = wants()[+b.dataset.v]; hunt(w.i, w.trip); },
   other: () => { sheet(`<h2>무엇을 찾나요?</h2><div class="new"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div><div class="two"><button class="b" data-a="x">닫기</button><button class="b on" data-a="ok">지도로 찾기</button></div>`, { ok: () => ok() }); const ok = () => { const n = $('nn').value.trim(); if (!n) return $('nn').focus(); shut(); hunt({ n, k: st.things.find(x => x.n === n)?.k || guess(n) }); }; $('nn').oninput = () => { $('pv').innerHTML = thumb(guess($('nn').value)); }; $('nn').onkeydown = e => { if (e.key === 'Enter') ok(); }; },
   ex: () => { h = H.make({ tb: G.tb, item: P?.item && !P.trip ? P.item : sample(), ...H.example() }); h.home = H.example().home; P = null; mode = 'hunt'; render(); },

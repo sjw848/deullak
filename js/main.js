@@ -1,4 +1,4 @@
-import { st, load, save, $ } from './store.js';
+import { st, load, save, $, TRIAL } from './store.js';
 import { app } from './app.js';
 import { toast, hush } from './sheet.js';
 import * as W from './weather.js';
@@ -33,6 +33,8 @@ addEventListener('full', () => toast('저장 공간이 모자라요. 안 쓰는 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && app.tab === 'today') today.render(); });
 
 app.show('today'); trail.track(); save();
+/* 한 번 연 뒤에는 인터넷이 없어도 열리게 (sw.js). 시험판(claude.ai 안)에서는 쓰지 않는다 */
+if (!TRIAL) navigator.serviceWorker?.register('sw.js').catch(e => console.warn('sw', e));
 W.start(() => app.tab === 'today' && today.render());
 const news = () => app.tab === 'today' ? today.render() : app.tab === 'map' && map.refresh();
 G.load(news).then(news, e => { console.warn('GenRank', e); news(); });

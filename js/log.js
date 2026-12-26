@@ -3,6 +3,7 @@ import { st, save, $, esc, dayKey, mdSay, spanSay, WD, weekday } from './store.j
 import * as T from './trip.js';
 import { thumb } from './art.js';
 import { app } from './app.js';
+import { remindSheet } from './extra.js';
 
 let y, m, sel = null;
 const lostIn = t => t.items.filter(i => i.got && !i.home);
@@ -23,7 +24,8 @@ export function render() {
   $('lg-c').innerHTML = c;
   const ts = by[sel] || [];
   $('lg-d').innerHTML = ts.length ? ts.map(t => { const l = lostIn(t); return `<div class="trip"><b>${mdSay(t.date)} ${spanSay(t.tout, t.tback || t.tout)}</b><ul>${T.taken(t).map(i => `<li class="${l.includes(i) ? i.found ? 'fnd' : 'no' : ''}">${thumb(i.k)}${esc(i.n)}${l.includes(i) ? `<small>${i.found ? `${esc(i.found.n || '')}${i.found.n ? '에서 ' : ''}찾음` : '못 찾음'}</small>` : ''}</li>`).join('')}</ul></div>`; }).join('')
-    : `<p class="sub">${R.length ? '날짜를 누르면 그날 챙긴 물건이 나와요.' : '아직 기록이 없어요. 오늘 화면에서 물건을 챙겨 나가면 여기에 쌓여요.'}</p>`;
+    : R.length ? '<p class="sub">날짜를 누르면 그날 챙긴 물건이 나와요.</p>' : `<p class="sub">아직 기록이 없어요. 오늘 물건을 챙겨 나갔다가 돌아오면 여기에 하루씩 쌓여요.</p>
+      <div class="two"><button class="b on" data-go="today">챙기러 가기</button>${st.remind ? '' : '<button class="b" data-go="remind">아침 알림 받기</button>'}</div>`;
 
   /* 자주 두고 온 것: 그 물건을 찾은 장소만 센다 */
   const th = {}, wd = Array(7).fill(0); let n = 0;
@@ -36,5 +38,6 @@ export function init() {
   const move = d => { m += d; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } sel = null; render(); };
   $('lg-p').onclick = () => move(-1); $('lg-n').onclick = () => move(1);
   $('lg-c').onclick = e => { const k = e.target.closest('[data-d]')?.dataset.d; if (k) { sel = sel === k ? null : k; render(); } };
+  $('lg-d').onclick = e => { const g = e.target.closest('[data-go]')?.dataset.go; if (g === 'today') app.show('today'); if (g === 'remind') remindSheet(); };
   $('lg-m').onclick = e => { const b = e.target.closest('button'); if (!b) return; const l = T.lostNow()[+(b.dataset.h ?? b.dataset.f)]; if (b.dataset.h) return app.hunt(l.item, l.trip); T.found(l.trip, l.item, null); save(); render(); };
 }

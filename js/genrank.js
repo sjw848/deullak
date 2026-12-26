@@ -68,12 +68,11 @@ export function basis(k, stops) {
   return `<p class="sub gr"><b>꺼내 쓴 곳부터 찾아요.</b> ${cite(k, U.placeOf(l[0].s.n))}</p>${net.state === 'old' ? note() : ''}`;
 }
 /* 물건 찾기 지도에 보이는 사실: AI는 들고 나가라고만 하고, 잃어버린 뒤는 말하지 않는다 */
-export const fact = () => { const o = data?.all.outside; return o ? `<p>밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 중 찾는 법은 <b>${num(o.find)}편</b>. 출처 ${link('', 'GenRank.com')}, ${weeks()}</p>` : ''; };
 const RULE = 'https://github.com/sjw848/deullak/blob/main/scripts/genrank.mjs';
 export const gap = () => {
   const o = data?.all.outside; if (!o) return note();
   const top = Object.entries(data.questions || {}).sort((a, b) => (b[1].outside?.lost || 0) - (a[1].outside?.lost || 0))[0];
-  return `<div class="gap2"><p><b>${num(o.n)}</b><span>밖에서 쓰는 곳을<br>말한 AI 답변</span></p><p class="z"><b>${num(o.find)}</b><span>그중 잃어버렸을 때<br>찾는 법도 말한 답</span></p></div>
+  return `<p class="found">밖에서 쓰는 곳을 말한 AI 답변 <b>${num(o.n)}편</b> 가운데, 잃어버렸을 때 찾는 법까지 말한 답은 <b>${num(o.find)}편</b>이에요.</p>
     <p class="sub">${o.lost ? `잃어버리는 일까지 말한 답은 ${num(o.lost)}편 있었어요. ` : ''}출처 ${link('', 'GenRank.com')}, ${weeks()}. 들고 다니는 물건 답변 ${num(data.all.answers)}편에서 셌어요.</p>
     <details class="rule"><summary>어떻게 셌는지 보기</summary>
       <dl><dt>밖에서 쓰는 곳</dt><dd>지하철, 버스, 카페, 회사, 비행기 같은 14곳 가운데 하나라도 말한 답. 질문에 이미 든 곳은 세지 않아요.</dd>

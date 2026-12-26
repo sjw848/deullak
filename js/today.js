@@ -9,6 +9,7 @@ import { cabinet } from './shelf.js';
 import { thumb } from './art.js';
 import { sheet, shut, toast, hush } from './sheet.js';
 import { addSheet } from './things.js';
+import { teaser, compareSheet, remindSheet } from './extra.js';
 import { placeSheet } from './place.js';
 import { app } from './app.js';
 
@@ -91,6 +92,8 @@ function live() {
 }
 
 const btn = (id, x, on) => `<button class="b${on ? ' on' : ''}" data-b="${id}">${x}</button>`, back = '<button class="lk" data-b="undo">잘못 눌렀어요</button>';
+/* 다 끝난 화면에서: 내일도 열게 하는 알림. 이미 넣었으면 다시 묻지 않는다 */
+const last = undo => { const r = st.remind ? '' : '<button class="lk" data-b="remind">평일 아침에 알려 주기</button>'; return r && undo ? `<div class="pair">${r}${undo}</div>` : r + undo; };
 /* 때마다 제목, 도움말, 단추 */
 function words(t) {
   const all = T.ready(t).length, got = T.taken(t).length, miss = T.left(t).filter(i => !i.found).length;
@@ -105,8 +108,8 @@ function words(t) {
     if (miss > 1) return [`${cnt(miss)} 남았어요`, '가져온 물건을 마저 누르세요.', btn('none', '나머지는 없어요') + btn('all', '다 있어요', 1) + back];
     return ['하나가 비었어요', `${josa(esc(T.left(t)[0].n), '이', '가')} 아직 안 돌아왔어요.`, btn('all', '여기 있어요') + btn('none', '지도로 찾기', 1) + back];
   }
-  if (!miss) return [t.items.some(i => i.found) ? '모두 찾았어요' : `${cnt(got)} 그대로예요`, '오늘 기록에 남겼어요.', btn('again', '또 나가기', 1) + (t.items.some(i => i.found) ? '' : back)];
-  return [miss === 1 ? '하나를 두고 왔어요' : `${cnt(miss)}를 두고 왔어요`, '찾으면 지도에서 ‘여기서 찾았어요’를 눌러 주세요.', btn('again', '또 나가기') + btn('map', '지도로 찾기', 1) + (t.items.some(i => i.found) ? '' : back)];
+  if (!miss) return [t.items.some(i => i.found) ? '모두 찾았어요' : `${cnt(got)} 그대로예요`, '오늘 기록에 남겼어요.', btn('again', '또 나가기', 1) + last(t.items.some(i => i.found) ? '' : back)];
+  return [miss === 1 ? '하나를 두고 왔어요' : `${cnt(miss)}를 두고 왔어요`, '찾으면 지도에서 ‘여기서 찾았어요’를 눌러 주세요.', btn('again', '또 나가기') + btn('map', '지도로 찾기', 1) + last(t.items.some(i => i.found) ? '' : back)];
 }
 
 export function render() {
@@ -118,8 +121,10 @@ export function render() {
   $('line').hidden = $('sky').hidden = $('wx').hidden = !out;
   if (out) skyBar(); else peek = '';
   care = {}; if (out || t.ph === 'away') for (const w of G.watch()) care[w.i.id] ??= w.p;
+  /* 지하철 지갑은 AI 답변에 없어도 챙기라고 한다: 실제로 제일 많이 잃는 물건이라서(js/real.js) */
+  if ((out || t.ph === 'away') && t.plan?.includes('subway')) { const w = t.items.find(i => i.k === 'wallet' && !i.miss && (out || i.got)); if (w) care[w.id] ??= 'subway'; }
   tip();
-  const f = $('fact'); f.innerHTML = out ? G.fact() : ''; f.hidden = !f.innerHTML;
+  const f = $('fact'); f.innerHTML = out ? teaser(t.plan || []) : ''; f.hidden = !f.innerHTML;
   live(); if (app.tab !== 'today') return; shelf(); scene();
 }
 
@@ -143,6 +148,7 @@ const acts = {
   none: () => { T.finish(st.trip); save(); render(); huntLost(st.trip); },
   map: () => huntLost(st.trip),
   again: () => { T.fresh(); save(); render(); },
+  remind: () => remindSheet(),
   undo: () => { const t = st.trip; ({ away: T.unleave, back: T.unarrive, done: T.unfinish })[t.ph]?.(t); save(); track(); render(); }
 };
 export function init() {
@@ -181,6 +187,7 @@ export function init() {
     else { const x = { id: st.next++, n: G.nameOf(o.k), k: o.k, w: o.p ? 'always' : o.w }; st.things.push(x); dropped = x.id; toast(`${josa(x.n, '을', '를')} 오늘 진열장과 내 물건에 넣었어요.`); }
     save(); render();
   };
+  $('fact').onclick = e => { if (e.target.closest('[data-cmp]')) compareSheet(); };
   $('live').onclick = () => { if (!st.trk.on) { st.trk.on = st.trk.asked = true; save(); track(); } else if (st.trip.trail.length) app.show('map'); };
   new ResizeObserver(() => { const e = $('stand'); if (e.clientWidth && (Math.abs(e.clientWidth - W0) > 1 || Math.abs(e.clientHeight - H0) > 1)) { shelf(); scene(); } }).observe($('stand'));
 }

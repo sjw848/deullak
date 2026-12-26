@@ -31,6 +31,10 @@ ok('낮은 화면에서도 이름표가 잘리지 않게 좁은 칸은 두 줄�
   const cells = [['지갑', 'wallet', '매일'], ['장갑', 'gloves', '체감 1°'], ['보조배터리', 'battery', '비행기 확인'], ['이어폰', 'earbuds', '지하철 확인']].map(([n, k, y], id) => ({ id: id + 1, n, k, y })).concat({ plus: true, say: '더하기' });
   for (const [w, h] of [[335, 180], [350, 190], [320, 150], [350, 300]]) { const r = cabinet(cells, w, h); assert.equal(r.svg.includes('…'), false, `${w}x${h} 잘림`); assert.ok(r.cols <= 3, `${w}x${h} 한 줄 ${r.cols}칸`); }
 });
+ok('자리가 있으면 네 칸을 두 줄로 놓아 세로로 긴 빈 칸을 만들지 않는다', () => {
+  const cells = [{ id: 1, n: '지갑', k: 'wallet', y: '매일' }, { id: 2, n: '장갑', k: 'gloves', y: '체감 1°' }, { id: 3, n: '보조배터리', k: 'battery', y: '밤 10시 귀가' }, { plus: true }];
+  for (const [w, h] of [[366, 241], [366, 261]]) assert.equal(cabinet(cells, w, h).cols, 2, `${w}x${h}`);
+});
 /* ---------- GenRank.com 자료 */
 const U = await import('../js/use.js'), { count } = await import('./genrank.mjs');
 const ask = (text, ...a) => ({ question: { slug: text, text }, responses: a.map(t => ({ status: 'ok', response_text: t })) });
@@ -61,4 +65,36 @@ ok('찾기 지도는 AI 답변에 많이 나온 곳을 먼저 보여 준다', ()
 const { readFileSync } = await import('node:fs'); globalThis.fetch = async u => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL('../' + u, import.meta.url))) });
 const R = await import('../js/region.js'); await R.load();
 ok('위치로 지역을 알아내고 이름으로 찾는다', () => { for (const [n, la, ln] of [['전주', 35.8242, 127.148], ['완주', 35.9047, 127.1622], ['부산', 35.1151, 129.0415], ['경기 광주', 37.4294, 127.2551], ['제주', 33.5104, 126.4914], ['', 35.68, 139.76]]) assert.equal(R.nameAt(la, ln), n); for (const g of R.find('경')) assert.equal(R.nameAt(g.la, g.ln), g.n); const j = R.find('제주')[0]; assert.ok(j.la > 33.45, '제주는 한라산이 아니라 시내'); assert.equal(R.find('전주시')[0].n, '전주'); assert.equal(R.find('고성').length, 2); assert.equal(R.find('없는곳').length, 0); });
+/* ---------- 실제 통계와 AI 답변 견주기, 알림, 이름표 */
+const Rl = await import('../js/real.js'), Mk = await import('../js/make.js');
+const sub = (n, of) => ({ answers: of, at: { subway: { n, of, top: n, slug: 's' } }, qs: ['s'] });
+ok('실제로 많이 잃은 물건 옆에, AI가 그 곳을 말한 답을 센 만큼 놓는다. 0편과 안 물어본 것은 다르다', () => {
+  const r = Rl.rows({ wallet: sub(0, 58), bag: sub(15, 405), earbuds: sub(68, 346) });
+  assert.deepEqual(r.map(x => [x.n, x.real, x.ai?.n ?? null]), [['지갑', 36387, 0], ['옷', 27226, null], ['가방', 20662, 15], ['휴대전화', 19966, null], ['이어폰', null, 68]]);
+});
+ok('지갑 한 줄은 AI 답변 수에 맞춰 말한다. 자료가 없으면 아무 말도 하지 않는다', () => {
+  assert.match(Rl.headline({ wallet: sub(0, 58) }), /답 58편.*지하철 얘기가 한 번도 없어요/); assert.match(Rl.headline({ wallet: sub(3, 58) }), /58편 중 지하철 얘기는 3편뿐/); assert.equal(Rl.headline({}), '');
+});
+ok('내 물건은 곳이 나온 것, 곳마다 다섯 편이 안 되는 것, 재지 않는 것으로 나뉘고 하나도 빠지지 않는다', () => {
+  const t = { gloves: sub(29, 58), lipbalm: sub(1, 57) }, s = U.sort(t, [{ n: '장갑', k: 'gloves' }, { n: '립밤', k: 'lipbalm' }, { n: '우산', k: 'umbrella' }]);
+  assert.deepEqual([s.on.map(q => q.x.n), s.few.map(x => x.n), s.off.map(x => x.n)], [['장갑'], ['립밤'], ['우산']]);
+});
+ok('알림은 다음 평일 그 시각부터 월~금 반복이다', () => {
+  const sat = new Date(2026, 11, 26, 21, 0), mon = new Date(2026, 11, 28, 7, 0), late = new Date(2026, 11, 28, 9, 0);
+  assert.equal(Mk.first('08:30', sat), '20261228T083000'); assert.equal(Mk.first('08:30', mon), '20261228T083000'); assert.equal(Mk.first('08:30', late), '20261229T083000');
+  const f = Mk.ics('08:30', 'https://a.b/c/', sat); assert.match(f, /^BEGIN:VCALENDAR\r\n/); assert.match(f, /DTSTART:20261228T083000\r\n/); assert.match(f, /RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\r\n/); assert.match(f, /BEGIN:VALARM\r\n[\s\S]*TRIGGER:PT0M\r\n/); assert.match(f, /https:\/\/a\.b\/c\//);
+  const g = new URL(Mk.gcal('08:30', 'https://a.b/c/', sat)); assert.equal(g.host, 'calendar.google.com'); assert.equal(g.searchParams.get('dates'), '20261228T083000/20261228T084000'); assert.equal(g.searchParams.get('recur'), 'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR');
+});
+ok('이름표는 휴대전화 번호나 카카오톡 오픈채팅 주소만 담는다', () => {
+  assert.equal(Mk.tag(' 010-1234-5678 ').qr, 'SMSTO:01012345678:주운 물건 때문에 연락드려요.'); assert.equal(Mk.tag('010-1234-5678').show, '문자 010-1234-5678');
+  assert.equal(Mk.tag('https://open.kakao.com/o/sAbC123').qr, 'https://open.kakao.com/o/sAbC123'); assert.equal(Mk.tag('open.kakao.com/o/sAbC123').show, '카카오톡 오픈채팅');
+  for (const x of ['', '12345', 'https://evil.example/o/1', 'https://open.kakao.com.evil.com/o/x', '02-123-4567', '010-1234-56789012']) assert.equal(Mk.tag(x), null, x);
+});
+/* 오프라인용 목록에서 파일 하나가 빠지거나 없는 이름이 들어가면, 끊겼을 때 화면이 안 뜨거나 담기가 통째로 실패한다 */
+const { readdirSync, existsSync } = await import('node:fs'), at = p => new URL('../' + p, import.meta.url);
+ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 파일은 없다', () => {
+  const SHELL = new Function('return ' + /const SHELL = (\[[\s\S]*?\]);\n/.exec(readFileSync(at('sw.js'), 'utf8'))[1])();
+  for (const f of SHELL) assert.ok(existsSync(at(f === './' ? 'index.html' : f)), '없는 파일 ' + f);
+  for (const f of [...readdirSync(at('js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f), ...readdirSync(at('js/vendor')).map(f => 'js/vendor/' + f), 'css/app.css']) assert.ok(SHELL.includes(f), '목록에 없음 ' + f);
+});
 console.log(`${n}개 모두 통과`);

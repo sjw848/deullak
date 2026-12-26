@@ -2,7 +2,7 @@
 import { st, save, wipe, $, esc, josa, mdSay, TRIAL } from './store.js';
 import * as T from './trip.js';
 import * as G from './genrank.js';
-import { spots, PLACE, measured } from './use.js';
+import { spots, PLACE, sort, SHOW } from './use.js';
 import { cabinet } from './shelf.js';
 import { thumb, guess, ART } from './art.js';
 import { sheet, shut, toast } from './sheet.js';
@@ -11,6 +11,7 @@ import { refresh } from './weather.js';
 import { placeSheet } from './place.js';
 import { track } from './trail.js';
 import { app } from './app.js';
+import { tagSheet, remindSheet, install, standalone } from './extra.js';
 
 const WHEN = { always: '매일', rain: '비 올 때', cold: '추울 때', dry: '건조할 때', sun: '햇볕 셀 때', late: '늦게 올 때' };
 const whenBtns = w => `<div class="chips three" role="group" aria-label="언제 챙길까요">${Object.entries(WHEN).map(([k, n]) => `<button data-a="w" data-v="${k}" aria-pressed="${k === w}">${n}</button>`).join('')}</div>`;
@@ -50,9 +51,10 @@ export function addSheet(today, done) {
 }
 
 function item(id) {
-  const x = st.things.find(t => t.id === id), l = T.lostOf(x.n), miss = T.lostNow().find(q => q.item.n === x.n), sp = spots(G.tb, x.k)[0], fact = sp?.n >= 5 ? G.cite(x.k, sp.p) : G.told(x.k, x.w) || G.told(x.k, 'always');
+  const x = st.things.find(t => t.id === id), l = T.lostOf(x.n), miss = T.lostNow().find(q => q.item.n === x.n), sp = spots(G.tb, x.k)[0], fact = sp?.n >= SHOW ? G.cite(x.k, sp.p) : G.told(x.k, x.w) || G.told(x.k, 'always');
   sheet(`<div class="big">${thumb(x.k)}</div><h2>${esc(x.n)}</h2>${miss ? `<p class="sub hot">${mdSay(miss.trip.date)}에 두고 온 뒤 아직 못 찾았어요.</p>` : ''}
     <div class="two"><label class="b">사진으로 바꾸기<input type="file" id="tf" accept="image/*"></label><button class="b on" data-a="hunt">지도로 찾기</button></div>
+    <button class="b wide" data-a="tag">QR 이름표 만들기</button>
     <h3>언제 챙길까요?</h3>${whenBtns(x.w)}
     <h3>특징</h3><input type="text" id="tm" class="wide" maxlength="40" value="${esc(x.memo || '')}" placeholder="예: 손잡이에 파란 끈" aria-label="특징">
     <h3>잃어버린 적</h3>${l.length ? `<ul class="hist">${l.slice(0, 6).map(q => `<li><span>${mdSay(q.d)}</span><em class="${q.ok ? 'ok' : ''}">${q.ok ? (q.at ? `${esc(q.at)}에서 찾음` : '찾음') : '찾는 중'}</em></li>`).join('')}</ul>` : '<p class="sub">아직 없어요.</p>'}
@@ -60,6 +62,7 @@ function item(id) {
     <button class="lk" data-a="del">내 물건에서 빼기</button>`,
     {
       w: b => { x.w = b.dataset.v; press(x.w); save(); render(); },
+      tag: () => tagSheet(x),
       hunt: () => { shut(); miss ? app.hunt(miss.item, miss.trip) : app.hunt({ n: x.n, k: x.k }); },
       del: b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `정말 ${josa(x.n, '을', '를')} 뺄까요? 기록은 남아요`; return; } st.things = st.things.filter(t => t !== x); clean(); save(); shut(); render(); }
     });
@@ -77,12 +80,15 @@ function setting() {
     <label class="row">기록 간격<select id="s-g">${[1, 5, 10, 30].map(n => `<option value="${n}"${n === st.trk.gap ? ' selected' : ''}>${n}분마다</option>`).join('')}</select></label>
     <label class="row">기록하는 동안 화면 켜 두기<input type="checkbox" id="s-w"${st.trk.awake ? ' checked' : ''}></label>
     <p class="sub" id="s-m" role="status">나간 뒤부터 돌아올 때까지, 앱이 화면에 떠 있을 때만 기록해요. 화면을 끄거나 다른 앱을 보면 멈춰요.</p>
+    <div class="row">평일 아침 알림<button class="gear" data-a="remind">${st.remind ? '다시 넣기' : '넣기'}</button></div>
+    ${standalone() ? '' : '<div class="row">홈 화면에 두기<button class="gear" data-a="install">두기</button></div>'}
     <h3>내 자료</h3><p class="sub">물건, 사진, 위치, 기록은 이 폰에만 있어요. 위치는 30일 뒤 지워져요. 지도를 보거나 길을 찾으면 보이는 구역의 자료를 아래 서버에서 받아요.</p>
     <button class="lk" data-a="trail">위치 기록 지우기</button> <button class="lk" data-a="wipe">모두 지우고 처음부터</button>
     <h3>자료 출처</h3><ul class="plain src"><li>AI 답변: 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a></li><li>날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>지역 경계: 통계청 행정구역 경계 2018, 시내 자리: GeoNames (CC BY 4.0)</li><li>지도: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a></li><li>걷는 길: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>
     <div class="two"><button class="b on" data-a="x">닫기</button></div>`,
     {
       place: () => placeSheet(setting),
+      remind: () => remindSheet(), install: () => install(),
       trail: b => sure(b, '지나온 길과 장소를 정말 지울까요?', () => { for (const t of T.records()) t.trail = []; st.trip.trail = []; st.places = []; save(); b.textContent = '지웠어요'; }),
       wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); T.roll(); refresh(true); shut(); app.show('today'); })
     }, render);
@@ -104,9 +110,10 @@ export function render() {
 /* 내 물건마다: AI가 가장 많이 꺼내 쓴다고 한 곳 */
 function facts() {
   if (!G.data) { $('ai').innerHTML = G.note(); return; }
-  const l = st.things.map(x => ({ x, s: spots(G.tb, x.k)[0] })), on = l.filter(q => q.s?.n >= 5), off = l.filter(q => !measured(G.tb, q.x.k)).map(q => q.x.n);
+  const { on, few, off } = sort(G.tb, st.things), names = l => esc(l.map(x => x.n).join(', '));
   $('ai').innerHTML = `${G.net.state === 'old' ? G.note() : ''}${on.length ? `<ul class="ais">${on.map(({ x, s }) => `<li>${thumb(x.k)}<span><b>${esc(x.n)}</b>${G.askLink(s.slug, `답변 ${G.num(s.of)}편 중 ${G.num(s.n)}편`)}</span><em>${PLACE[s.p][0]}</em></li>`).join('')}</ul>` : '<p class="sub">내 물건 가운데 답변에 꺼내 쓰는 곳이 나온 것이 아직 없어요.</p>'}
-    ${off.length ? `<p class="sub">${esc(off.join(', '))}: GenRank.com이 재지 않는 물건이에요.</p>` : ''}
+    ${few.length ? `<p class="sub">${names(few)}: 답변이 말한 곳이 ${SHOW}편을 넘지 않아 곳을 정하지 않았어요.</p>` : ''}
+    ${off.length ? `<p class="sub">${names(off)}: GenRank.com이 재지 않는 물건이에요.</p>` : ''}
     <p class="sub">출처 ${G.link('', 'GenRank.com')}, ${G.weeks()} 측정. 답변에 나온 낱말로 셌어요.</p>`;
 }
 export function init() {
