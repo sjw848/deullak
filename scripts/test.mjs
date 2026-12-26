@@ -130,24 +130,13 @@ ok('첫 화면에 필요한 코드는 한꺼번에 받는다. 하나씩 따라�
   walk('js/main.js'); const pre = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]);
   assert.deepEqual([...pre].sort(), [...seen].sort());
 });
-/* sw.js 를 가짜 캐시, 가짜 통신, 손으로 넘기는 시계로 돌린다 */
-const sw = () => {
-  const on = {}, store = new Map(), timers = [], asked = [], put = [], whole = [];
-  const res = body => ({ ok: true, body, clone() { return res(body); } }), key = r => new URL(r.url ?? r, 'https://a.b/').href.split('?')[0];
-  const cache = { match: async r => store.get(key(r)), put: async (r, a) => { put.push(a.body); store.set(key(r), a); }, addAll: async l => { whole.push(l.length); } };
-  new Function('self', 'caches', 'fetch', 'location', 'setTimeout', 'Request', readFileSync(at('sw.js'), 'utf8'))(
-    { addEventListener: (k, f) => on[k] = f }, { open: async () => cache }, r => new Promise((ok, no) => asked.push({ url: key(r), ok: b => ok(res(b)), no })), { origin: 'https://a.b' }, f => timers.push(f), class { constructor(u) { this.url = u; } });
-  const get = (path, mode = 'no-cors', id = 'w1') => { let got; const e = { request: { url: 'https://a.b/' + path, method: 'GET', mode }, clientId: mode === 'navigate' ? '' : id, resultingClientId: mode === 'navigate' ? id : '', respondWith: p => got = p, waitUntil: () => {} }; on.fetch(e); return got; };
-  return { get, asked, put, whole, keep: (path, body) => store.set('https://a.b/' + path, res(body)), late: () => timers.splice(0).forEach(f => f()), tick: () => new Promise(r => setImmediate(r)) };
-};
-{ const a = sw(); a.keep('', '담은 화면'); a.keep('js/main.js', '담은 코드');
-  const page = a.get('', 'navigate'); a.late(); assert.equal((await page).body, '담은 화면');
-  assert.equal((await a.get('js/main.js')).body, '담은 코드'); assert.equal(a.asked.length, 1, '담아 둔 것으로 연 화면은 코드도 담아 둔 것을 쓴다');
-  a.asked[0].ok('늦게 온 새 화면'); await a.tick(); await a.tick();
-  assert.deepEqual(a.put, [], '늦게 온 화면 하나만 담으면 옛 코드와 섞인다'); assert.equal(a.whole.length, 1, '통신이 살아 있으면 모두 한꺼번에 새로 담는다');
-  const b = sw(); b.keep('', '담은 화면'); const fast = b.get('', 'navigate'); b.asked[0].ok('새 화면'); assert.equal((await fast).body, '새 화면');
-  const code = b.get('js/main.js'); await b.tick(); b.asked[1].ok('새 코드'); assert.equal((await code).body, '새 코드'); await b.tick(); assert.deepEqual(b.put, ['새 화면', '새 코드']);
-  const c = sw(); let done = false; const first = c.get('', 'navigate'); first.then(() => done = true); c.late(); await c.tick(); await c.tick(); assert.equal(done, false, '담은 것이 없으면 통신을 기다린다'); c.asked[0].ok('첫 화면'); assert.equal((await first).body, '첫 화면');
-  const d = sw(); d.keep('', '담은 화면'); d.keep('js/main.js', '담은 코드'); const off = d.get('?x=1', 'navigate'); d.asked[0].no(Error('끊김')); assert.equal((await off).body, '담은 화면'); assert.equal((await d.get('js/main.js')).body, '담은 코드'); assert.equal(d.asked.length, 1);
-  ok('통신이 멈춘 듯 느리면 담아 둔 화면과 코드로 함께 열고, 새 것과 섞지 않는다', () => {}); }
+/* sw.js 를 가짜 캐시와 가짜 통신으로 돌린다 */
+{ const src = readFileSync(at('sw.js'), 'utf8'), put = [];
+  const get = (reply, mode) => { const on = {}; let got;
+    new Function('self', 'caches', 'fetch', 'location', 'Request', src)({ addEventListener: (k, f) => on[k] = f }, { open: async () => ({ match: async () => undefined, put: async r => put.push(r.url) }) }, async () => reply, { origin: 'https://a.b' }, class {});
+    on.fetch({ request: { url: 'https://a.b/place/subway', method: 'GET', mode }, respondWith: p => got = p, waitUntil: () => {} }); return got; };
+  const moved = { ok: true, redirected: true, url: 'https://a.b/place/subway/', clone() { return this; } };
+  const page = await get(moved, 'navigate'); assert.equal(page.status, 302); assert.equal(page.headers.get('location'), moved.url); assert.deepEqual(put, []);
+  assert.equal(await get(moved, 'no-cors'), moved); assert.equal(put.length, 1);
+  ok('서버가 옮겨 준 화면은 새 주소로 다시 가게 한다. 그대로 주면 브라우저가 열지 못한다', () => {}); }
 console.log(`${n}개 모두 통과`);

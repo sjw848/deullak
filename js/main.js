@@ -1,4 +1,4 @@
-import { st, load, save, wipe, $, TRIAL } from './store.js';
+import { st, load, save, $, TRIAL } from './store.js';
 import { app } from './app.js';
 import { toast, hush } from './sheet.js';
 import * as W from './weather.js';
@@ -11,11 +11,8 @@ import * as map from './map.js';
 import * as things from './things.js';
 import * as log from './log.js';
 
-/* 저장한 것이 깨져 여는 중에 멈추면(index.html 의 appGuard) 비우고 열 수 있게 한다. 비우기 전 것은 ‘-broken’ 이름으로 남겨 둔다 */
-window.appGuard?.reset(() => {
-  try { for (const k of Object.keys(localStorage)) if (/^deullak.*-2$/.test(k)) localStorage.setItem(k + '-broken', localStorage.getItem(k)); } catch (e) { console.warn(e); }
-  wipe();
-});
+/* AbortSignal.timeout 이 없는 브라우저(iOS 15)에서는 날씨, 자료, 지역, 길 받기가 모두 실패한다. 없을 때만 같은 것을 만든다 */
+AbortSignal.timeout ??= ms => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 load();
 const TABS = ['today', 'map', 'things', 'log'];
 app.hunt = map.hunt;
