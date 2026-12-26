@@ -69,17 +69,18 @@ export function tagSheet(x) {
 }
 
 let cal = '';
-/* 캘린더에 정말 들어갔는지는 앱이 알 수 없다. 누른 뒤에 남은 일을 창에 적고, 닫으면 done(넣기를 눌렀는지)을 부른다 */
+/* 캘린더에 정말 들어갔는지는 앱이 알 수 없다. 누른 뒤에 남은 일을 창에 적고, 닫으면 done(넣기를 눌렀는지)을 부른다.
+   구글 캘린더 링크에는 알림 시점을 담지 않아, 새 일정이 언제 울리는지는 그 캘린더의 설정을 따른다(https://support.google.com/calendar/answer/37242) */
 export function remindSheet(done) {
   let added = false;
-  sheet(`<h2>평일 아침에 알려 드릴까요?</h2><p class="sub">쓰는 캘린더에 월~금 알림이 하나 생겨요. 일정 안의 주소를 누르면 들락날락이 열려요. 그만 받으려면 그 일정을 지우세요.</p>
-    <label class="row">알릴 시각<input type="time" id="rm" value="${st.remind || '08:00'}"></label>
+  sheet(`<h2>평일 아침 일정을 넣을까요?</h2><p class="sub">쓰는 캘린더에 월~금 일정이 하나 생겨요. 일정 안의 주소를 누르면 들락날락이 열려요. 그만 받으려면 그 일정을 지우세요.</p>
+    <label class="row">일정 시각<input type="time" id="rm" value="${st.remind || '08:00'}"></label>
     <div class="two"><a class="b on" id="rg" data-a="added" target="_blank" rel="noopener">구글 캘린더에 넣기</a></div><div class="two"><a class="b" id="ri" data-a="added" download="deullak.ics">캘린더 파일 받기</a></div>
-    <p class="sub" id="rs" role="status">아이폰 캘린더에는 파일을 받아 열어서 넣어요.</p><div class="two">${close}</div>`,
+    <p class="sub" id="rs" role="status">구글 캘린더는 그 캘린더의 알림 설정대로 울려요. 아이폰은 파일을 받아 열어서 넣어요.</p><div class="two">${close}</div>`,
     {
       added: b => {      // 단추를 눌렀을 때만 넣은 것으로 친다
         st.remind = $('rm').value || '08:00'; save(); added = true;
-        $('rs').textContent = b.id === 'rg' ? '아직이에요. 열린 구글 캘린더에서 ‘저장’을 눌러야 알림이 생겨요.' : '아직이에요. 받은 파일(deullak.ics)을 열어 캘린더에 넣어야 알림이 생겨요.';
+        $('rs').textContent = b.id === 'rg' ? '아직이에요. 열린 구글 캘린더에서 ‘저장’을 눌러야 일정이 생겨요. 울리는 때는 캘린더의 알림 설정을 따라요.' : '아직이에요. 받은 파일(deullak.ics)을 열어 캘린더에 넣어야 일정이 생겨요.';
         $('rs').className = 'sub hot'; $('rs').scrollIntoView({ block: 'nearest' });
       }
     }, () => done?.(added));

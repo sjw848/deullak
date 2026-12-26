@@ -68,7 +68,7 @@ function tip() {
   const t = st.trip, e = $('tip'), out = t.ph === 'out', left = $('go')?.scrollLeft || 0, W3 = G.watch(); offer = out ? G.pick(peek) : null;
   if (offer && PLACE[peek] && offer.p !== peek && W3.some(w => w.p === peek)) offer = null;      // 방금 누른 곳의 답을 먼저 보여 준다
   e.hidden = !out && !(t.ph === 'away' && W3.length); if (e.hidden) return;
-  const chips = out ? `<div class="gorow"><div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}</div><button data-more aria-label="가는 곳 더 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>` : '';
+  const chips = out ? `<div id="go" role="group" aria-labelledby="go-t"><span id="go-t">오늘 가는 곳</span>${Object.entries(PLACE).map(([p, [n]]) => `<button data-p="${p}" aria-pressed="${t.plan.includes(p)}">${n}</button>`).join('')}<button data-more aria-label="가는 곳 더 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>` : '';
   let x;
   if (!G.data) x = G.note();
   else if (offer) {
@@ -84,8 +84,14 @@ function tip() {
 }
 /* 가는 곳은 한 줄에 다 안 들어간다. 옆으로 미는 줄인 줄 모르거나 마우스를 쓰면 뒤의 곳을 못 누르니 단추를 둔다. 끝에서는 처음으로 */
 const atEnd = g => g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
-function goEnd() { const g = $('go'); if (!g?.clientWidth) return; const end = atEnd(g), b = g.nextElementSibling; b.classList.toggle('end', end); b.setAttribute('aria-label', end ? '가는 곳 처음으로' : '가는 곳 더 보기'); }
+function goEnd() { const g = $('go'); if (!g?.clientWidth) return; const end = atEnd(g), b = g.querySelector('[data-more]'); b.classList.toggle('end', end); b.setAttribute('aria-label', end ? '가는 곳 처음으로' : '가는 곳 더 보기'); }
 function goMore() { const g = $('go'); g.scrollTo({ left: atEnd(g) ? 0 : g.scrollLeft + g.clientWidth - 90, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+/* 자판으로 옮긴 곳이 단추 밑이나 줄 밖에 남지 않게. 손가락과 마우스로 누를 때는 줄을 움직이지 않는다 */
+function keepSeen({ target: c }) {
+  if (!c.dataset.p || !c.matches(':focus-visible')) return;
+  const g = $('go'), r = c.getBoundingClientRect(), over = r.right - g.querySelector('[data-more]').getBoundingClientRect().left, under = r.left - g.getBoundingClientRect().left;
+  if (over > 0) g.scrollLeft += Math.ceil(over); else if (under < 0) g.scrollLeft += Math.floor(under);
+}
 function live() {
   const t = st.trip, e = $('live'), n = t.trail.length; e.hidden = t.ph !== 'away'; if (e.hidden) return;
   const row = (on, x, a) => `<i class="${on ? '' : 'no'}"></i><span>${x}</span>${a ? `<b>${a}</b>` : ''}`;
@@ -193,6 +199,7 @@ export function init() {
     else { const x = { id: st.next++, n: G.nameOf(o.k), k: o.k, w: o.p ? 'always' : o.w }; st.things.push(x); dropped = x.id; toast(`${josa(x.n, '을', '를')} 오늘 진열장과 내 물건에 넣었어요.`); }
     save(); render();
   };
+  $('tip').addEventListener('focusin', keepSeen);
   $('fact').onclick = e => { if (e.target.closest('[data-cmp]')) compareSheet(); };
   $('live').onclick = () => { if (!st.trk.on) { st.trk.on = st.trk.asked = true; save(); track(); } else if (st.trip.trail.length) app.show('map'); };
   new ResizeObserver(() => { const e = $('stand'); if (e.clientWidth && (Math.abs(e.clientWidth - W0) > 1 || Math.abs(e.clientHeight - H0) > 1)) { shelf(); scene(); } }).observe($('stand'));
