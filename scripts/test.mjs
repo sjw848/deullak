@@ -26,6 +26,11 @@ ok('위치 기록에서 들른 곳과 탈것을 가려낸다', () => {
   const s = H.stopsOf(tr); assert.equal(s.filter(x => x.stay).length, 2); assert.ok(s.some(x => x.ride)); st.places.push({ n: '도서관', la: 37.56, ln: 126.93 }); assert.equal(H.stopsOf(tr).find(x => x.stay).n, '도서관');
 });
 ok('30일 지난 위치는 지운다', () => { st.trips.push({ tout: Date.now() - 31 * 864e5, trail: [[1, 2, 3, 4]], items: [] }); S.save(); S.load(); assert.equal(st.trips[0].trail.length, 0); clear(); });
+const { cabinet } = await import('../js/shelf.js');
+ok('낮은 화면에서도 이름표가 잘리지 않게 좁은 칸은 두 줄로 놓는다', () => {
+  const cells = [['지갑', 'wallet', '매일'], ['장갑', 'gloves', '체감 1°'], ['보조배터리', 'battery', '비행기 확인'], ['이어폰', 'earbuds', '지하철 확인']].map(([n, k, y], id) => ({ id: id + 1, n, k, y })).concat({ plus: true, say: '더하기' });
+  for (const [w, h] of [[335, 180], [350, 190], [320, 150], [350, 300]]) { const r = cabinet(cells, w, h); assert.equal(r.svg.includes('…'), false, `${w}x${h} 잘림`); assert.ok(r.cols <= 3, `${w}x${h} 한 줄 ${r.cols}칸`); }
+});
 /* ---------- GenRank.com 자료 */
 const U = await import('../js/use.js'), { count } = await import('./genrank.mjs');
 const ask = (text, ...a) => ({ question: { slug: text, text }, responses: a.map(t => ({ status: 'ok', response_text: t })) });

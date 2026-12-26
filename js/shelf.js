@@ -30,7 +30,7 @@ function plan(n, W, H, cols, max, maxh) {
   for (let c = 1; c <= Math.min(n, 5); c++) {
     if (cols && c !== Math.min(cols, n)) continue;
     const r = Math.ceil(n / c), cw = Math.min(max, W / c), ch = Math.min(maxh, H / r), tag = ch < 112 ? 36 : 45;
-    const v = Math.min(cw - 14, (ch - tag - 8) * 1.12) - (cw < 78 ? (78 - cw) * 1.5 : 0) - (n % c && r > 1 ? n % c === 1 && c > 2 ? 26 : 3 : 0);
+    const v = Math.min(cw - 14, (ch - tag - 8) * 1.12) - (cw < 78 ? (78 - cw) * 1.5 : 0) - (cw < 70 ? 100 : 0) - (n % c && r > 1 ? n % c === 1 && c > 2 ? 26 : 3 : 0);
     if (!best || v > best.v) best = { c, r, cw, ch, tag, v };
   }
   return best;
