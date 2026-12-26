@@ -1,0 +1,12 @@
+/* 지역마다 날씨를 볼 자리: 사람이 가장 많이 사는 읍내나 시내. 한가운데 좌표는 산꼭대기일 때가 많아 쓰지 않는다(제주는 한라산 941m).
+   GeoNames(CC BY 4.0)에서 고르고, 없거나 어긋난 곳은 시청이나 군청 자리를 손으로 적었다. 쓰는 법: node towns.mjs <regions.json 경로> */
+import { readFileSync, writeFileSync } from 'node:fs'; import { createRequire } from 'node:module';
+const file = process.argv[2], root = process.argv[3];
+globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(readFileSync(file)) });
+const R = await import(root + '/js/region.js'); await R.load(); const D = JSON.parse(readFileSync(file));
+const HAND = Object.fromEntries(`울주 35.52 129.24,동두천 37.90 127.06,과천 37.43 126.99,시흥 37.38 126.80,의왕 37.35 126.97,용인 37.24 127.18,횡성 37.49 127.98,정선 37.38 128.66,인제 38.07 128.17,양양 38.08 128.62,제천 37.13 128.19,음성 36.94 127.69,단양 36.98 128.37,계룡 36.27 127.25,태안 36.75 126.30,완주 35.90 127.16,곡성 35.28 127.29,고흥 34.61 127.28,강진 34.64 126.77,진도 34.49 126.26,의성 36.35 128.70,청도 35.65 128.73,고령 35.73 128.26,성주 35.92 128.28,봉화 36.89 128.73,울진 36.99 129.40,사천 35.00 128.06,의령 35.32 128.26,함안 35.27 128.41,산청 35.41 127.87,거창 35.69 127.91,합천 35.57 128.17,옹진 37.25 126.48,부산 35.18 129.08,파주 37.76 126.78,김포 37.62 126.72,포천 37.89 127.20,철원 38.15 127.31,보은 36.49 127.73,서천 36.08 126.69,무주 36.01 127.66,순창 35.37 127.14,보성 34.77 127.08,함평 35.07 126.52,신안 34.83 126.35,남해 34.84 127.89,하동 35.07 127.75,함양 35.52 127.73,양산 35.34 129.03,광양 34.94 127.70,군포 37.36 126.93,세종 36.48 127.29,경주 35.86 129.22,김천 36.13 128.12,영광 35.27 126.51,완도 34.31 126.76,남양주 37.63 127.21,영양 36.66 129.11,울릉 37.49 130.91`.split(',').map(s => { const [n, a, b] = s.split(' '); return [n, [+a, +b]]; }));
+const best = {}; for (const c of createRequire(process.cwd() + '/')('all-the-cities')) if (c.country === 'KR') { const [ln, la] = c.loc.coordinates, n = R.nameAt(la, ln); if (!best[n] || c.population > best[n][2]) best[n] = [la, ln, c.population]; }
+for (const c of createRequire(process.cwd() + '/')('cities.json')) if (c.country === 'KR') { const n = R.nameAt(+c.lat, +c.lng); best[n] ??= [+c.lat, +c.lng, 0]; }
+for (const g of D.list) { const p = HAND[g.n] || best[g.n]; if (!p) throw Error('자리가 없는 지역 ' + g.n); g.la = +p[0].toFixed(2); g.ln = +p[1].toFixed(2); const at = R.nameAt(g.la, g.ln); if (at !== g.n) console.log('다른 지역에 찍힘:', g.n, '→', at, g.la, g.ln); }
+writeFileSync(file, JSON.stringify(D)); console.log(D.list.length + '곳');
+for (let i = 0; i < D.list.length; i += 90) { const l = D.list.slice(i, i + 90); console.log(`https://api.open-meteo.com/v1/elevation?latitude=${l.map(g => g.la)}&longitude=${l.map(g => g.ln)}`); }

@@ -8,6 +8,7 @@ import { cabinet } from './shelf.js';
 import { thumb } from './art.js';
 import { sheet, shut, toast, hush } from './sheet.js';
 import { addSheet } from './things.js';
+import { placeSheet } from './place.js';
 import { app } from './app.js';
 
 let peek = '', drawn = '', offer = null, W0 = 0, H0 = 0, dropped = 0;
@@ -45,11 +46,12 @@ function skyBar() {
   $('sky').innerHTML = Object.entries(NM).map(([k, n]) => `<button data-c="${k}" aria-pressed="${c[k]}"><span>${k === 'rain' && c.snow ? '눈' : n}</span><small>${v[k] ?? '-'}</small></button>`).join('')
     + `<button data-c="late" class="late"><span><svg viewBox="0 0 11 13" aria-hidden="true"><path d="M3 1H8L7.3 5L9.5 7.5H1.5L3.7 5ZM5.5 7.5V12" fill="#f0633e" stroke="#0f4c4a" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>늦은 귀가</span><small>${hourSay(st.home.slice(0, 2))}</small></button>`;
   const by = Object.keys(NM).filter(k => c[k + 'M']), src = ' <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>', say = { rain: `${c.now ? '지금' : hourSay(c.when ?? 0) + '에'} ${c.snow ? '눈' : '비'}`, cold: '추움', dry: '건조함', sun: '햇볕 셈' };
+  const first = st.city.by === 'first', place = `<button data-w="place"${first ? ' class="on"' : ''}>${first ? '내 지역으로' : '지역 바꾸기'}</button>`;
   let x, b = '';
   if (by.length) { x = `${by.map(k => `${josa(k === 'rain' && c.snow ? '눈' : NM[k], '을', '를')} 직접 ${c[k] ? '켰어요' : '껐어요'}`).join(', ')}.`; b = w ? '<button data-w="auto">날씨대로</button>' : ''; }
   if (!w && W.net.state === 'fail') { x = '날씨를 받지 못했어요. 탭을 직접 켜세요.'; b = '<button data-w="again">다시 받기</button>'; }
-  else if (!x && !w) x = W.net.tries ? '날씨를 다시 받는 중이에요.' : '날씨를 받는 중이에요.';
-  else if (!x) { const on = Object.keys(NM).filter(k => c[k]); x = `${w.ex ? '예시 날씨' : esc(st.city.n)} ${deg(w.T)}. ${on.length ? on.map(k => say[k]).join(', ') : '따로 챙길 날씨는 아니에요'}.${w.ex ? '' : src}`; b = w.ex || st.city.n === '내 위치' ? '' : '<button data-w="here">내 위치로</button>'; }
+  else if (!x && !w) x = `${esc(st.city.n)} 날씨를 ${W.net.tries ? '다시 ' : ''}받는 중이에요.`;
+  else if (!x) { const on = Object.keys(NM).filter(k => c[k]); x = first ? `지금은 서울 날씨예요. ${w.ex ? '예시 ' : ''}${deg(w.T)}.${w.ex ? '' : src}` : `${esc(st.city.n)} ${w.ex ? '예시 ' : ''}${deg(w.T)}. ${on.length ? on.map(k => say[k]).join(', ') : '따로 챙길 날씨는 아니에요'}.${w.ex ? '' : src}`; b = place; }
   $('wx').innerHTML = `<span>${x}</span>${b}`;
 }
 function scene() {
@@ -148,7 +150,7 @@ export function init() {
     const a = e.target.closest('[data-w]')?.dataset.w;
     if (a === 'auto') { W.autoAll(); peek = ''; render(); }
     if (a === 'again') W.refresh(true);
-    if (a === 'here') { e.target.disabled = true; W.here().catch(() => { toast('위치를 쓸 수 없어요. ‘내 물건’의 설정에서 지역을 고르세요.'); render(); }); }
+    if (a === 'place') placeSheet(render);
   };
   $('tip').onclick = e => {
     const a = e.target.closest('[data-t]')?.dataset.t, o = offer; if (a === 'again') { e.target.disabled = true; return G.load().then(render, render); } if (!a || !o) return;

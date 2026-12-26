@@ -1,6 +1,7 @@
 /* 지나온 길. 나가 있는 동안, 앱이 화면에 떠 있을 때만 정한 간격마다 한 점을 찍는다.
    점: [시각, 위도, 경도, 오차m]. 이 폰에만 둔다. */
 import { st, save } from './store.js';
+import { moved } from './weather.js';
 
 let timer = null, busy = false, lock = null, onChange = () => {};
 export const gps = { err: '' };                                  // '', no(막힘), wait(못 찾음)
@@ -18,7 +19,7 @@ export function point(force) {
   busy = true;
   navigator.geolocation.getCurrentPosition(p => {
     busy = false; gps.err = ''; if (t !== st.trip) return;
-    t.trail.push([Date.now(), +p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5), Math.round(p.coords.accuracy)]); save(); onChange();
+    t.trail.push([Date.now(), +p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5), Math.round(p.coords.accuracy)]); save(); onChange(); moved(p.coords.latitude, p.coords.longitude);
   }, e => { busy = false; gps.err = e.code === 1 ? 'no' : 'wait'; onChange(); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
 }
 /* 기록하는 동안 화면이 꺼지지 않게 한다 */

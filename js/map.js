@@ -5,6 +5,7 @@ import * as T from './trip.js';
 import * as H from './hunt.js';
 import * as N from './route.js';
 import { gap } from './genrank.js';
+import { moved } from './weather.js';
 import { thumb, guess } from './art.js';
 import { sheet, shut } from './sheet.js';
 import { app } from './app.js';
@@ -175,7 +176,7 @@ function put(n, q) {
 }
 function locate() {
   if (!navigator.geolocation) return tell('이 화면에서는 위치를 쓸 수 없어요. 지도를 손으로 움직이세요.');
-  navigator.geolocation.getCurrentPosition(p => { me = [p.coords.latitude, p.coords.longitude]; if (app.tab !== 'map') return; if (mode !== 'nav') render(false, true); center(...me, Math.max(15.5, map.getZoom())); }, () => tell('위치를 쓸 수 없어요. 지도를 손으로 움직이세요.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 3e4 });
+  navigator.geolocation.getCurrentPosition(p => { me = [p.coords.latitude, p.coords.longitude]; moved(...me); if (app.tab !== 'map') return; if (mode !== 'nav') render(false, true); center(...me, Math.max(15.5, map.getZoom())); }, () => tell('위치를 쓸 수 없어요. 지도를 손으로 움직이세요.'), { enableHighAccuracy: true, timeout: 12000, maximumAge: 3e4 });
 }
 const tell = x => { const e = $('map-n'); e.textContent = x; e.hidden = false; setTimeout(() => { e.hidden = true; e.textContent = '지도 그림을 받지 못했어요. 들른 곳과 길은 그대로 보여요.'; }, 4000); };
 /* A*가 살펴본 길목을 잠깐 보여 준다 */

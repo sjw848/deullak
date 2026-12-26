@@ -13,7 +13,7 @@ const first = () => ({
     { id: 5, n: '보조배터리', k: 'battery', w: 'late' }
   ],
   next: 6, pics: {},
-  home: '22:00', city: { n: '서울', la: 37.57, ln: 126.98 }, wx: null, man: null, skip: [],
+  home: '22:00', city: { n: '서울', la: 37.57, ln: 126.98, by: 'first' }, wx: null, man: null, skip: [],
   trk: { on: false, asked: false, gap: 5, awake: true },
   places: [],          // 찾았거나 직접 놓은 곳 {n, la, ln}
   trip: null,          // 지금 외출

@@ -24,7 +24,7 @@
 | 디자인 | 현관 진열장 하나가 주인공. 날씨에 따라 배경과 진열장이 바뀜 |
 | 검색 노출 | 물건마다 찾는 법 15쪽(`find/`), AI에게 물은 질문마다 세어 본 57쪽(`ask/`). 모두 정적 HTML이고 쪽마다 제목·설명·미리보기 그림이 있음 |
 | GenRank 연결 | 숫자 옆마다 원본 카테고리나 질문 페이지 링크와 측정 주차. 새 주차가 나오면 숫자와 페이지를 저절로 다시 만듦 |
-| 안정성 | 날씨는 두 번까지 저절로 다시 받음. 지도 그림을 못 받아도 들른 곳과 길은 보임. 규칙 시험 12개 |
+| 안정성 | 날씨는 두 번까지 저절로 다시 받음. 지도 그림을 못 받아도 들른 곳과 길은 보임. 규칙 시험 13개 |
 
 ## GenRank.com 데이터
 
@@ -52,6 +52,7 @@ API 키는 GitHub Actions의 비밀 값 `GENRANK_API_KEY`로만 읽습니다. �
 | `js/route.js`, `map/road.js` | 폰 안에서 A*로 걷는 길 찾기 |
 | `js/shelf.js`, `js/art.js` | 진열장과 물건 그림 |
 | `js/weather.js`, `js/scene.js` | 날씨와 날씨 배경 |
+| `js/region.js`, `js/place.js` | 전국 167개 시·군 가운데 지금 있는 지역을 폰 안에서 알아내기, 지역 고르기 |
 | `js/trail.js` | 지나온 길 기록 |
 | `js/photo.js`, `cut/` | 사진 배경 지우기. 처음 쓸 때만 약 19MB를 받음 |
 | `js/things.js`, `js/log.js` | 내 물건, 기록 |
@@ -74,7 +75,7 @@ GENRANK_API_KEY=발급받은_키 node scripts/genrank.mjs
 
 ## 개인정보
 
-물건, 사진, 위치, 기록은 쓰는 폰에만 저장합니다. 위치는 허락했을 때만 기록하고 30일 뒤 지웁니다. 날씨용 위치는 10km쯤으로 뭉뚱그려 보냅니다. 지도를 보거나 길을 찾으면 그 구역의 자료를 아래 서버에서 받으므로, 그 서버는 어느 구역인지 알 수 있습니다.
+물건, 사진, 위치, 기록은 쓰는 폰에만 저장합니다. 위치는 허락했을 때만 기록하고 30일 뒤 지웁니다. 날씨는 허락한 사람이 있는 지역을 따라가고, 지역은 폰 안에서 알아냅니다. 날씨 서버에는 지금 있는 자리가 아니라 그 지역 시내 좌표를 보냅니다(지역을 알 수 없는 곳, 예를 들어 외국에서는 10km쯤으로 뭉뚱그린 좌표). 지도를 보거나 길을 찾으면 그 구역의 자료를 아래 서버에서 받으므로, 그 서버는 어느 구역인지 알 수 있습니다.
 
 ## 쓴 도구와 출처
 
@@ -83,5 +84,6 @@ GENRANK_API_KEY=발급받은_키 node scripts/genrank.mjs
 - 지도 그림: © [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright)(ODbL). 움직이는 부분은 Leaflet 1.9.4(BSD-2-Clause, `map/LEAFLET-LICENSE.txt`)
 - 길 자료: [OpenFreeMap](https://openfreemap.org) [© OpenMapTiles](https://www.openmaptiles.org/) Data from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - 날씨: [Open-Meteo](https://open-meteo.com/)(CC BY 4.0)
+- 지역 경계: 통계청 행정구역 경계 2018([southkorea-maps](https://github.com/southkorea/southkorea-maps))을 시·군으로 합쳐 줄임(`scripts/regions.mjs`). 날씨를 볼 시내 자리는 [GeoNames](https://www.geonames.org/)(CC BY 4.0)와 시청·군청 자리(`scripts/towns.mjs`)
 - 배경 지우기: onnxruntime-web(MIT), U²-Net u2netp(Apache-2.0). `cut/LICENSES.txt`
 - 글꼴: Pretendard(SIL OFL 1.1)

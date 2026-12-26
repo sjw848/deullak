@@ -6,7 +6,8 @@ import { cabinet } from './shelf.js';
 import { thumb, guess, ART } from './art.js';
 import { sheet, shut, toast } from './sheet.js';
 import { photo } from './photo.js';
-import { CITY, here, refresh } from './weather.js';
+import { refresh } from './weather.js';
+import { placeSheet } from './place.js';
 import { track } from './trail.js';
 import { app } from './app.js';
 
@@ -68,9 +69,8 @@ function item(id) {
 function clean() { const used = new Set([...st.things, ...T.records().flatMap(t => t.items), ...(st.trip?.items || []), ...st.finds].map(i => i.k)); for (const k in st.pics) if (!used.has(k)) delete st.pics[k]; }
 
 function setting() {
-  const city = ['내 위치', ...Object.keys(CITY)];
   sheet(`<h2>설정</h2>
-    <label class="row">날씨 지역<select id="s-c">${city.map(n => `<option${n === st.city.n ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <div class="row">날씨 지역<button class="gear" data-a="place">${esc(st.city.n)}${st.city.by === 'gps' ? ', 따라가는 중' : ''}</button></div>
     <label class="row">돌아오는 시각<input type="time" id="s-h" value="${st.home}"></label>
     <label class="row">지나온 길 기록<input type="checkbox" id="s-t"${st.trk.on ? ' checked' : ''}></label>
     <label class="row">기록 간격<select id="s-g">${[1, 5, 10, 30].map(n => `<option value="${n}"${n === st.trk.gap ? ' selected' : ''}>${n}분마다</option>`).join('')}</select></label>
@@ -78,14 +78,14 @@ function setting() {
     <p class="sub" id="s-m" role="status">나간 뒤부터 돌아올 때까지, 앱이 화면에 떠 있을 때만 기록해요. 화면을 끄거나 다른 앱을 보면 멈춰요.</p>
     <h3>내 자료</h3><p class="sub">물건, 사진, 위치, 기록은 이 폰에만 있어요. 위치는 30일 뒤 지워져요. 지도를 보거나 길을 찾으면 보이는 구역의 자료를 아래 서버에서 받아요.</p>
     <button class="lk" data-a="trail">위치 기록 지우기</button> <button class="lk" data-a="wipe">모두 지우고 처음부터</button>
-    <h3>자료 출처</h3><ul class="plain src"><li>AI 답변: 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a></li><li>날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>지도: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a></li><li>걷는 길: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>
+    <h3>자료 출처</h3><ul class="plain src"><li>AI 답변: 출처 <a href="https://www.genrank.com/ko-kr/" target="_blank" rel="noopener">GenRank.com</a></li><li>날씨: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0)</li><li>지역 경계: 통계청 행정구역 경계 2018, 시내 자리: GeoNames (CC BY 4.0)</li><li>지도: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 기여자</a></li><li>걷는 길: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></li></ul>
     <div class="two"><button class="b on" data-a="x">닫기</button></div>`,
     {
+      place: () => placeSheet(setting),
       trail: b => sure(b, '지나온 길과 장소를 정말 지울까요?', () => { for (const t of T.records()) t.trail = []; st.trip.trail = []; st.places = []; save(); b.textContent = '지웠어요'; }),
       wipe: b => sure(b, '물건과 기록을 모두 정말 지울까요?', () => { wipe(); T.roll(); refresh(true); shut(); app.show('today'); })
     }, render);
   const sure = (b, x, f) => { if (b.dataset.sure) return f(); b.dataset.sure = 1; b.textContent = x; };
-  $('s-c').onchange = e => { const n = e.target.value; if (n === '내 위치') return here().catch(() => { $('s-m').textContent = '위치를 쓸 수 없어요. 지역을 골라 주세요.'; e.target.value = st.city.n; }); st.city = { n, la: CITY[n][0], ln: CITY[n][1] }; save(); refresh(true); };
   $('s-h').onchange = e => { if (e.target.value) { st.home = e.target.value; save(); } };
   $('s-t').onchange = e => { st.trk.on = e.target.checked; st.trk.asked = true; save(); track(); };
   $('s-g').onchange = e => { st.trk.gap = +e.target.value; save(); };

@@ -1,19 +1,20 @@
 /* 실시간 날씨(Open-Meteo, 키 없음). 지금부터 돌아올 시각까지의 예보만 본다.
    비나 눈: 확률 50% 이상, 시간당 0.2mm 이상, 또는 지금 내림 / 추위: 체감 5도 이하 / 건조: 습도 40% 이하 / 햇볕: 자외선 지수 3 이상 */
 import { st, save, dayKey, hourSay, TRIAL } from './store.js';
+import * as R from './region.js';
 
 export const LIMIT = { rain: 50, mm: .2, cold: 5, dry: 40, sun: 3 };
-export const CITY = { 서울: [37.57, 126.98], 인천: [37.46, 126.71], 수원: [37.26, 127.03], 춘천: [37.88, 127.73], 강릉: [37.75, 128.88], 청주: [36.64, 127.49], 세종: [36.48, 127.29], 대전: [36.35, 127.38], 전주: [35.82, 127.15], 광주: [35.16, 126.85], 목포: [34.81, 126.39], 대구: [35.87, 128.6], 포항: [36.02, 129.34], 울산: [35.54, 129.31], 부산: [35.18, 129.08], 창원: [35.23, 128.68], 제주: [33.5, 126.53] };
 export const net = { state: 'wait', tries: 0 };                 // wait 받는 중, ok, fail
 let onChange = () => {};
 
 /* 시간 칸 하나: [시, 비 확률, 비 mm, 눈 cm, 체감, 자외선] */
 const sample = () => { const h = new Date().getHours(); return { ex: 1, t: Date.now(), T: -1, H: 62, A: -5, k: 73, day: 1, mm: .8, wd: 8, h: Array.from({ length: 18 }, (_, i) => [(h + i) % 24, 80, .8, 1, -5, 1]) }; };
 const url = c => `https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.ln}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,precipitation,wind_speed_10m&hourly=precipitation_probability,precipitation,snowfall,apparent_temperature,uv_index&forecast_days=2&timezone=auto`;
+const at = c => `${c.la},${c.ln}`;                                // 어느 자리의 예보인지
 async function ask(c) {
   const r = await fetch(url(c), { signal: AbortSignal.timeout(9000) }); if (!r.ok) throw Error(r.status);
   const { current: n, hourly: q } = await r.json(), i = Math.max(0, q.time.indexOf(n.time.slice(0, 13) + ':00')), one = v => Math.round((v ?? 0) * 10) / 10;
-  return { t: Date.now(), c: c.n, T: Math.round(n.temperature_2m), H: Math.round(n.relative_humidity_2m), A: n.apparent_temperature, k: n.weather_code, day: n.is_day, mm: n.precipitation, wd: n.wind_speed_10m,
+  return { t: Date.now(), c: at(c), T: Math.round(n.temperature_2m), H: Math.round(n.relative_humidity_2m), A: n.apparent_temperature, k: n.weather_code, day: n.is_day, mm: n.precipitation, wd: n.wind_speed_10m,
     h: q.time.slice(i, i + 18).map((t, k) => [+t.slice(11, 13), q.precipitation_probability[i + k] ?? 0, q.precipitation[i + k] ?? 0, q.snowfall[i + k] ?? 0, one(q.apparent_temperature[i + k]), one(q.uv_index[i + k])]) };
 }
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -22,7 +23,7 @@ let run = 0;
 export async function refresh(force) {
   const c = st.city, w = st.wx;
   if (TRIAL) { st.wx = sample(); net.state = 'ok'; return onChange(); }
-  if (!force && (net.busy || w && !w.ex && w.c === c.n && Date.now() - w.t < 18e5)) { if (w && !net.busy) net.state = 'ok'; return; }
+  if (!force && (net.busy || w && !w.ex && w.c === at(c) && Date.now() - w.t < 18e5)) { if (w && !net.busy) net.state = 'ok'; return; }
   const me = ++run; net.busy = true; net.state = 'wait'; onChange();
   for (net.tries = 0; net.tries < 3; net.tries++) {
     if (net.tries) await wait([0, 1500, 4000][net.tries]);
@@ -31,13 +32,15 @@ export async function refresh(force) {
   }
   if (me !== run) return;
   net.busy = false; net.state = 'fail';
-  if (st.wx && (st.wx.c !== c.n || Date.now() - st.wx.t > 6 * 36e5)) st.wx = null;     // 여섯 시간이 넘은 예보는 쓰지 않는다
+  if (st.wx && (st.wx.c !== at(c) || Date.now() - st.wx.t > 6 * 36e5)) st.wx = null;     // 여섯 시간이 넘은 예보는 쓰지 않는다
   onChange();
 }
 export function start(f) {
-  onChange = f; if (st.wx?.ex && !TRIAL) st.wx = null;
-  refresh(); setInterval(() => !document.hidden && refresh(), 3e5);
-  document.addEventListener('visibilitychange', () => !document.hidden && refresh());
+  onChange = f; st.city.by ??= st.city.n === '서울' ? 'first' : st.city.n === '내 위치' ? 'gps' : 'pick';
+  if (st.city.by === 'first') Object.assign(st.city, { la: 37.57, ln: 126.98 });
+  if (st.wx && !TRIAL && st.wx.c !== at(st.city)) st.wx = null;     // 다른 지역의 예보를 이 지역 것처럼 보이지 않는다
+  const go = () => { if (!document.hidden) { refresh(); quiet(); } };
+  go(); setInterval(go, 3e5); document.addEventListener('visibilitychange', go);
 }
 
 const until = w => { const n = (+st.home.slice(0, 2) - w.h[0][0] + 24) % 24; return w.h.slice(0, (n > 0 && n <= 17 ? n : 5) + 1); };
@@ -84,5 +87,27 @@ export function sky(peek) {
   if (a <= 0) return 'cold';
   return k >= 2 ? 'cloud' : 'clear';
 }
-/* 날씨용 위치는 10km쯤으로 뭉뚱그려 보낸다 */
-export const here = () => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => { st.city = { n: '내 위치', la: +p.coords.latitude.toFixed(1), ln: +p.coords.longitude.toFixed(1) }; save(); refresh(true); ok(); }, no, { maximumAge: 36e5, timeout: 12000 }) : no());
+/* ---------- 어느 지역의 날씨인가
+   st.city.by: first 아직 안 고름(서울) / gps 내 위치를 따라감 / pick 직접 고름 */
+const near = v => +v.toFixed(1);
+export function setCity(n, la, ln, by) {
+  const o = st.city, same = la === o.la && ln === o.ln; st.city = { n, la, ln, by };
+  if (!same) st.wx = null; save(); same ? onChange() : refresh(true);
+}
+/* 위치를 알게 될 때마다 부른다. 직접 고른 지역은 바꾸지 않는다.
+   날씨 서버에는 내 자리가 아니라 그 지역 시내 자리를 보낸다. 어느 지역인지 모르면(외국 등) 10km쯤으로 뭉뚱그린다 */
+export async function moved(la, ln, ask) {
+  if (!ask && st.city.by === 'pick') return;
+  let g = null; try { await R.load(); g = R.regionAt(la, ln); } catch (e) { console.warn('지역', e); }
+  g ||= { n: '내 위치', la: near(la), ln: near(ln) }; const c = st.city; if (c.by === 'gps' && g.n === c.n && g.la === c.la && g.ln === c.ln) return;
+  setCity(g.n, g.la, g.ln, 'gps');
+}
+/* 내 위치를 따라가기. 단추를 눌렀을 때만 허용을 묻는다 */
+export const follow = () => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(p => moved(p.coords.latitude, p.coords.longitude, true).then(ok), no, { maximumAge: 6e5, timeout: 12000 }) : no());
+/* 이미 위치를 허용한 사람은 앱을 열 때마다 저절로 지금 있는 지역으로 */
+let last = 0;
+async function quiet() {
+  if (TRIAL || st.city.by === 'pick' || !navigator.geolocation || Date.now() - last < 6e5) return;
+  try { const p = await navigator.permissions.query({ name: 'geolocation' }); if (p.state !== 'granted') return; } catch { if (st.city.by !== 'gps') return; }
+  last = Date.now(); navigator.geolocation.getCurrentPosition(p => moved(p.coords.latitude, p.coords.longitude), () => {}, { maximumAge: 6e5, timeout: 12000 });
+}

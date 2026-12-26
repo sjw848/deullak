@@ -141,3 +141,7 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 #tip.bad{display:flex;justify-content:space-between;gap:10px;padding:4px 14px;font-size:14.5px;line-height:1.35;color:var(--mute)}#tip.bad button{flex:none;min-height:44px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .gr{margin-top:10px!important;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.gr b{color:var(--hot)}
 .asks li{border-top:1px solid var(--line)}.asks a{display:flex;align-items:center;min-height:46px}
+/* 날씨 지역 */
+#wx button.on{min-height:40px;padding:0 14px;border-radius:11px;background:var(--ink);color:var(--paper);text-decoration:none}
+.small{font-size:14px;margin-top:8px}.chips small{margin-left:5px;font-size:13px;font-weight:500;color:var(--mute)}
+#pl-l{min-height:252px;align-content:flex-start}
