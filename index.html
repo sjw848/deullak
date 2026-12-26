@@ -29,7 +29,8 @@ main{overflow-y:auto;overscroll-behavior:contain}
 <div class="app">
 <main id="main">
 <style>
-#today{height:100%;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
+#today{--mute:#495c58;--hot:#b83f1d;position:relative;isolation:isolate;background:var(--bg);transition:background-color .8s;height:100%;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
+#air{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .head{text-align:center}
 .head p{font-size:16px}#line{color:var(--mute)}
 #sky{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);margin-top:8px;border-bottom:1.5px solid var(--line)}
@@ -42,7 +43,7 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #sky [data-c=late]{margin-left:7px}#sky [data-c=late]::before{content:"";position:absolute;left:-4px;top:12px;bottom:10px;border-left:1.5px solid var(--line)}#sky [data-c=late] small{color:var(--ink)}
 #sky svg{width:11px;height:13px;margin-right:4px;vertical-align:-1px}
 #wxl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding-top:6px;text-align:left;font-size:14px;line-height:1.3;color:var(--mute)}#wxl a{white-space:nowrap;color:inherit;text-underline-offset:3px}#wxl button{flex:none;min-height:36px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:14px}
-#tip{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;column-gap:10px;padding:5px 4px 8px 12px;border-radius:12px;background:#e4e9e1}
+#tip{display:grid;box-shadow:0 0 0 1px rgb(15 76 74/.07);grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;column-gap:10px;padding:5px 4px 8px 12px;border-radius:12px;background:#e4e9e1}
 #tip svg{width:40px;height:36px}#tip b{font-size:17px;line-height:1.3}#tip .up{height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700}#tip .no{height:44px;font-size:22px;color:var(--mute)}
 #tip p{grid-column:1/-1;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute);padding-right:6px}#tip a,.ev a{color:inherit;text-underline-offset:3px}
 @media (max-height:760px){.out #date{display:none}}@media (max-height:600px){#line{display:none}#sky{margin-top:4px}}
@@ -70,6 +71,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 @keyframes pl{50%{opacity:.25}}
 </style>
 <section id="today">
+  <canvas id="air" aria-hidden="true"></canvas>
   <div class="head"><p id="date"></p><h1><span id="title"></span></h1><p id="line">나갈 때 누르고, 없어지면 지도로 찾기</p>
     <div id="sky" role="group" aria-label="오늘 날씨와 귀가"></div><div id="wxl" role="status"></div></div>
   <svg id="shelf" viewBox="40 378 592 714" role="group" aria-label="현관 선반"></svg>
@@ -229,6 +231,7 @@ a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
     <p class="sub">무엇이 비었는지, 어디서 꺾을지 알려 줍니다. 목소리는 휴대폰에 든 것을 씁니다.</p></div>
 </dialog>
 
+<script src="scene.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -313,7 +316,7 @@ function fresh(){
   return{things:[{id:1,n:'우산',k:'umbrella',w:'rain'},{id:2,n:'립밤',k:'lipbalm',w:'dry'},{id:3,n:'보조배터리',k:'battery',w:'late'},{id:4,n:'장갑',k:'gloves',w:'cold'}],next:5,cond:{rain:'',dry:false,cold:false,home:'22:00'},rec,day:null}}
 const hr=h=>{h=+h;const a=h<5||h>=21?'밤':h<12?'아침':h<18?'낮':'저녁';return a+' '+((h%12)||12)+'시'};
 const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,sun:st.cond.sun,late:1})[t.w];
-const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+(st.cond.snow?' 눈':' 비'),dry:st.wx?.H&&st.cond.dry?`습도 ${st.wx.H}%`:'건조함',cold:st.cond.ap!=null&&st.cond.cold?`체감 ${st.cond.ap}°`:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
+const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':(st.wx&&+st.cond.rain===st.wx.h[0][0]?'지금':hr(st.cond.rain))+(st.cond.snow?' 눈':' 비'),dry:st.wx?.H&&st.cond.dry?`습도 ${st.wx.H}%`:'건조함',cold:st.cond.ap!=null&&st.cond.cold?`체감 ${st.cond.ap}°`:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
 const pickToday=()=>st.things.filter(need).slice(0,7).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
 function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],where:'',tout:0,tback:0,seen:{},trail:[]};save()}
 /* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
@@ -332,11 +335,13 @@ function build(){
   const one=(t,x,y,lab,hit,z=1)=>{const a=A(t.k);return`<g class="it" tabindex="0" role="button" data-id="${t.id}"><rect class="hit" x="${hit[0]}" y="${hit[1]}" width="${hit[2]}" height="${hit[3]}" rx="12" fill="transparent"/><g transform="translate(${x} ${y}) scale(${z})"><g class="gap"><path d="${a.gap}"/></g><g class="art">${a.art}${t.k==='tag'?`<text x="0" y="86" text-anchor="middle" font-size="25" font-weight="800">${esc([...t.n].slice(0,2).join(''))}</text>`:''}</g></g>${lab}</g>`};
   const txt=(x,y,t,an)=>`<text x="${x}" y="${y}" text-anchor="${an}" font-size="28" font-weight="800">${esc(t.n.length>7?t.n.slice(0,6)+'…':t.n)}</text><text class="why" x="${x}" y="${y+29}" text-anchor="${an}" font-size="24">${esc(t.y)}</text>`;
   flat.forEach((t,i)=>{const x=98+sw*(i+.5),y0=tight&&i%2===0?404:470,a=A(t.k),z=Math.min(1,(sw-8)/a.box[2]),top=600-a.h*z;s+=one(t,x,600,txt(x,y0,t,'middle')+`<path class="lead" d="M${x} ${y0+39}V${Math.max(y0+41,top-4)}" stroke="${I}" stroke-width="2.4"/>`,[x-sw/2+4,y0-28,sw-8,600-y0+26],z)});
-  if(edit){const w=Math.min(104,sw-22),x=98+sw*(flat.length+.5);s+=`<g class="it" id="plus" tabindex="0" role="button" aria-label="오늘 물건 더하기"><rect class="hit" x="${x-w/2}" y="452" width="${w}" height="136" rx="10" fill="#f6f4ee" stroke="${I}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${x-19} 520h38M${x} 501v38" stroke="${H}" stroke-width="5" stroke-linecap="round"/></g>`}
+  if(edit){const w=Math.min(104,sw-22),x=98+sw*(flat.length+.5);s+=`<g class="it" id="plus" tabindex="0" role="button" aria-label="오늘 물건 더하기"><rect class="hit" x="${x-w/2}" y="452" width="${w}" height="136" rx="10" fill="var(--bg)" stroke="${I}" stroke-width="3" stroke-dasharray="10 8"/><path d="M${x-19} 520h38M${x} 501v38" stroke="${H}" stroke-width="5" stroke-linecap="round"/></g>`}
   const um=hang[0]?.k==='umbrella',hn=hang.length-(um?1:0),many=hn>(um?2:3),hx=um?[245,...(many?[0,1,2,3,4,5].map(i=>372+i*184/(hn-1)):[404,540])]:many?[0,1,2,3,4,5,6].map(i=>130+i*412/(hn-1)):[170,337,504];
   let ly=0;hang.forEach((t,i)=>{const x=hx[i],y=648,a=A(t.k);let dn=0;if(many&&t.k!=='umbrella'){if(ly&&Math.abs(a.h-ly)<58)dn=ly+62-a.h;ly=a.h+dn}
     s+=t.k==='umbrella'?one(t,x,y,`<path class="lead" d="M219 834H254" stroke="${I}" stroke-width="2.4"/>`+txt(264,837,t,'start'),[158,634,130,280],.62)
      :one(t,x,y,txt(x,y+a.h+36+dn,t,'middle'),[x-(many?40:62),634,many?80:124,a.h+92+dn])});
+  if(air==='snow'){const cap=(x0,x1,y,h)=>{let d=`M${x0} ${y+4}`;const n=Math.round((x1-x0)/46);for(let i=0;i<n;i++){const a=x0+(x1-x0)*i/n,b=x0+(x1-x0)*(i+1)/n,k=h*(.7+.5*Math.abs(Math.sin(i*2.3+x0)));d+=`C${a} ${y-k} ${b} ${y-k} ${b} ${y-(i<n-1?h*.35:-4)}`}return P(d+`Q${(x0+x1)/2} ${y+9} ${x0} ${y+4}Z`,'#fffdf8')};s=s.replace('<g class="it"',cap(80,592,540,15)+'<g class="it"')+cap(66,100,536,17)+cap(572,606,536,17)}
+  if(air==='cold')s=s.replace('<g class="it"',[112,196,290,384,470,560].map((x,i)=>P(`M${x-8} 664H${x+8}L${x+1} ${664+[26,17,31,20,28,16][i]}Z`,'#eef6f6')).join('')+'<g class="it"');
   const low=hang.length?Math.max(...hang.map(t=>t.k==='umbrella'?912:648+A(t.k).h+82+(many?62:0))):690,up=tight&&flat.length?374:438;
   $('shelf').setAttribute('viewBox',`40 ${up} 592 ${low-up}`);$('shelf').innerHTML=s;for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
 function paint(){
@@ -353,7 +358,7 @@ function paint(){
   if(back){if(D.off.length||n===1){t=n===1&&!D.off.length?'가져왔나요?':miss;h='';b=btn('b-lost','두고 왔어요')+btn('b-all','찾았어요',1)}else{t='다 가져왔나요?';h='가져온 물건을 누르면 선반에 돌아옵니다.';b=btn('b-all','다 있어요',1)}}
   if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?(D.where?D.where+'에 둔 것으로 적었습니다.':'찾기 카드에 시간과 지나온 곳을 모아 두었습니다.'):'오늘 기록에 남겼습니다.';b=btn('b-re','다시 하기')+(r?btn('b-card','찾기 카드',1):'')}
   $('title').textContent=t;$('btns').innerHTML=b;
-  $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);$('wxl').hidden=!o;if(o)skyDraw();tip();if(offer)$('hint').textContent='';live()}
+  $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);$('wxl').hidden=!o;if(o)skyDraw();else foc='';if(airDraw())return build();tip();if(offer)$('hint').textContent='';live()}
 function finish(){const D=st.day;D.ph='done';const sh=t=>({n:t.n,k:t.k});st.rec[D.date]={items:D.items.map(sh),lost:D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),where:D.where,tout:D.tout,tback:D.tback,trail:D.trail||[],sim:D.sim};save();paint();if(D.off.length===D.items.length)say('모두 가져왔습니다.')}
 $('btns').onclick=e=>{const D=st.day,id=e.target.id;
   if(id==='b-go'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track();say(cnt(D.items.length)+' 챙겼습니다. 다녀오세요.')}
@@ -810,21 +815,25 @@ function tip(){const o=offer=pickTip();$('tip').hidden=!o;if(!o)return;const n=N
 $('tip').onclick=e=>{const o=offer,b=e.target.closest('button');if(!b||!o)return;(st.day.asked??=[]).push(o.w);if(b.className==='no')st.skip.push(o.w+o.k);else st.things.push({id:st.next++,n:NAME[o.k]||ART[o.k].n,k:o.k,w:o.w});save();resync();save()};
 /* 실시간 날씨(Open-Meteo). 지금부터 돌아올 때까지의 예보로 탭을 켜고 끈다. 비나 눈: 확률 50% 이상이거나 시간당 0.2mm 이상, 추위: 체감 5도 이하, 건조: 습도 40% 이하, 햇볕: 자외선 지수 3 이상 */
 const CITY={서울:[37.57,126.98],인천:[37.46,126.71],수원:[37.26,127.03],춘천:[37.88,127.73],강릉:[37.75,128.88],청주:[36.64,127.49],세종:[36.48,127.29],대전:[36.35,127.38],전주:[35.82,127.15],광주:[35.16,126.85],목포:[34.81,126.39],대구:[35.87,128.6],포항:[36.02,129.34],울산:[35.54,129.31],부산:[35.18,129.08],창원:[35.23,128.68],제주:[33.5,126.53]},DRY=40,COLD=5,SUN=3,
- EXW=()=>{const h=new Date().getHours();return{ex:1,t:Date.now(),T:3,H:32,h:Array.from({length:18},(_,i)=>{const c=(h+i)%24;return[c,c>=18&&c<23?60:10,0,0,-1,1]})}};
+ EXW=()=>{const h=new Date().getHours();return{ex:1,t:Date.now(),T:3,H:32,A:-1,k:61,day:1,mm:1,wd:10,h:Array.from({length:18},(_,i)=>[(h+i)%24,60,1,0,-1,1])}};
 let foc='',wxE='',wxB=false;
 /* 돌아올 때까지 남은 시간 칸 */
 const wxSpan=()=>{const w=st.wx;if(!w)return[];const n=(+st.cond.home.slice(0,2)-w.h[0][0]+24)%24;return w.h.slice(0,(n>0&&n<=17?n:5)+1)};
-function wxSet(){const w=st.wx,c=st.cond,m=st.man?.d===st.day.date?st.man:{};if(w){const l=wxSpan(),wet=l.find(x=>x[1]>=50||x[2]>=.2),ap=Math.min(...l.map(x=>x[4]));w.p=Math.max(...l.map(x=>x[1]));w.u=Math.max(...l.map(x=>x[5]));c.ap=Math.round(ap);c.snow=!!wet&&wet[3]>0;w.on={rain:!!wet,cold:ap<=COLD,dry:w.H<=DRY,sun:w.u>=SUN};c.rain=wet?String(wet[0]):'';for(const k of['cold','dry','sun'])c[k]=w.on[k]}else Object.assign(c,{rain:'',snow:false,cold:false,dry:false,sun:false})
+function wxSet(){const w=st.wx,c=st.cond,m=st.man?.d===st.day.date?st.man:{};if(w){const l=wxSpan(),wet=w.k>=51?l[0]:l.find(x=>x[1]>=50||x[2]>=.2),ap=Math.min(...l.map(x=>x[4]));w.p=Math.max(...l.map(x=>x[1]));w.u=Math.max(...l.map(x=>x[5]));c.ap=Math.round(ap);c.snow=!!wet&&(wet[3]>0||w.k>=71&&w.k<=77||w.k===85||w.k===86);w.on={rain:!!wet,cold:ap<=COLD,dry:w.H<=DRY,sun:w.u>=SUN};c.rain=wet?String(wet[0]):'';for(const k of['cold','dry','sun'])c[k]=w.on[k]}else Object.assign(c,{rain:'',snow:false,cold:false,dry:false,sun:false})
   for(const k of['rain','cold','dry','sun'])if(m[k]!=null)c[k]=k==='rain'?(m.rain?c.rain||'18':''):m[k];resync();save();if(st.day.ph==='out')paint()}
 async function wxGet(force){const c=st.city;if(wxB||!force&&st.wx&&!st.wx.ex&&st.wx.c===c.n&&Date.now()-st.wx.t<18e5)return;wxB=true;wxE='';
-  try{if(self.claude)throw 0;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.ln}&current=temperature_2m,relative_humidity_2m&hourly=precipitation_probability,precipitation,snowfall,apparent_temperature,uv_index&forecast_days=2&timezone=auto`,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw r.status;const j=await r.json(),q=j.hourly,i=Math.max(0,q.time.indexOf(j.current.time.slice(0,13)+':00'));if(c!==st.city){wxB=false;return wxGet(true)}
-    st.wx={t:Date.now(),c:c.n,T:Math.round(j.current.temperature_2m),H:Math.round(j.current.relative_humidity_2m),h:q.time.slice(i,i+18).map((t,k)=>[+t.slice(11,13),q.precipitation_probability[i+k]??0,q.precipitation[i+k]??0,q.snowfall[i+k]??0,Math.round(q.apparent_temperature[i+k]*10)/10,Math.round((q.uv_index[i+k]??0)*10)/10])}}
+  try{if(self.claude)throw 0;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.ln}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,is_day,precipitation,wind_speed_10m&hourly=precipitation_probability,precipitation,snowfall,apparent_temperature,uv_index&forecast_days=2&timezone=auto`,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw r.status;const j=await r.json(),q=j.hourly,i=Math.max(0,q.time.indexOf(j.current.time.slice(0,13)+':00'));if(c!==st.city){wxB=false;return wxGet(true)}
+    st.wx={t:Date.now(),c:c.n,T:Math.round(j.current.temperature_2m),H:Math.round(j.current.relative_humidity_2m),A:j.current.apparent_temperature,k:j.current.weather_code,day:j.current.is_day,mm:j.current.precipitation,wd:j.current.wind_speed_10m,h:q.time.slice(i,i+18).map((t,k)=>[+t.slice(11,13),q.precipitation_probability[i+k]??0,q.precipitation[i+k]??0,q.snowfall[i+k]??0,Math.round(q.apparent_temperature[i+k]*10)/10,Math.round((q.uv_index[i+k]??0)*10)/10])}}
   catch(e){if(self.claude)st.wx=EXW();else{wxE='날씨를 받지 못했습니다.';if(!st.wx||st.wx.ex||st.wx.c!==c.n||Date.now()-st.wx.t>6*36e5)st.wx=null}}
   wxB=false;wxSet()}
+/* 배경: 지금 날씨 그대로. 탭을 누르고 있는 동안은 그 날씨를 미리 보여 준다 */
+function scene(){const w=st.wx,c=st.cond,k=w?.k??-1;if(foc)return{rain:c.snow?'snow':'rain',cold:'cold',dry:'dry',sun:'hot',late:'night'}[foc];if(!w)return'clear';
+  if(k>=71&&k<=77||k===85||k===86)return'snow';if(k>=51)return'rain';if((w.A??w.T)>=28)return'hot';if(w.day===0)return'night';if((w.A??w.T)<=0)return'cold';return k>=2?'cloud':'clear'}
+let air='';function airDraw(){if(!self.Scene)return;const m=scene(),w=st.wx||{},el=$('today');el.style.setProperty('--bg',Scene.bg[m]);Scene.set($('air'),m,{amt:foc?.7:.35+(w.mm||0)/3,wind:w.wd||0,thunder:w.k>=95,top:$('wxl').hidden?90:$('wxl').offsetTop+$('wxl').offsetHeight});if((air==='snow')!==(m==='snow')||(air==='cold')!==(m==='cold')){air=m;return true}air=m}
 const deg=x=>x<0?`영하 ${-x}도`:`${x}도`,PIN='<svg viewBox="0 0 11 13" aria-hidden="true"><path d="M3 1H8L7.300 5L9.500 7.500H1.500L3.700 5ZM5.500 7.500V12" fill="#f0633e" stroke="#0f4c4a" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function skyDraw(){const w=st.wx,c=st.cond,v=w?{rain:w.p+'%',cold:w.T+'°',dry:w.H+'%',sun:'지수 '+Math.round(w.u)}:{},nm={rain:c.snow?'눈':'비',cold:'추위',dry:'건조',sun:'햇볕'},H=hr(c.home.slice(0,2)),man=st.man?.d===st.day.date?st.man:{};
   $('sky').innerHTML=Object.entries(nm).map(([k,n])=>`<button data-c="${k}" class="${need({w:k})?'on':''}" aria-expanded="${foc===k}"><span>${n}</span><small>${v[k]??'·'}</small></button>`).join('')+`<button data-c="late" class="on" aria-expanded="${foc==='late'}"><span>${PIN}늦은 귀가</span><small>${H}</small></button>`;
-  const on=['rain','cold','dry','sun'].filter(k=>need({w:k})),bt=(a,x)=>`<button data-a="${a}">${x}</button>`,say={rain:`${c.rain?hr(c.rain)+(c.snow?'에 눈':'에 비'):''}`,cold:'추움',dry:'건조함',sun:'햇볕 셈'};let x,b='';
+  const on=['rain','cold','dry','sun'].filter(k=>need({w:k})),bt=(a,x)=>`<button data-a="${a}">${x}</button>`,say={rain:c.rain?(w&&+c.rain===w.h[0][0]?'지금 ':hr(c.rain)+'에 ')+(c.snow?'눈':'비'):'',cold:'추움',dry:'건조함',sun:'햇볕 셈'};let x,b='';
   if(foc==='late'){x=`늘 켜 둡니다. ${H}에 돌아옵니다.`;b=bt('set','시각 바꾸기')}
   else if(foc&&w){const o=need({w:foc});x=foc==='rain'?`${H}까지 비나 눈 올 확률 ${w.p}%.`:foc==='cold'?`${H}까지 가장 추울 때 체감 ${deg(c.ap)}.`:foc==='dry'?`지금 습도 ${w.H}%. ${DRY}%부터 켜집니다.`:`자외선 지수 최고 ${w.u}. ${SUN}부터 켜집니다.`;b=man[foc]!=null?bt('auto','날씨대로'):bt('flip',o?'오늘은 빼기':'오늘은 넣기')}
   else if(foc){x=`${wxE||'날씨를 받는 중입니다.'} 직접 켤 수 있습니다.`;b=bt('flip',need({w:foc})?'끄기':'켜기')}
@@ -882,7 +891,7 @@ $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);rec
 $('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
 
 function show(t){if(t!=='mapv')navStop();tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(t==='mapv')mapShow();if(t==='mine'){things();facts().then(()=>ai&&things())}if(t==='log'){sel=null;view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+  if(t==='today')self.Scene?.wake();if(t==='mapv')mapShow();if(t==='mine'){things();facts().then(()=>ai&&things())}if(t==='log'){sel=null;view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
