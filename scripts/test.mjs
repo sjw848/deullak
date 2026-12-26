@@ -37,7 +37,7 @@ ok('찾는 법은 위치 추적뿐 아니라 분실물 센터, 되찾기 말도 
   const f = t => count([ask('이어폰 추천', t)], () => 'g').all.outside.find;
   assert.deepEqual(['지하철에서 잃어버렸다면 유실물 센터에 문의하세요', '버스에서 분실해도 앱으로 쉽게 찾을 수 있어요', '지하철에 두고 내렸다면 되찾기 어렵지 않아요'].map(f), [1, 1, 1]);
   assert.deepEqual(count([ask('이어폰 추천', '지하철에 두고 내렸다면 유실물 센터로')], () => 'g').found, { '유실물': 1 });
-  assert.deepEqual(['지하철에서는 분실에 주의하고 스트랩을 쓰세요', '지하철에서 쓰기 좋은 제품을 찾는다면'].map(f), [0, 0]);
+  assert.deepEqual(['지하철에서는 분실에 주의하고 스트랩을 쓰세요', '지하철에서 쓰기 좋은 제품을 찾는다면', '지하철에서 잃어버려도 부담 없는 막 쓰기 좋은 이어폰을 찾는다면', '지하철에서 분실이 잦거나, 저렴한 가격에 기본 기능만 충실한 제품을 찾는 분'].map(f), [0, 0, 0, 0]);
 });
 const Q = (text, answers, places) => ({ text, answers, places }), tb = U.table({ questions: { a: Q('무선 이어폰 추천', 50, { subway: [30, 50, 1], cafe: [12, 50, 0] }), b: Q('노이즈 캔슬링 헤드폰', 50, { subway: [10, 50, 0] }), c: Q('무선 충전 거치대', 50, { car: [40, 50, 0] }), d: Q('보조배터리 추천', 50, { plane: [25, 50, 0], cafe: [3, 50, 0] }) } });
 ok('물건을 바로 물은 답변만 묶고, 근거 질문을 남긴다', () => { assert.deepEqual([U.use(tb, 'earbuds', 'subway').n, U.use(tb, 'earbuds', 'subway').of, U.use(tb, 'earbuds', 'subway').slug], [40, 100, 'a']); assert.equal(U.use(tb, 'battery', 'car'), null); assert.equal(U.measured(tb, 'umbrella'), false); });
