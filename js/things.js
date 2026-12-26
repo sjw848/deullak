@@ -56,6 +56,7 @@ function item(id) {
     <div class="two"><label class="b">사진으로 바꾸기<input type="file" id="tf" accept="image/*"></label><button class="b on" data-a="hunt">지도로 찾기</button></div>
     <button class="b wide" data-a="tag">QR 이름표 만들기</button>
     <h3>언제 챙길까요?</h3>${whenBtns(x.w)}
+    <h3>이름</h3><input type="text" id="rn" class="wide" maxlength="10" value="${esc(x.n)}" aria-label="물건 이름" autocomplete="off" enterkeyhint="done"><p class="sub" id="rn-s" role="status"></p>
     <h3>특징</h3><input type="text" id="tm" class="wide" maxlength="40" value="${esc(x.memo || '')}" placeholder="예: 손잡이에 파란 끈" aria-label="특징">
     <h3>잃어버린 적</h3>${l.length ? `<ul class="hist">${l.slice(0, 6).map(q => `<li><span>${mdSay(q.d)}</span><em class="${q.ok ? 'ok' : ''}">${q.ok ? (q.at ? `${esc(q.at)}에서 찾음` : '찾음') : '찾는 중'}</em></li>`).join('')}</ul>` : '<p class="sub">아직 없어요.</p>'}
     ${fact ? `<p class="fact">${fact}</p>` : ''}
@@ -67,6 +68,15 @@ function item(id) {
       del: b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `정말 ${josa(x.n, '을', '를')} 뺄까요? 기록은 남아요`; return; } st.things = st.things.filter(t => t !== x); clean(); save(); shut(); render(); }
     });
   $('tm').onchange = e => { x.memo = e.target.value.trim(); save(); };
+  $('rn').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+  $('rn').onchange = e => {
+    const n = e.target.value.trim(), why = st.things.some(t => t !== x && t.n === n) ? `${josa(n, '은', '는')} 이미 있어요. 다른 이름을 써 주세요.` : '';
+    $('rn-s').textContent = why;
+    if (!n || why || n === x.n) { e.target.value = x.n; return; }
+    const g = guess(n); if (g !== 'tag' && x.k === guess(x.n)) { x.k = g; for (const i of st.trip.items) if (i.id === x.id) i.k = g; }      // 이름에 맞춰 골랐던 그림만 새 이름을 따라간다
+    T.rename(x, n); save(); render();
+    const box = e.target.closest('.in'); box.querySelector('h2').textContent = n; box.querySelector('.big').innerHTML = thumb(x.k);
+  };
   $('tf').onchange = e => photo(e.target.files[0], id => { x.k = id; for (const i of st.trip.items) if (i.id === x.id) i.k = id; clean(); save(); render(); item(x.id); });
 }
 /* 어디에도 쓰이지 않는 사진은 지운다 */

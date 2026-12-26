@@ -26,6 +26,11 @@ ok('위치 기록에서 들른 곳과 탈것을 가려낸다', () => {
   const s = H.stopsOf(tr); assert.equal(s.filter(x => x.stay).length, 2); assert.ok(s.some(x => x.ride)); st.places.push({ n: '도서관', la: 37.56, ln: 126.93 }); assert.equal(H.stopsOf(tr).find(x => x.stay).n, '도서관');
 });
 ok('30일 지난 위치는 지운다', () => { st.trips.push({ tout: Date.now() - 31 * 864e5, trail: [[1, 2, 3, 4]], items: [] }); S.save(); S.load(); assert.equal(st.trips[0].trail.length, 0); clear(); });
+ok('물건 이름을 고치면 두고 온 기록과 찾은 기록도 새 이름을 따라온다', () => {
+  T.leave(st.trip, true); T.arrive(st.trip); T.finish(st.trip); st.finds.push({ d: '2026-01-01', t: '우산', k: 'umbrella', n: '카페' });
+  const x = st.things.find(t => t.n === '우산'); T.rename(x, '장우산');
+  assert.equal(x.n, '장우산'); assert.equal(it('장우산').id, x.id); assert.equal(T.lostOf('장우산').length, 2); assert.equal(T.lostOf('우산').length, 0); assert.ok(T.lostNow().some(l => l.item.n === '장우산'));
+});
 /* ---------- 지도 없이 곳 이름만 골라 찾기 */
 ok('오늘 가는 곳은 그대로 들른 곳 목록이 된다. 지하철과 버스는 탈것이다', () => {
   assert.deepEqual(H.picksOf(['subway', 'cafe', '없는곳']), [{ n: '지하철', ride: 1, stay: 0 }, { n: '카페', stay: 1 }]);

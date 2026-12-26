@@ -21,6 +21,13 @@ export const lostOf = n => [
   ...records().flatMap(t => t.items.filter(i => i.n === n && i.got && !i.home).map(i => ({ d: t.date, at: i.found?.n || '', ok: !!i.found }))),
   ...st.finds.filter(f => f.t === n).map(f => ({ d: f.d, at: f.n, ok: true }))
 ].sort((a, b) => a.d < b.d ? 1 : -1);
+/* 이름 고치기. 기록은 이름으로 잇기 때문에 지난 외출과 찾은 기록의 이름도 같이 바꾼다 */
+export function rename(x, n) {
+  const old = x.n;
+  for (const t of [...st.trips, ...(st.trip ? [st.trip] : [])]) for (const i of t.items) if (i.id === x.id || i.n === old) i.n = n;
+  for (const f of st.finds) if (f.t === old) f.t = n;
+  x.n = n;
+}
 /* 그 장소에서 찾은 적: 같은 물건과 다른 물건을 나눠 센다 */
 export function foundAt(place, n) {
   let same = 0, other = 0;
