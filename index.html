@@ -67,7 +67,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 .it.lock{cursor:default}
 .foot{display:grid;gap:8px}
 #hint{text-align:center;color:var(--mute);font-size:15px}#hint:empty{display:none}
-#btns{display:flex;gap:12px}
+#btns .b:not(.on){background:#f6f4ee}#btns{display:flex;flex-wrap:wrap;gap:4px 12px}#btns .lk{flex:1 0 100%;margin-bottom:-8px}
 #live{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border-radius:12px;background:#e4e9e1;text-align:left;font-size:15px;line-height:1.35}
 #live span{flex:1}#live b{text-decoration:underline;text-underline-offset:4px;flex:none}
 #live i{width:10px;height:10px;border-radius:50%;background:#f0633e;flex:none;animation:pl 1.8s infinite}#live i.no{background:#9aa8a2;animation:none}
@@ -121,6 +121,7 @@ select,input[type=text],input[type=time]{height:46px;border:1.5px solid var(--in
 <section id="mine" hidden>
   <div class="top"><h1 id="mt1"></h1><button class="gear" id="openset">설정</button></div>
   <p class="sub">물건을 눌러 지도로 찾거나 사진을 바꾸세요.</p>
+  <p class="sub" id="demo2" hidden>잃은 횟수와 ‘찾는 중’은 예시입니다. <button class="lk" id="wipe2">예시 지우기</button></p>
   <div id="things"></div>
   <div class="cond" id="btb"><h2>블루투스 물건</h2><p class="sub">이어 두면 함께 다닌 자리를 쌓고, 연결이 끊긴 자리를 지도에 남깁니다.</p>
     <ul class="btl" id="bt-l"></ul><p class="sub" id="bt-m" role="status"></p>
@@ -326,10 +327,11 @@ function check(){const k=key(now());if(!st.day||(st.day.date!==k&&!['away','back
 const lean=(k,h)=>{let b=null;for(let t=8;t<=56;t+=2){const a=t*Math.PI/180,c=Math.cos(a),d=Math.sin(a),q=[[-36,-15],[38,-15],[38,46],[-85,310],[-84,418],[-64,418],[-18,170]].map(([x,y])=>[x*c-y*d,x*d+y*c]),X=q.map(p=>p[0]),Y=q.map(p=>p[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),z=Math.min(k/(x1-x0),h/(y1-y0));if(!b||z>b.z)b={z,t,x:x0,y:y0,w:x1-x0,h:y1-y0}}return b};
 /* 이름은 칸에 맞게 줄이고, 그래도 넘치면 끝을 자른다 */
 const fitT=(x,w,f,m)=>{const l=[...x].reduce((n,c)=>n+(c.charCodeAt(0)>255?.92:.56),0),z=Math.min(f,w/l);if(z>=m)return[x,z.toFixed(1)];let o='',n=0;for(const c of x){n+=c.charCodeAt(0)>255?.92:.56;if((n+.8)*m>w)break;o+=c}return[o+'…',m]};
+let colN=0;
 function cabinet(cells,W,H,o={}){
   const n=cells.length||1,top=o.top??16,foot=o.foot??15,side=13;let best=null;
   for(let c=1;c<=Math.min(n,o.cols||5);c++){if(o.cols&&c!==Math.min(o.cols,n))continue;const q=Math.ceil(n/c),cw=Math.min(o.max||178,(W-side*2)/c),ch=Math.min(o.maxh||220,(H-top-foot)/q),lh=ch<112?35:43,v=Math.min(cw-14,(ch-lh-8)*1.12)-(cw<78?(78-cw)*1.5:0)-(n%c&&q>1?3:0);if(!best||v>best.v)best={c,q,cw,ch,lh,v}}
-  const{c,q,cw,ch,lh}=best,w=cw*c,h=ch*q,x0=(W-w)/2,y0=top+Math.max(0,(H-top-foot-h)/2),R=(x,y,w,h,f,e='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" stroke="${I}" stroke-width="2.4" stroke-linejoin="round" ${e}/>`,big=lh>40;
+  colN=best.c;const{c,q,cw,ch,lh}=best,w=cw*c,h=ch*q,x0=(W-w)/2,y0=top+Math.max(0,(H-top-foot-h)/2),R=(x,y,w,h,f,e='')=>`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${f}" stroke="${I}" stroke-width="2.4" stroke-linejoin="round" ${e}/>`,big=lh>40;
   let s=`<path d="M${x0+w+7} ${y0+4}l9 10v${h+4}l-9-4z" fill="${I}" opacity=".12"/>`+R(x0+14,y0+h+4,22,foot-5,'#e4c498')+R(x0+w-36,y0+h+4,22,foot-5,'#e4c498')+R(x0-7,y0-2,w+14,h+8,'#e4c498','rx="3"');
   for(let r=0;r<q;r++){const row=cells.slice(r*c,r*c+c),m=row.length||1,k=w/m,y=y0+r*ch,ih=ch-lh;
     row.forEach((t,i)=>{const x=x0+i*k,cx=x+k/2,lab=(a,b,hot)=>{const[A1,F1]=fitT(a,k-10,big?17:15,12.5),[B1,F2]=fitT(b||'',k-9,big?14:13,11.5);return`<text class="nm" x="${cx.toFixed(1)}" y="${(y+ih+(big?19:15.5)).toFixed(1)}" text-anchor="middle" font-size="${F1}" font-weight="800">${esc(A1)}</text>${b?`<text class="why" x="${cx.toFixed(1)}" y="${(y+ih+(big?35.500:29.500)).toFixed(1)}" text-anchor="middle" font-size="${F2}"${hot?' style="fill:#b83f1d;font-weight:700"':''}>${esc(B1)}</text>`:''}`},
@@ -347,7 +349,7 @@ let shW=0,shH=0;
 let came=[];
 function build(){
   const D=st.day,e=$('stand'),many=D.items.length+(D.ph==='out'?1:0);e.style.minHeight=many>8?Math.ceil(many/4)*98+40+'px':'';const W=shW=e.clientWidth||354,H=shH=e.clientHeight||240;
-  $('shelf').setAttribute('viewBox',`0 0 ${W} ${H}`);$('shelf').innerHTML=cabinet([...D.items,...(D.ph==='out'?[{plus:1}]:[])],W,H,{air,top:air==='snow'?30:16,foot:air==='cold'?25:15});
+  $('shelf').setAttribute('viewBox',`0 0 ${W} ${H}`);$('shelf').innerHTML=cabinet([...D.items,...(D.ph==='out'?[{plus:1}]:[])],W,H,{air,top:air==='snow'?30:16,foot:air==='cold'?25:15,cols:D.ph==='out'?0:D.cols});if(D.ph==='out')D.cols=colN;
   for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
 new ResizeObserver(()=>{const e=$('stand');if(st&&e.clientWidth&&(Math.abs(e.clientWidth-shW)>1||Math.abs(e.clientHeight-shH)>1))build()}).observe($('stand'));
 function paint(){
@@ -355,26 +357,40 @@ function paint(){
   for(const g of $('shelf').querySelectorAll('[data-id]')){const id=+g.dataset.id,t=D.items.find(x=>x.id===id),has=D.off.includes(id);
     /* off: 나갈 때는 챙긴 것, 돌아올 때는 아직 없는 것 */
     const gone=D.ph==='out'?has:D.ph==='away'?true:D.ph==='back'?!has:!has;
-    g.classList.toggle('off',gone);g.classList.toggle('miss',gone&&(D.ph==='done'||back&&(D.off.length>0||n===1)));g.classList.toggle('lock',D.ph==='away'||D.ph==='done');
-    g.setAttribute('aria-pressed',!gone);g.setAttribute('aria-label',t.n+', '+t.y+(gone?', 선반에 없음':', 선반에 있음'))}
+    g.classList.toggle('off',gone);g.classList.toggle('miss',gone&&(D.ph==='done'||back&&r===1&&n>1));g.classList.toggle('lock',D.ph==='done');
+    g.setAttribute('aria-pressed',!gone);g.setAttribute('aria-label',t.n+', '+t.y+(D.ph==='away'?', 들고 나감. 누르면 지도로 찾기':gone?', 진열장에 없음':', 진열장에 있음'))}
   const [y,m,d]=D.date.split('-').map(Number);$('date').textContent=`${m}월 ${d}일 ${'일월화수목금토'[new Date(y,m-1,d).getDay()]}요일`;
-  let t,h='',b;const btn=(id,x,on)=>`<button class="b${on?' on':''}" id="${id}">${x}</button>`,miss=r===1?'하나가 비었어요':(NUM[r]||r)+' 개가 비었어요';
-  if(D.ph==='out'){t=!n?'오늘은 빈손':!D.off.length?'챙길 물건 '+cnt(n):r?cnt(r)+' 남았어요':'다 챙겼네요';h=n?(!D.off.length&&habit(D))||'':'더하기를 눌러 물건을 올려 보세요.';b=n?btn('b-go',r?'다 챙겼어요':'나가기',1):''}
-  if(D.ph==='away'){const l=Math.max(0,...Object.values(D.seen||{}));t=cnt(n)+' 들고 나갔어요';h=l?tf(l)+'에 다 있는 것을 확인했습니다.':'자리에서 일어날 때마다 눌러 두면 찾기 쉬워집니다.';b=btn('b-seen','지금 다 있어요')+btn('b-back','돌아왔어요',1)}
-  if(back){if(D.off.length||n===1){t=n===1&&!D.off.length?'가져왔나요?':miss;h='';b=btn('b-lost','두고 왔어요')+btn('b-all','찾았어요',1)}else{t='다 가져왔나요?';h='가져온 물건을 누르면 선반에 돌아옵니다.';b=btn('b-all','다 있어요',1)}}
-  if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?(D.where?D.where+'에 둔 것으로 적었습니다.':'찾기 카드에 시간과 지나온 곳을 모아 두었습니다.'):'오늘 기록에 남겼습니다.';b=btn('b-re','다시 하기')+(r?btn('b-card','찾기 카드',1):'')}
+  let t,h='',b;const btn=(id,x,on)=>`<button class="b${on?' on':''}" id="${id}">${x}</button>`;
+  if(D.ph==='out'){t=!n?'오늘은 빈손':!D.off.length?'챙길 물건 '+cnt(n):r?cnt(r)+' 남았어요':'다 챙겼네요';h=n?(!D.off.length&&habit(D))||'':'더하기를 눌러 물건을 올려 보세요.';b=!n?'':r&&D.off.length?btn('b-some',cnt(D.off.length)+'만 챙김')+btn('b-go','다 챙겼어요',1):btn('b-go',r?'다 챙겼어요':'나가기',1)}
+  if(D.ph==='away'){const l=Math.max(0,...Object.values(D.seen||{}));t=cnt(n)+' 들고 나갔어요';h=(l?tf(l)+'에 다 있는 것을 확인했습니다. ':'자리에서 일어날 때 ‘지금 다 있어요’를 눌러 두세요. ')+'없어진 물건은 누르면 지도로 찾습니다.';b=btn('b-seen','지금 다 있어요')+btn('b-back','돌아왔어요',1)}
+  if(back){if(!D.off.length){t=n===1?'가져왔나요?':'다 가져왔나요?';h=n===1?'':'하나씩 확인하려면 가져온 물건을 누르세요.';b=btn('b-lost',n===1?'없어요':'모두 없어요')+btn('b-all',n===1?'가져왔어요':'다 있어요',1)}
+    else if(r>1){t=cnt(r)+' 남았어요';h='가져온 물건을 마저 누르세요. 남은 것이 없으면 지도로 찾습니다.';b=btn('b-lost','나머지는 없어요')+btn('b-all','다 있어요',1)}
+    else{t='하나가 비었어요';b=btn('b-all','여기 있어요')+btn('b-lost','지도로 찾기',1)}}
+  if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?'찾으면 지도에서 ‘여기서 찾았어요’를 눌러 주세요.':'오늘 기록에 남겼습니다.';b=btn('b-re','또 나가기')+(r?btn('b-map','지도로 찾기',1):'')+'<button class="lk" id="b-undo">잘못 눌렀어요</button>'}
   $('title').textContent=t;$('btns').innerHTML=b;
   $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);$('wxl').hidden=!o;if(o)skyDraw();else foc='';if(airDraw())return build();tip();if(offer)$('hint').textContent='';live()}
-function finish(){const D=st.day;D.ph='done';const sh=t=>({n:t.n,k:t.k});st.rec[D.date]={items:D.items.map(sh),lost:D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),where:D.where,tout:D.tout,tback:D.tback,trail:D.trail||[],sim:D.sim};save();paint();if(D.off.length===D.items.length)say('모두 가져왔습니다.')}
-$('btns').onclick=e=>{const D=st.day,id=e.target.id;
-  if(id==='b-go'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track();say(cnt(D.items.length)+' 챙겼습니다. 다녀오세요.')}
+/* 그날 아직 못 찾은 것. 물건마다 따로 센다 */
+const missing=q=>q?.found?[]:(q?.lost||[]).filter(i=>!i.ok);
+function foundIt(k,n){const q=st.rec[k];if(!q)return;for(const i of q.lost)if(!n||i.n===n)i.ok=1;q.found=!missing(q).length;const D=st.day;if(D.date===k&&D.ph==='done')D.off=D.items.filter(t=>!missing(q).some(i=>i.n===t.n)).map(t=>t.id)}
+function finish(){const D=st.day,p=D.prev,sh=t=>({n:t.n,k:t.k}),has=n=>D.items.some(t=>t.n===n);D.ph='done';
+  const now1=D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),old=(p?.lost||[]).filter(i=>!now1.some(x=>x.n===i.n)).map(i=>has(i.n)||p.found?{...i,ok:1}:i);
+  st.rec[D.date]={items:[...(p?.items||[]).filter(i=>!has(i.n)),...D.items.map(sh)],lost:[...now1,...old],where:D.where||p?.where||'',tout:p?.tout||D.tout,tback:D.tback,trail:[...(p?.trail||[]),...(D.trail||[])],sim:D.sim};
+  const q=st.rec[D.date];q.found=q.lost.length>0&&!missing(q).length;
+  /* 진짜 기록이 생기면 예시 기록은 치운다 */
+  if(!D.sim)for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];
+  save();paint();if(D.off.length===D.items.length)say('모두 가져왔습니다.')}
+$('btns').onclick=e=>{const D=st.day,id=e.target.id;hush();
+  if(id==='b-some'){D.items=D.items.filter(t=>D.off.includes(t.id));build()}
+  if(id==='b-go'||id==='b-some'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track();say(cnt(D.items.length)+' 챙겼습니다. 다녀오세요.')}
   if(id==='b-seen'){for(const t of D.items)D.seen[t.id]=tnow();if(st.trk.on&&!D.sim)point(true);save();paint()}
-  if(id==='b-card')card(D.date)
+  if(id==='b-map'){show('mapv');huntDay(D.date)}
+  if(id==='b-undo'){D.prev?st.rec[D.date]=D.prev:delete st.rec[D.date];D.ph='back';D.off=[];save();build()}
   if(id==='b-back'){if(playing)return;if(st.trk.on&&!D.sim)point(true);D.ph='back';D.tback=tnow();D.off=[];save();build();track()}
   if(id==='b-all'){D.off=D.items.map(t=>t.id);finish()}
   if(id==='b-lost'){D.where='';finish();show('mapv');huntDay(D.date)}
-  if(id==='b-re'){delete st.rec[D.date];newDay();build()}};
+  if(id==='b-re'){const k=D.date;newDay();if(st.day.date===k)st.day.prev=st.rec[k];save();build()}};
 function tapItem(e){const g=e.target.closest('.it');if(!g)return;const D=st.day;if(g.id==='plus')return choose(true);
+  if(D.ph==='away'&&!playing){const t=D.items.find(x=>x.id===+g.dataset.id);show('mapv');return huntStart(t)}
   if(D.ph!=='out'&&D.ph!=='back')return;const id=+g.dataset.id,i=D.off.indexOf(id);i<0?D.off.push(id):D.off.splice(i,1);
   if(D.ph==='back'&&D.off.length===D.items.length)return finish();save();paint();if(D.ph==='back'&&D.items.length-D.off.length===1)say(D.items.find(t=>!D.off.includes(t.id)).n+' 자리가 비어 있습니다.')}
 $('shelf').onclick=tapItem;$('shelf').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tapItem(e)}};
@@ -554,24 +570,26 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
 /* 물건 찾기: 들른 곳을 차례로 놓고, "거기서 나올 때 있었나요?"를 물어 찾을 곳을 줄인다.
    C는 들른 곳(머문 곳과 탈것), lo~hi가 아직 남은 곳. 어디를 물을지는 남은 무게를 가장 고르게 나누는 자리로 정한다 */
 let hunt=null;
-const lostList=()=>{const o=[],D=st.day;for(const t of[...st.bt.filter(e=>e.gone),...st.bt.filter(e=>!e.gone&&e.log.length),...(D.ph==='done'||D.ph==='back'?D.items.filter(t=>!D.off.includes(t.id)):[]),...D.items,...st.things])if(!o.some(x=>x.n===t.n))o.push({n:t.n,k:t.k,id:t.id});return o.slice(0,8)},
+const lostList=()=>{const o=[],D=st.day;for(const t of[...st.bt.filter(e=>e.gone),...st.bt.filter(e=>!e.gone&&e.log.length),...(D.ph==='done'||D.ph==='back'&&D.off.length?D.items.filter(t=>!D.off.includes(t.id)):[]),...seekL().flatMap(([,q])=>missing(q)),...D.items,...st.things])if(!o.some(x=>x.n===t.n))o.push({n:t.n,k:t.k,id:t.id});return o.slice(0,8)},
  wt=q=>lostAt(q.n,q.t1)*2+(q.stay?1+Math.min(2,(q.t1-q.t0)/36e5):1.6),left=()=>hunt.C.slice(hunt.lo,hunt.hi),best=()=>left().reduce((a,q)=>wt(q)>wt(a)?q:a);
 const EX=()=>{const b=new Date();b.setHours(8,20,0,0);const t=m=>+b+m*6e4,q=(n,la,ln,a,z)=>({stay:1,n,la,ln,t0:t(a),t1:t(z)}),C=[q('도서관',37.5608,126.9258,34,150),q('학교',37.5642,126.9322,162,330),q('식당',37.5622,126.9402,342,385),q('카페',37.5562,126.9362,400,500),{n:'지하철',la:37.5566,ln:126.9300,t0:t(512),t1:t(518)},q('문구점',37.5571,126.9237,522,540)],h=[37.5541,126.9205];
   return{C,L:[[t(20),...h],...C.flatMap((c,i)=>[...(i<4?[[c.t0-6e4*6,c.la+.0007,c.ln+(i%2?-.0006:.0006)]]:[]),[c.t0,c.la,c.ln],[c.t1,c.la,c.ln]]),[t(552),...h]]}};
 function fromTrail(tr,to){const ps=parts(tr),home=ps[0]?.n,C=ps.filter(q=>q.t0<to&&(q.stay?q.n!==home:q.kmh>11)).map(q=>{if(q.stay)return q;const m=tr[Math.round((q.a+q.b)/2)];return{...q,la:m[1],ln:m[2],n:'타고 온 길'}});return{C,L:tr}}
 const fromPick=S=>{const C=[];S.forEach((p,i)=>{const a=S[i-1];if(a&&far([0,a.la,a.ln],[0,p.la,p.ln])>1200)C.push({n:`${a.n}에서 ${p.n} 가는 길`,s:'가는 길',to:p.n,la:(a.la+p.la)/2,ln:(a.ln+p.ln)/2,t0:i*20-8,t1:i*20-4});C.push({stay:1,n:p.n,la:p.la,ln:p.ln,t0:i*20,t1:i*20+5})});return{C,L:C.flatMap(c=>[[c.t0,c.la,c.ln],[c.t1,c.la,c.ln]]),plain:1}};
 function huntGo(t,o,seen,date,ex){if(!o.C.length)return huntPick(t,date);hunt={t,...o,lo:0,hi:o.C.length,un:[],log:[],date,ex};if(seen){const n=o.C.filter(c=>c.t1<=seen).length;if(n&&n<o.C.length){hunt.lo=n;hunt.auto=[seen,n]}}adding=pick=null;navStop();ungot();big(false);mapDraw();huntFit()}
-function huntPick(t,date){hunt={t,pick:[],date};adding={n:''};navStop();ungot();big(false);mapDraw()}
-function huntStart(t){const e=st.bt.find(e=>e.n===t.n&&e.log.length);if(e)return btHunt(e);const D=st.day;if(D.trail?.length>1&&!D.sim){const l=D.items.find(x=>x.n===t.n);return huntGo(t,fromTrail(D.trail,D.tback||Infinity),l&&D.seen?.[l.id],D.date)}
-  const R=Object.values(st.rec);R.length&&R.every(q=>q.demo)&&!st.places.some(p=>!p.sim)?huntGo(t,EX(),0,null,1):huntPick(t,null)}
+function huntPick(t,date){hunt={t,pick:[],date};adding={n:''};navStop();ungot();big(false);mapDraw();near()}
+/* 들른 곳을 놓기 좋게, 멀리서 보고 있으면 동네 크기로 당긴다 */
+function near(){if(!mv||!hunt?.pick||hunt.pick.length||mv.getZoom()>=14&&hunt.near)return;hunt.near=1;const p=spots().all.find(q=>!q.sim),c=here||(p?[p.la,p.ln]:self.claude?[37.5595,126.931]:[st.city.la,st.city.ln]);mv.setZoom(14,{animate:false});goTo(...c,15,{animate:false})}
+function huntStart(t){const e=st.bt.find(e=>e.n===t.n&&e.log.length);if(e)return btHunt(e);const D=st.day,k=seekL().find(([,q])=>missing(q).some(i=>i.n===t.n))?.[0];if(k&&D.ph!=='away')return huntDay(k,t.n);if(D.trail?.length>1&&!D.sim){const l=D.items.find(x=>x.n===t.n);return huntGo(t,fromTrail(D.trail,D.tback||Infinity),l&&D.seen?.[l.id],D.date)}
+  const R=Object.values(st.rec);D.ph==='out'&&R.length&&R.every(q=>q.demo)&&!st.places.some(p=>!p.sim)?huntGo(t,EX(),0,null,1):huntPick(t,null)}
 /* 기록에 남은 그날 것으로 찾기 */
-function huntDay(k){const R=st.rec[k],l=R?.lost[0];if(!l)return;R.trail?.length>1?huntGo(l,fromTrail(R.trail,R.tback||Infinity),l.seen>R.tout?l.seen:0,k,R.sim):R.demo?huntGo(l,EX(),0,null,1):huntPick(l,k)}
+function huntDay(k,n){const R=st.rec[k],m=missing(R),l=m.find(i=>i.n===n)||m[0]||R?.lost[0];if(!l)return;R.trail?.length>1?huntGo(l,fromTrail(R.trail,R.tback||Infinity),l.seen>R.tout?l.seen:0,k,R.sim):R.demo?huntGo(l,EX(),0,null,1):huntPick(l,k)}
 function ask(){const{C,lo,hi,un}=hunt,W=(a,b)=>C.slice(a,b).reduce((x,q)=>x+wt(q),0);let o=0,m=1/0;for(let i=lo+1;i<hi;i++)if(!un.includes(i)){const d=Math.abs(W(lo,i)-W(i,hi));if(d<m){m=d;o=i}}return o}
 const ro=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c%28?a:b)};
 function huntFit(an=true){if(!mv||!hunt)return;const l=hunt.pick?hunt.pick:hunt.bt?hunt.L.slice(-3).map(q=>({la:q[1],ln:q[2]})):left();if(!l.length)return;mv.fitBounds(LM.latLngBounds(l.map(q=>[q.la,q.ln])),{paddingTopLeft:[64,100],paddingBottomRight:[104,parseFloat(getComputedStyle($('mapv')).getPropertyValue('--mh'))+76],maxZoom:hunt.bt?16:l.length<2?15.4:16,animate:an})}
 function huntDraw(){
   const h=hunt,t=h.t,P=h.pick,i=P?0:ask(),n=P?0:h.hi-h.lo,B=P?null:best();
-  if(mv){mg.clearLayers();if(P)P.forEach((q,x)=>LM.marker([q.la,q.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pl">${x+1}. ${esc(q.n)}</div>`}),interactive:false}).addTo(mg));
+  if(mv){mg.clearLayers();if(P)P.forEach((q,x)=>LM.marker([q.la,q.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pl" style="margin-top:-34px">${x+1}. ${esc(q.n)}</div>`}),interactive:false}).addTo(mg)&&LM.circleMarker([q.la,q.ln],{radius:6,color:I,weight:3,fillColor:'#fff',fillOpacity:1,interactive:false}).addTo(mg));
     else{const a=h.lo?h.C[h.lo-1].t1:-1/0,z=h.hi<h.C.length?h.C[h.hi-1].t1:1/0,xy=p=>[p[1],p[2]],line=(p,c,w,o)=>p.length>1&&LM.polyline(p.map(xy),{color:c,weight:w,opacity:o,lineCap:'round',lineJoin:'round',interactive:false}).addTo(mg);
       line(h.L,'#fff',9,.95);line(h.L,'#9fb0a9',4,1);line(h.L.filter(p=>p[0]>=a&&p[0]<=z),'#d94c28',6,1);
       if(h.bt){LM.circle([h.p[1],h.p[2]],{radius:h.p[3]+10,color:'#d94c28',weight:2,fillColor:'#f0633e',fillOpacity:.16,interactive:false}).addTo(mg);for(const q of h.L)LM.circleMarker([q[1],q[2]],{radius:4,color:'#fff',weight:2,fillColor:'#d94c28',fillOpacity:1,interactive:false}).addTo(mg)}
@@ -579,7 +597,7 @@ function huntDraw(){
     if(here)LM.marker(here,{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:300,interactive:false}).addTo(mg)}
   $('mvs').textContent=h.ex?(h.bt?'예시':'예시 길'):P?`${P.length}곳 놓음`:'';$('cross').hidden=!P;
   $('mvr').innerHTML=['here','fit'].map(k=>`<button data-z="${k}" aria-label="${k==='here'?'내 위치':'모두 보기'}">${ic(k)}</button>`).join('');
-  const nm=esc(t.n),top=(x,y)=>`<div class="mw">${thumb(t.k)}<div><h2>${x}</h2><p class="sub" id="mvn" role="status">${y}</p></div></div>`,quit='<button class="lk" data-hx>그만 찾기</button>',back=h.log?.length?'<button class="lk" data-hb>한 번 되돌리기</button>':'';let b;
+  const more=h.date?missing(st.rec[h.date]).filter(i=>i.n!==t.n):[],nm=esc(t.n),top=(x,y)=>`<div class="mw">${thumb(t.k)}<div><h2>${x}</h2><p class="sub" id="mvn" role="status">${y}</p></div></div>`,quit='<button class="lk" data-hx>그만 찾기</button>',back=h.log?.length?'<button class="lk" data-hb>한 번 되돌리기</button>':'';let b;
   if(P){const sv=spots().all.filter(q=>!q.sim&&q.n!==P.at(-1)?.n).slice(0,6);b=top(`${nm}, 오늘 어디를 갔나요?`,P.length?P.map(q=>esc(q.n)).join(', '):'들른 순서대로 넣으세요. 집은 빼도 됩니다.')+
     `${sv.length?`<div class="mc say">${sv.map(q=>`<button data-hs="${esc(q.n)}">${esc(q.n)}</button>`).join('')}</div>`:''}<div class="newr"><input type="text" id="hn" maxlength="12" placeholder="예: 식당" aria-label="들른 곳 이름" autocomplete="off"><button class="b" data-hp style="flex:none;min-height:54px;padding:0 16px">십자 자리 넣기</button></div><div class="two"><button class="b on" data-hd${P.length?'':' disabled'}>다 넣었어요</button></div><div class="lks">${P.length?'<button class="lk" data-hu>하나 빼기</button>':'<button class="lk" data-he>예시로 해 보기</button>'}${quit}</div>`}
   else if(i){const q=h.C[i-1],w=q.stay?`${esc(q.n)}에서 나올 때`:q.to?`${esc(q.to)}에 도착했을 때`:'내렸을 때';
@@ -588,7 +606,8 @@ function huntDraw(){
     `<div class="two"><button class="b on" data-hg>찾아가기</button>${on?'':'<button class="b" data-hf>여기서 찾았어요</button>'}</div>${on?'':`<div class="two" style="margin-top:0"><a class="b" href="https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201" target="_blank" rel="noopener">주운 물건 검색</a></div>`}<div class="lks">${h.ex?'':'<button class="lk" data-hm>들른 곳으로 찾기</button>'}${quit}</div>`}
   else{const g=lostAt(B.n,B.t1),o=left().filter(q=>q!==B);b=top(`${esc(B.n)}부터 찾아보세요`,`${h.plain?'':`${tf(B.t0)}~${tf(B.t1)}${B.stay?`, ${dur(B.t1-B.t0)} 머묾`:''}. `}${g?`전에도 ${g}번 잃어버린 곳입니다.`:n===1?'남은 곳이 여기뿐입니다.':`다음은 ${o.map(q=>esc(q.n)).join(', ')}입니다.`}`)+
     `<div class="two"><button class="b on" data-hg>찾아가기</button><button class="b" data-hf>여기서 찾았어요</button></div><div class="two" style="margin-top:0">${o.length?`<button class="b" data-hz>여기엔 없어요</button>`:''}<a class="b" href="https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201" target="_blank" rel="noopener">주운 물건 검색</a></div><div class="lks">${h.date&&st.rec[h.date]?'<button class="lk" data-hc>찾기 카드</button>':''}${back}${quit}</div>`}
-  $('mvb').innerHTML=b;$('mvb').scrollTop=0}
+  if(more.length)b+=`<p class="sub">다음에 찾을 것: ${more.map(i=>`<button class="lk" data-hn="${esc(i.n)}" style="margin-right:10px">${esc(i.n)}</button>`).join('')}</p>`;
+  $('mvb').innerHTML=b;$('mvb').scrollTop=0;mh()}
 function huntTap(d){const h=hunt;
   if('hi'in d)huntStart(lostList()[+d.hi]);
   else if('ho'in d)huntName();
@@ -598,7 +617,8 @@ function huntTap(d){const h=hunt;
   else if('hb'in d){const l=h.log.pop();[h.lo,h.hi,h.un]=l;if(l[3])h.C=l[3];mapDraw();huntFit()}
   else if('hx'in d){hunt=adding=pick=null;mapDraw(true)}
   else if('hg'in d){const q=best(),R=h.date&&st.rec[h.date];if(R){R.where=q.n;save()}navGo({n:q.n,la:q.la,ln:q.ln})}
-  else if('hf'in d){const q=best(),R=h.date&&st.rec[h.date];hunt=pick=null;if(h.bt&&!h.ex)h.bt.gone=null;if(!h.ex){if(R){R.where=q.n;R.found=true;if(!st.places.some(p=>p.n===q.n)&&q.stay)st.places.push({n:q.n,lat:q.la,lng:q.ln})}else st.finds.push({d:key(now()),t:h.t.n,k:h.t.k,n:q.n,la:q.la,ln:q.ln});save()}mapDraw(true);note(h.ex?'찾았습니다. 예시라서 기록에는 남기지 않습니다.':`${h.t.n} 찾음. 다음에는 ${ro(q.n,'을','를')} 먼저 알려 드립니다.`);say('찾아서 다행입니다.')}
+  else if('hf'in d){const q=best(),R=h.date&&st.rec[h.date];hunt=pick=null;if(h.bt&&!h.ex)h.bt.gone=null;if(!h.ex){if(R){R.where=q.n;foundIt(h.date,h.t.n);if(!st.places.some(p=>p.n===q.n)&&q.stay)st.places.push({n:q.n,lat:q.la,lng:q.ln})}else st.finds.push({d:key(now()),t:h.t.n,k:h.t.k,n:q.n,la:q.la,ln:q.ln});save()}mapDraw(true);note(h.ex?'찾았습니다. 예시라서 기록에는 남기지 않습니다.':`${h.t.n} 찾음. ${missing(st.rec[h.date]).length?`아직 ${ro(missing(st.rec[h.date]).map(i=>i.n).join(', '),'이','가')} 남았습니다. 위에서 누르세요.`:`다음에는 ${ro(q.n,'을','를')} 먼저 알려 드립니다.`}`);say('찾아서 다행입니다.')}
+  else if('hn'in d)huntDay(h.date,d.hn);
   else if('hc'in d)card(h.date);
   else if('hm'in d)huntPick(h.t,null);
   else if('he'in d){adding=null;huntGo(h.t,EX(),0,null,1)}
@@ -611,8 +631,10 @@ function huntTap(d){const h=hunt;
 function huntName(){sheet.innerHTML=`<h2>무엇을 찾나요?</h2><div class="newr"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div><div class="two"><button class="b on" data-k>지도로 찾기</button><button class="b" data-c>닫기</button></div>`;
   const go=()=>{const v=$('nn').value.trim();if(!v)return $('nn').focus();sheet.close();huntStart({n:v,k:guess(v)})};$('nn').oninput=()=>{$('pv').innerHTML=thumb(guess($('nn').value))};$('nn').onkeydown=e=>{if(e.key==='Enter')go()};
   sheet.onclick=e=>{if(e.target===sheet||e.target.closest('[data-c]'))return sheet.close();if(e.target.closest('[data-k]'))go()};sheet.showModal();$('nn').focus()}
+/* 아래 창 높이. 펼치면 내용이 끝나는 데까지만 올린다 */
+function mh(){const o=$('mapv').querySelector('.hd').getAttribute('aria-expanded')==='true',H=$('mapv').clientHeight,l=$('mvb').lastElementChild,c=l?l.getBoundingClientRect().bottom-$('mvb').getBoundingClientRect().top+$('mvb').scrollTop+46:0,lo=hunt?Math.min(hunt.pick?384:Math.max(252,c),H*.6):252;$('mapv').style.setProperty('--mh',(o?Math.max(lo,Math.min(H*.7,c)):lo)+'px')}
 function mapDraw(fit){
-  {const o=$('mapv').querySelector('.hd').getAttribute('aria-expanded')==='true',H=$('mapv').clientHeight;$('mapv').style.setProperty('--mh',o?H*.7+'px':(hunt?Math.min(300,H*.6):252)+'px');$('mvc').hidden=!!(hunt||nav)}
+  mh();$('mvc').hidden=!!(hunt||nav);
   if(hunt&&!nav)return huntDraw();
   const{all,none}=spots(),D=st.day,tr=D.trail||[];isEx=all.some(q=>q.sim);
   if(mv){mg.clearLayers();if(tr.length>1&&!nav){const l=tr.map(p=>[p[1],p[2]]);LM.polyline(l,{color:'#fff',weight:10,interactive:false}).addTo(mg);LM.polyline(l,{color:'#3f8580',weight:6,interactive:false}).addTo(mg)}
@@ -625,12 +647,12 @@ function mapDraw(fit){
     if(!nav)for(const e of st.bt)if(e.gone)LM.marker([e.gone[1],e.gone[2]],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pn"><i>${thumb(e.k)}</i><b>${tf(e.gone[0])}에 끊김</b></div>`}),zIndexOffset:920}).on('click',()=>btHunt(e)).addTo(mg);
     if(got)LM.marker([got.la,got.ln],{icon:LM.divIcon({className:'',iconSize:[0,0],html:`<div class="pn got"><i>${ic('here')}</i><b>받은 위치</b></div>`}),zIndexOffset:950,interactive:false}).addTo(mg);
     if(here)LM.marker(here,{icon:LM.divIcon({className:'',iconSize:[0,0],html:'<div class="me"></div>'}),zIndexOffset:900,interactive:false}).addTo(mg);
-    if(fit){const l=[...all.map(q=>[q.la,q.ln]),...tr.map(p=>[p[1],p[2]])];l.length?mv.fitBounds(LM.latLngBounds(l),{paddingTopLeft:[60,200],paddingBottomRight:[110,290],maxZoom:16,animate:false}):mv.setView([37.5665,126.978],12)}}
+    if(fit){const l=[...all.map(q=>[q.la,q.ln]),...tr.map(p=>[p[1],p[2]])];l.length?mv.fitBounds(LM.latLngBounds(l),{paddingTopLeft:[84,200],paddingBottomRight:[120,300],maxZoom:16,animate:false}):mv.setView([37.5665,126.978],12)}}
   $('mvs').textContent=(isEx?all.every(q=>q.sim)?'예시, ':'예시 포함, ':'')+(all.length?`장소 ${all.length}곳`:'');$('cross').hidden=!(adding||nav?.pick);if(nav)$('mvs').textContent=nav.r?.pic?'예시 지도':'';
   $('mvc').innerHTML=all.map(q=>`<button data-p="${esc(q.n)}"${q.n===pick?' class="hot"':''}>${esc(q.n)}</button>`).join('');
   $('mvr').innerHTML=(nav?['here','fit']:['here','add','fit']).map(k=>`<button data-z="${k}" aria-label="${{here:'내 위치',add:'장소 더하기',fit:'모두 보기'}[k]}"${k==='add'?` aria-pressed="${!!adding}"`:''}>${ic(k)}</button>`).join('');
   const s=all.find(q=>q.n===pick),top=all.find(q=>q.c),left=Object.entries(none).sort((a,b)=>b[1]-a[1]);let b;
-  if(nav){const p=onRoute(),R=nav.r,left=R?R.len-p.s:0;b=`<h2 class="mh">${esc(nav.n)}까지${R?` ${mt(Math.max(10,left))}, 걸어서 ${mins(left)}분`:''}</h2><p class="sub" id="mvn" role="status" style="font-size:18px;color:var(--ink);font-weight:600">${navSay()}</p><div class="two">${nav.pick?'<button class="b on" data-ns>여기서 출발</button>':''}<button class="b${nav.pick?'':' on'}" data-nx>그만 찾기</button></div>
+  if(nav){const p=onRoute(),R=nav.r,left=R?R.len-p.s:0;b=`<h2 class="mh">${esc(nav.n)}까지${R?` ${mt(Math.max(10,left))}, 걸어서 ${mins(left)}분`:''}</h2><p class="sub" id="mvn" role="status" style="font-size:18px;color:var(--ink);font-weight:600">${navSay()}</p><div class="two">${nav.pick?'<button class="b on" data-ns>여기서 출발</button>':''}<button class="b${nav.pick?'':' on'}" data-nx>길찾기 그만</button></div>
     ${nav.pick?`<p class="sub">${nav.pick}</p>`:R?`<p class="sub">${R.pic?'예시 지도 그림 위의 길에서':'길목 '+R.seen.toLocaleString('ko')+'곳을 살펴'} 찾은 짧은 길입니다. ${R.pic?'':'길 자료 <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.'}</p><ol class="tl">${R.steps.map((t,i)=>`<li><time>${i?mt(Math.max(10,t.at)):'출발'}</time><div><b>${i?stepSay(t):t.name||'길을 따라 출발'}</b></div></li>`).join('')}<li><time>${mt(R.len)}</time><div><b>${esc(nav.n)}</b></div></li></ol>`
     :nav.no?`<p class="sub">${nav.no} 직선으로 보여 줍니다. 자세한 길은 <a href="https://map.kakao.com/link/to/${encodeURIComponent(nav.n)},${nav.la},${nav.ln}" target="_blank" rel="noopener" style="color:inherit">카카오맵</a>에서 볼 수 있습니다.</p>`:''}`}
   else if(got)b=`<h2 class="mh">${esc(got.m)}</h2><p class="sub">${got.no?'번호로 받은 위치, 오차 15m쯤.':`${md(key(new Date(got.t)))} ${tf(got.t)}에 보낸 위치${got.a?`, 오차 ${got.a}m쯤`:''}. ${ago(got.t)}`}</p><p class="sub" id="mvn"></p><div class="two"><button class="b on" data-nv>찾아가기</button><button class="b" data-gs>내 장소로 저장</button></div><button class="lk" data-gx>닫기</button>`;
@@ -639,18 +661,18 @@ function mapDraw(fit){
   else b=`<h2 class="mh">무엇을 찾나요?</h2><div class="pk">${lostList().map((t,i)=>`<button data-hi="${i}">${thumb(t.k)}<span>${esc(t.n)}</span></button>`).join('')}<button data-ho><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 10V30M10 20H30"/></svg><span>다른 물건</span></button></div>
     <p class="sub" id="mvn">${top?`${esc(top.n)}에서 가장 많이 잃어버렸습니다. ${isEx?'지금은 예시 기록입니다.':`모두 ${top.c}번.`}`:'찾은 자리가 쌓이면 다음에 먼저 알려 드립니다.'}</p>${tr.length?'<button class="lk" data-rd>오늘 지나온 길 보기</button>':`<button class="lk" data-tk>${st.trk.on?'길 기록 끄기':'길 기록 켜기'}</button>`}
     ${all.map(q=>`<button class="pr" data-p="${esc(q.n)}">${q.c?thumb(mostK(q)):'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M12 21S5 14 5 9.500A7 7 0 0 1 19 9.500C19 14 12 21 12 21Z"/></svg>'}<span><b>${esc(q.n)}</b><span>${q.c?'마지막 '+md(q.last):'저장한 장소'}</span></span><em>${q.c?q.c+'번':''}</em></button>`).join('')}${left.map(([n,c])=>`<button class="pr" data-put="${esc(n)}"><i></i><span><b>${esc(n)}</b><span>아직 지도에 없음. 눌러서 놓기</span></span><em>${c}번</em></button>`).join('')}<button class="lk" data-ad>장소 더하기</button>`;
-  $('mvb').innerHTML=b;$('mvb').scrollTop=0}
+  $('mvb').innerHTML=b;$('mvb').scrollTop=0;mh()}
 const note=x=>{const n=$('mvn');if(n)n.textContent=x};
 function mapShow(){
-  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx||hunt?.ex||self.claude,()=>hunt||nav||note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick&&!got&&!nav);if(hunt&&!nav)huntFit(false);if(got)goTo(got.la,got.ln)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
+  mapDraw();leaf().then(()=>{if(tab!=='mapv')return;const first=!mv;if(first){mv=LM.map('mv',{zoomControl:false,zoomSnap:0,attributionControl:false});LM.control.attribution({prefix:false}).addTo(mv);mg=LM.layerGroup().addTo(mv);mv.setView([37.5665,126.978],12);tiles(mv,()=>isEx||hunt?.ex||self.claude,()=>hunt||nav||note('지도 그림을 불러오지 못했습니다. 장소만 보입니다.'))}mv.invalidateSize({animate:false});mapDraw(first||!pick&&!got&&!nav);if(hunt&&!nav){huntFit(false);near()}if(got)goTo(got.la,got.ln)}).catch(e=>{console.warn(e);note('지도를 불러오지 못했습니다. 목록은 그대로 볼 수 있습니다.')})}
 const big=o=>{$('mapv').querySelector('.hd').setAttribute('aria-expanded',o)};
 $('mapv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,startAdd=n=>{navStop();adding={n};pick=null;big(false);mapDraw()};
-  if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';big(o);$('mapv').style.setProperty('--mh',o?$('mapv').clientHeight*.7+'px':(hunt?Math.min(300,$('mapv').clientHeight*.6):252)+'px')}
+  if(b.className==='hd'){const o=b.getAttribute('aria-expanded')!=='true';big(o);mh()}
   else if(huntTap(d));
   else if('p'in d){pick=d.p;adding=null;navStop();ungot();big(false);mapDraw();const q=spots().all.find(q=>q.n===pick);if(mv&&q)goTo(q.la,q.ln)}
   else if('nv'in d)navGo(got?{n:'받은 위치',la:got.la,ln:got.ln}:spots().all.find(q=>q.n===pick));
   else if('ns'in d){const c=mv?.containerPointToLatLng(mid());if(!c)return;if(far([0,c.lat,c.lng],[0,nav.la,nav.ln])<30){nav.pick='도착할 곳과 같은 자리입니다. 지도를 더 움직이세요.';return mapDraw()}nav.pick='';nav.fixed=1;nav.start=[c.lat,c.lng];route(nav.start)}
-  else if('nx'in d){const n=nav.n;navStop();pick=!hunt&&spots().all.some(q=>q.n===n)?n:null;mapDraw(!pick)}
+  else if('nx'in d){const n=nav.n;navStop();if(hunt){mapDraw();huntFit();return}pick=!hunt&&spots().all.some(q=>q.n===n)?n:null;mapDraw(!pick)}
   else if('all'in d){pick=null;mapDraw(true)}
   else if('rd'in d)road(st.day);
   else if('tk'in d){st.trk.on=!st.trk.on;save();track();mapDraw();note(st.trk.on?'나간 뒤부터 돌아올 때까지, 앱이 켜져 있을 때 기록합니다.':'길 기록을 껐습니다.')}
@@ -676,8 +698,8 @@ function simulate(){
 
 /* 찾기 카드 */
 function card(k){
-  const R=st.rec[k];if(!R?.lost.length)return;const to=R.tback||0,from=Math.min(...R.lost.map(i=>i.seen||R.tout||0)),c=to&&R.trail?.length?cands(R.trail,from,to):[],names=R.lost.map(i=>i.n).join(', '),one=R.lost[0],th=st.things.find(t=>t.id===one.id);
-  sheet.innerHTML=`<div class="fc"><div class="pic">${R.lost.slice(0,3).map(i=>thumb(i.k)).join('')}</div><h2>${esc(names)}, 찾고 있어요</h2><p class="sub">${md(k)}${R.sim?', 예시 길로 만든 카드입니다':''}</p>
+  const R=st.rec[k];if(!R?.lost.length)return;const to=R.tback||0,from=Math.min(...R.lost.map(i=>i.seen||R.tout||0)),c=to&&R.trail?.length?cands(R.trail,from,to):[],L=missing(R).length?missing(R):R.lost,names=L.map(i=>i.n).join(', '),one=L[0],th=st.things.find(t=>t.id===one.id);
+  sheet.innerHTML=`<div class="fc"><div class="pic">${L.slice(0,3).map(i=>thumb(i.k)).join('')}</div><h2>${esc(names)}, ${R.found?'찾았어요':'찾고 있어요'}</h2><p class="sub">${md(k)}${R.sim?', 예시 길로 만든 카드입니다':''}</p>
    ${to?`<div class="win"><div><time>${tf(from)}</time><b>있었음</b></div><i></i><div class="no"><time>${tf(to)}</time><b>없음</b></div></div><p class="mid">이 ${dur(to-from)} 사이에 두고 왔습니다</p>`:''}
    ${R.where?`<p class="at"><span>둔 것 같은 곳</span><b>${esc(R.where)}</b></p>`:''}
    ${c.length?`<p class="lb">그사이 지나온 곳</p><ul class="cs">${c.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.y)}</span></li>`).join('')}</ul>`:''}</div>
@@ -688,7 +710,7 @@ function card(k){
   const text=()=>[`찾는 물건: ${names}`,$('memo').value.trim()&&`특징: ${$('memo').value.trim()}`,to&&`마지막으로 확인한 때: ${md(k)} ${tf(from)}`,to&&`없는 것을 안 때: ${md(k)} ${tf(to)}`,R.where&&`둔 것 같은 곳: ${R.where}`,c.length&&'그사이 지나온 곳:\n'+c.map(x=>`- ${x.n} (${x.y})`).join('\n')].filter(Boolean).join('\n');
   sheet.onclick=async e=>{const b=e.target.closest('button');if(e.target===sheet)return sheet.close();if(!b)return;
     if('cp'in b.dataset){try{await navigator.clipboard.writeText(text());$('cpm').textContent='복사했습니다. 신고하는 곳에 붙여 넣으세요.'}catch{$('cpm').innerHTML='<textarea readonly rows="7" style="width:100%;font:inherit" aria-label="신고 글"></textarea>';$('cpm').firstChild.value=text();$('cpm').firstChild.select()}}
-    else if('mp'in b.dataset){sheet.close();show('mapv');huntDay(k)}else if('fd'in b.dataset){R.found=!R.found;save();if(tab==='log')record();sheet.close()}else if('c'in b.dataset)sheet.close()};
+    else if('mp'in b.dataset){sheet.close();show('mapv');huntDay(k)}else if('fd'in b.dataset){if(R.found){R.found=false;for(const i of R.lost)delete i.ok}else foundIt(k);save();if(tab==='log')record();sheet.close()}else if('c'in b.dataset)sheet.close()};
   if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
 
 /* 버릇: 같은 요일에 같은 물건을 두 번 넘게 두고 왔으면 나갈 때 알려 준다 */
@@ -713,8 +735,9 @@ function put(t,today){const D=st.day;if(today){came=[t.id];D.items.push({id:t.id
   toast(t,`${ro(t.n,'을','를')} 넣었습니다. ${D.ph!=='out'?'내 물건에 있고, 다음에 나갈 때부터 진열장에 나옵니다.':!now?`내 물건에 있고, ${WHEN[t.w]} 진열장에 나옵니다.`:need(t)?'오늘 진열장과 내 물건에 있습니다.':'오늘 진열장에만 올렸습니다.'}`);
   const g=document.querySelector(tab==='mine'?`#things [data-i="${t.id}"]`:`#shelf [data-id="${t.id}"]`);g?.classList.add('fresh');g?.scrollIntoView({block:'nearest',behavior:'smooth'})}
 /* 넣은 뒤 어디로 갔는지 알려 준다 */
-let tot=0;function toast(t,x){const e=$('toast');e.innerHTML=`<span>${esc(x)}</span><button>언제 챙길지</button>`;e.className=tab==='mine'?'low':'';e.hidden=false;e.onclick=()=>e.hidden=true;clearTimeout(tot);tot=setTimeout(()=>e.hidden=true,6000);e.querySelector('button').onclick=()=>{e.hidden=true;item(t.id)}}
-function make(n,k,today){const t={id:st.next++,n,k,w:'always'};st.things.push(t);put(t,today)}
+const hush=()=>{$('toast').hidden=true};let tot=0;function toast(t,x){const e=$('toast');e.innerHTML=`<span>${esc(x)}</span><button>언제 챙길지</button>`;e.className=tab==='mine'?'low':'';e.hidden=false;e.onclick=()=>e.hidden=true;clearTimeout(tot);tot=setTimeout(()=>e.hidden=true,6000);e.querySelector('button').onclick=()=>{e.hidden=true;item(t.id)}}
+function make(n,k,today){const x=st.things.find(t=>t.n===n);if(x){if(k[0]==='p'&&st.pics[k])x.k=k;if(today&&!st.day.items.some(i=>i.id===x.id))return put(x,1);for(const i of st.day.items)if(i.id===x.id)i.k=x.k;save();build();things();sheet.close();return toast(x,`${ro(n,'은','는')} 이미 있습니다.`)}
+  const t={id:st.next++,n,k,w:'always'};st.things.push(t);put(t,today)}
 
 /* 사진에서 물건만 오려 내기. 모두 이 기기 안에서 한다. */
 let net=null;const bytes=[14848852,4574861];
@@ -768,7 +791,7 @@ async function photo(f,o){
   if(!live)return;p??=whole(c);const id='p'+st.next++;st.pics[id]=p;
   const pre=()=>$('big').innerHTML=thumb(id);
   sheet.innerHTML=`<h2>이 모습으로 놓을까요?</h2><div id="big"></div>${bad?`<p class="sub">${bad}</p>`:''}
-   <div class="two seg"><button class="b" data-h="0">선반에 놓기</button><button class="b" data-h="1">고리에 걸기</button></div>
+   <div class="two seg"><button class="b" data-h="0">칸에 놓기</button><button class="b" data-h="1">고리에 걸기</button></div>
    ${o.id?'':`<div class="newr"><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div>`}
    <div class="two"><label class="b">다시 찍기<input type="file" id="shot" accept="image/*"></label><button class="b on" data-ok>이대로 놓기</button></div><button class="lk" data-c>그만두기</button>`;
   const seg=()=>sheet.querySelectorAll('[data-h]').forEach(b=>b.classList.toggle('pick',+b.dataset.h===(p.hang?1:0)));seg();pre();if(!o.id)$('nn').value=o.n||'';
@@ -784,11 +807,11 @@ function resync(){const D=st.day;if(D.ph!=='out')return;const old=D.items,ids=ne
   D.items=[...keep,...p.filter(t=>!ids.has(t.id))];came=D.items.filter(t=>!ids.has(t.id)).map(t=>t.id);D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
 
 /* 그 물건을 잃어버린 날들. 최근 것부터 */
-const lostOf=n=>[...Object.entries(st.rec).filter(([,q])=>q.lost.some(i=>i.n===n)).map(([d,q])=>({d,w:q.where,ok:q.found,rec:1})),...st.finds.filter(h=>h.t===n).map(h=>({d:h.d,w:h.n,ok:1}))].sort((a,b)=>b.d.localeCompare(a.d)),
- seekL=()=>{const c=key(new Date(now()-14*864e5));return Object.entries(st.rec).filter(([d,q])=>d>=c&&q.lost.length&&!q.found).sort((a,b)=>b[0].localeCompare(a[0]))};
+const lostOf=n=>[...Object.entries(st.rec).filter(([,q])=>q.lost.some(i=>i.n===n)).map(([d,q])=>({d,w:q.where,ok:!missing(q).some(i=>i.n===n),rec:1})),...st.finds.filter(h=>h.t===n).map(h=>({d:h.d,w:h.n,ok:1}))].sort((a,b)=>b.d.localeCompare(a.d)),
+ seekL=()=>{const c=key(new Date(now()-14*864e5));return Object.entries(st.rec).filter(([d,q])=>d>=c&&missing(q).length).sort((a,b)=>b[0].localeCompare(a[0]))};
 function things(){
-  $('mt1').textContent=st.things.length?`내 물건 ${cnt(st.things.length)}`:'내 물건';
-  const W=$('things').clientWidth||342,cs=[...st.things.map(t=>{const l=lostOf(t.n),hot=seekL().some(([,q])=>q.lost.some(i=>i.n===t.n));return{id:t.id,k:t.k,n:t.n,hot,y:hot?'찾는 중':l.length?`${l.length}번 잃음`:WHEN[t.w]}}),{plus:1}],q=Math.ceil(cs.length/3),H=q*128+36;
+  $('demo2').hidden=!Object.values(st.rec).some(q=>q.demo);$('mt1').textContent=st.things.length?`내 물건 ${cnt(st.things.length)}`:'내 물건';
+  const W=$('things').clientWidth||342,cs=[...st.things.map(t=>{const l=lostOf(t.n),hot=seekL().some(([,q])=>missing(q).some(i=>i.n===t.n));return{id:t.id,k:t.k,n:t.n,hot,y:hot?'찾는 중':l.length?`${l.length}번 잃음`:WHEN[t.w]}}),{plus:1}],q=Math.ceil(cs.length/3),H=q*128+36;
   $('things').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="내 물건 진열장">${cabinet(cs,W,H,{cols:3,attr:'data-i',id:'addmine',plus:'data-add',say:'물건 더하기',max:200})}</svg>`;
   const c=st.cond;cityList();$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice;$('bt-w').checked=!!st.awake;bts()}
 /* 물건 하나 */
@@ -802,7 +825,7 @@ function item(id){
    <div class="lks"><button class="lk" data-c>닫기</button><button class="lk" data-del>이 물건 지우기</button></div>`;
   $('memo').oninput=e=>{t.memo=e.target.value;save()};$('ph').onchange=e=>photo(e.target.files[0],{id});
   sheet.onclick=e=>{if(e.target===sheet)return sheet.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if('find'in d){sheet.close();const k=seekL().find(([,q])=>q.lost.some(i=>i.n===t.n))?.[0];show('mapv');k&&!st.bt.some(x=>x.n===t.n)?huntDay(k):huntStart(t)}
+    if('find'in d){sheet.close();const k=seekL().find(([,q])=>missing(q).some(i=>i.n===t.n))?.[0];show('mapv');k&&!st.bt.some(x=>x.n===t.n)?huntDay(k,t.n):huntStart(t)}
     else if(d.w){t.w=d.w;resync();save();things();const y=sheet.scrollTop;item(id);sheet.scrollTop=y}
     else if('del'in d){if(b.dataset.del!=='1'){b.dataset.del='1';b.textContent='정말 지울까요?';return}st.things=st.things.filter(x=>x!==t);resync();save();things();sheet.close()}
     else if('c'in d)sheet.close()};
@@ -871,22 +894,22 @@ $('things').onclick=e=>{const b=e.target.closest('.it');if(!b)return;'add'in b.d
 $('openset').onclick=()=>$('setd').showModal();$('setd').onclick=e=>{if(e.target===$('setd')||e.target.closest('[data-c]'))$('setd').close()};
 $('g-on').onchange=e=>{st.trk.on=e.target.checked;save();track()};$('g-gap').onchange=e=>{st.trk.gap=+e.target.value;save();track()};
 $('v-on').onchange=e=>{st.voice=e.target.checked;save();say('음성 안내를 켰습니다.')};
-$('g-del').onclick=e=>{for(const k in st.rec)delete st.rec[k].trail;st.day.trail=[];st.places=[];for(const e of st.bt){e.log=[];e.gone=null}bts();save();live();e.target.textContent='지웠습니다'};
+$('g-del').onclick=e=>{if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='지나온 길과 저장한 장소를 정말 지울까요?';return}delete e.target.dataset.sure;for(const k in st.rec)delete st.rec[k].trail;st.day.trail=[];st.places=[];for(const e of st.bt){e.log=[];e.gone=null}bts();save();live();e.target.textContent='지웠습니다'};
 $('c-home').onchange=e=>{if(!e.target.value)return;st.cond.home=e.target.value;wxSet()};
 
 /* 기록 */
 function record(){
   const y=view.getFullYear(),m=view.getMonth(),n=new Date(y,m+1,0).getDate(),t=now(),pre=y+'-'+pad(m+1)+'-',R=Object.entries(st.rec),mon=R.filter(([k])=>k.startsWith(pre)),
-   lost=mon.reduce((a,[,q])=>a+(q.found?0:q.lost.length),0),fnd=mon.reduce((a,[,q])=>a+(q.found?q.lost.length:0),0)+st.finds.filter(h=>h.d.startsWith(pre)).length;
+   lost=mon.reduce((a,[,q])=>a+missing(q).length,0),fnd=mon.reduce((a,[,q])=>a+q.lost.length-missing(q).length,0)+st.finds.filter(h=>h.d.startsWith(pre)).length;
   $('lt').innerHTML=`${m+1}월,<br><span>${lost?`못 찾은 것 ${lost}개`:fnd?`모두 찾았어요`:'잃어버린 것 없음'}</span>`;$('nxt').disabled=y===t.getFullYear()&&m===t.getMonth();$('demo').hidden=!R.some(([,q])=>q.demo);
   /* 아직 못 찾은 물건: 여기서 바로 지도로 */
-  $('seek').innerHTML=seekL().slice(0,2).map(([k,q])=>`<div class="sk">${thumb(q.lost[0].k)}<div><b>${esc(q.lost.map(i=>i.n).join(', '))} 찾는 중</b><span class="sub">${md(k)}${q.where?', '+esc(q.where)+'에 둔 것 같음':''}</span></div><div class="two"><button class="b on" data-sf="${k}">지도로 찾기</button><button class="b" data-so="${k}">찾았어요</button></div></div>`).join('');
+  $('seek').innerHTML=seekL().flatMap(([k,q])=>missing(q).map(i=>[k,q,i])).slice(0,4).map(([k,q,i])=>`<div class="sk">${thumb(i.k)}<div><b>${esc(i.n)} 찾는 중</b><span class="sub">${md(k)}${q.where?', '+esc(q.where)+'에 둔 것 같음':''}</span></div><div class="two"><button class="b on" data-sf="${k}" data-n="${esc(i.n)}">지도로 찾기</button><button class="b" data-so="${k}" data-n="${esc(i.n)}">찾았어요</button></div></div>`).join('');
   if(!sel?.startsWith(pre))sel=mon.filter(([,q])=>q.lost.length).map(([k])=>k).sort().at(-1)||mon.map(([k])=>k).sort().at(-1)||null;
   let s=[...WD].map(d=>`<span>${d}</span>`).join('');
-  for(let d=1;d<=n;d++){const k=pre+pad(d),q=st.rec[k],h=st.finds.find(h=>h.d===k),bad=q?.lost.length&&!q.found,ok=!bad&&(q?.lost.length||h),pic=q?.lost[0]?.k||h?.k;s+=`<button data-d="${k}"${q||h?'':' disabled'}${bad?' class="lost"':ok?' class="fnd"':''} aria-pressed="${sel===k}" aria-label="${m+1}월 ${d}일${bad?', 두고 온 날':ok?', 찾은 날':q?', 모두 가져온 날':', 기록 없음'}"${d===1?` style="grid-column-start:${new Date(y,m,1).getDay()+1}"`:''}>${d}${bad||ok?thumb(pic):'<i></i>'}</button>`}
+  for(let d=1;d<=n;d++){const k=pre+pad(d),q=st.rec[k],h=st.finds.find(h=>h.d===k),bad=missing(q).length,ok=!bad&&(q?.lost.length||h),pic=(missing(q)[0]||q?.lost[0])?.k||h?.k;s+=`<button data-d="${k}"${q||h?'':' disabled'}${bad?' class="lost"':ok?' class="fnd"':''} aria-pressed="${sel===k}" aria-label="${m+1}월 ${d}일${bad?', 두고 온 날':ok?', 찾은 날':q?', 모두 가져온 날':', 기록 없음'}"${d===1?` style="grid-column-start:${new Date(y,m,1).getDay()+1}"`:''}>${d}${bad||ok?thumb(pic):'<i></i>'}</button>`}
   $('cal').innerHTML=s;
   const q=st.rec[sel],hs=st.finds.filter(h=>h.d===sel);let o='<p class="sub">아직 기록이 없습니다. 오늘 화면에서 물건을 챙기면 쌓입니다.</p>';
-  if(q||hs.length){const bad=q?.lost.length&&!q.found,no=q?new Set(q.lost.map(i=>i.n)):new Set();o=`<b>${md(sel)}${q?`, ${!q.lost.length?'모두 가져옴':`${esc([...no].join(', '))} ${q.found?'찾음':'못 찾음'}${q.where?` (${esc(q.where)})`:''}`}`:''}</b>${q?.items.length?`<ul>${q.items.map(i=>`<li${no.has(i.n)&&bad?' class="no"':''}>${thumb(i.k)}${esc(i.n)}</li>`).join('')}</ul>`:''}${hs.map(h=>`<p class="sub">${esc(h.t||ART[h.k]?.n||'물건')}, ${esc(h.n)}에서 찾음</p>`).join('')}${q?.lost.length?`<div class="two">${q.found||seekL().slice(0,2).some(([k])=>k===sel)?'':`<button class="b on" data-sf="${sel}">지도로 찾기</button>`}<button class="b" data-sc="${sel}">찾기 카드</button></div>`:''}`}
+  if(q||hs.length){const bad=missing(q).length,no=new Set((bad?missing(q):q?.lost||[]).map(i=>i.n));o=`<b>${md(sel)}${q?`, ${!q.lost.length?'모두 가져옴':`${esc([...no].join(', '))} ${bad?'못 찾음':'찾음'}${q.where?` (${esc(q.where)})`:''}`}`:''}</b>${q?.items.length?`<ul>${q.items.map(i=>`<li${no.has(i.n)&&bad?' class="no"':''}>${thumb(i.k)}${esc(i.n)}</li>`).join('')}</ul>`:''}${hs.map(h=>`<p class="sub">${esc(h.t||ART[h.k]?.n||'물건')}, ${esc(h.n)}에서 찾음</p>`).join('')}${q?.lost.length?`<div class="two">${q.found||seekL().some(([k])=>k===sel)?'':`<button class="b on" data-sf="${sel}">지도로 찾기</button>`}<button class="b" data-sc="${sel}">찾기 카드</button></div>`:''}`}
   $('dayinfo').innerHTML=o;
   const wd=Array(7).fill(0),pl={},c={};let tot=0;const hit=(k,w,l)=>{tot++;wd[dow(k)]++;if(w)pl[w]=(pl[w]||0)+1;for(const i of l){const o=c[i.n]??={k:i.k,n:i.n,c:0,w:{}};o.c++;if(w)o.w[w]=(o.w[w]||0)+1}};
   for(const[k,q]of R)if(q.lost.length)hit(k,q.where,q.lost);for(const h of st.finds)hit(h.d,h.n,[{n:h.t||ART[h.k]?.n||'물건',k:h.k}]);
@@ -894,14 +917,14 @@ function record(){
   const tw=Object.entries(top[0]?.w||{}).sort((a,b)=>b[1]-a[1]).find(([,n],i,l)=>n>1&&n>(l[1]?.[1]||0));
   $('often').innerHTML='<h2>내 버릇</h2>'+(tot<3?'<p class="sub">세 번 넘게 쌓이면 무엇을, 어디서, 언제 두고 오는지 나옵니다.</p>':`<p class="big1"><b>${esc(ro(top[0].n,'을','를'))}</b> 가장 자주 두고 와요.${tw?` 주로 <b>${esc(tw[0])}</b>에서요.`:''}${mw>1&&days.length<3?` 요일은 <b>${days.join(', ')}요일</b>이 많아요.`:''}</p><div>${top.map((i,x)=>`<figure>${thumb(i.k,[118,86,72][x],[108,80,66][x])}<b>${esc(i.n)}</b> ${i.c}번</figure>`).join('')}</div>`);
   $('habits').innerHTML=tot<3||!ps.length?'':`<h2>두고 온 곳</h2><div style="display:block;margin-top:8px">${ps.map(([p,c])=>`<button class="plc" data-pl="${esc(p)}">${esc(p)}<em>${c}번</em><span style="width:${c/ps[0][1]*100}%"></span></button>`).join('')}</div><p class="sub">누르면 지도에서 보입니다.</p>`}
-$('log').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.sf){show('mapv');huntDay(d.sf)}else if(d.so){st.rec[d.so].found=true;save();record()}else if(d.sc)card(d.sc);
+$('log').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.sf){show('mapv');huntDay(d.sf,d.n)}else if(d.so){foundIt(d.so,d.n);save();record()}else if(d.sc)card(d.sc);
   else if(d.pl){const q=spots().all.find(q=>q.n===d.pl);hunt=null;navStop();ungot();pick=q?d.pl:null;show('mapv');if(q&&mv)setTimeout(()=>goTo(q.la,q.ln),60)}});
 $('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;record()}};
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);record()};$('nxt').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);record()};
-$('wipe').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();record()};
+$('wipe').onclick=$('wipe2').onclick=()=>{for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];sel=null;save();tab==='mine'?things():record()};
 
-function show(t){if(t!=='mapv')navStop();tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
-  if(t==='today')self.Scene?.wake();if(t==='mapv')mapShow();if(t==='mine'){things();facts().then(()=>ai&&things())}if(t==='log'){sel=null;view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
+function show(t){if(t!=='mapv')navStop();hush();tab=t;for(const x of['today','mapv','mine','log'])$(x).hidden=x!==t;for(const b of document.querySelectorAll('.tab button'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  if(t==='today'){self.Scene?.wake();paint()}if(t==='mapv')mapShow();if(t==='mine'){things();facts().then(()=>ai&&things())}if(t==='log'){sel=null;view=new Date(now().getFullYear(),now().getMonth(),1);record()}$('main').scrollTop=0}
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
