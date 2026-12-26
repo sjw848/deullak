@@ -71,8 +71,13 @@ ok('가는 곳을 바꾸면 확인할 물건이 바뀐다. 열 편이 안 되면
 ok('찾기 지도는 AI 답변에 많이 나온 곳을 먼저 보여 준다', () => {
   const mk = (k, t) => H.make({ item: { n: '물건', k }, ...H.example(), tb: t }); assert.equal(H.best(mk('earbuds', tb)).n, '지하철'); assert.notEqual(H.best(mk('umbrella', tb)).n, '지하철'); assert.notEqual(H.best(mk('earbuds', {})).n, '지하철');
 });
-{ const G = await import('../js/genrank.js'), good = { from: '2026-11-01', to: '2026-12-20', all: { answers: 9 }, questions: { a: Q('무선 이어폰', 9, {}) } }, no = async () => { throw Error('끊김'); };
+{ const G = await import('../js/genrank.js'), good = { from: '2026-11-01', to: '2026-12-20', categories: {}, groups: {}, all: { answers: 9 }, questions: { a: Q('무선 이어폰', 9, {}) } }, no = async () => { throw Error('끊김'); };
   AbortSignal.timeout ??= () => undefined; const at = async (f, state) => { G.net.state = 'wait'; globalThis.fetch = f; await G.load().catch(() => {}); assert.equal(G.net.state, state); };
+  /* 화면이 읽는 칸이 빠진 자료는 새로 받았든 받아 둔 것이든 쓰지 않는다. 쓰면 그리다가 멈춘다 */
+  const odd = [{ all: { answers: 5 } }, { ...good, groups: undefined }, { ...good, from: undefined }, { ...good, categories: undefined }, { ...good, groups: { hat: {} } }];
+  for (const d of odd) { mem['deullak-genrank'] = JSON.stringify(d); await at(no, 'bad'); assert.equal(G.data, null); await at(async () => ({ ok: true, json: async () => d }), 'bad'); assert.equal(G.data, null); }
+  delete mem['deullak-genrank'];
+  ok('모양이 다른 AI 자료는 받아 둔 것이어도 쓰지 않는다', () => {});
   await at(no, 'bad'); assert.match(G.note(), /받지 못했어요.*다시 받기/); await at(async () => ({ ok: true, json: async () => ({}) }), 'bad');
   await at(async () => ({ ok: true, json: async () => good }), 'ok'); assert.equal(G.note(), ''); await at(no, 'old'); assert.match(G.note(), /지난번 자료\(11\.1~12\.20 주\)/);
   ok('자료를 못 받거나 비어 있으면 알리고, 받아 둔 자료가 있으면 그것으로 보여 준다', () => {});
@@ -114,4 +119,24 @@ ok('끊겨도 열리게 담는 목록에 앱의 모든 코드가 있고, 없는 
   for (const f of SHELL) assert.ok(existsSync(at(f === './' ? 'index.html' : f)), '없는 파일 ' + f);
   for (const f of [...readdirSync(at('js')).filter(f => f.endsWith('.js')).map(f => 'js/' + f), ...readdirSync(at('js/vendor')).map(f => 'js/vendor/' + f), 'css/app.css']) assert.ok(SHELL.includes(f), '목록에 없음 ' + f);
 });
+/* ---------- 앱이 열리는 것 */
+const html = readFileSync(at('index.html'), 'utf8');
+ok('바깥 서버의 모양새 파일은 화면을 붙잡지 않는다. 글꼴 서버가 멈춰도 화면이 뜨고 눌린다', () => {
+  const out = html.match(/<link[^>]+rel="stylesheet"[^>]*href="https?:[^>]*>/g) || [];
+  assert.ok(out.length); for (const l of out) assert.match(l, /media="print" onload="this\.media='all'"/, l);
+});
+ok('첫 화면에 필요한 코드는 한꺼번에 받는다. 하나씩 따라가며 받으면 느린 통신에서 눌러도 반응이 없는 시간이 길다', () => {
+  const seen = new Set(), walk = f => { if (seen.has(f)) return; seen.add(f); for (const m of readFileSync(at(f), 'utf8').matchAll(/^(?:import|export)\s[^\n]*?from\s+'(\.[^']+)'/gm)) walk(new URL(m[1], 'file:///' + f).pathname.slice(1)); };
+  walk('js/main.js'); const pre = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]);
+  assert.deepEqual([...pre].sort(), [...seen].sort());
+});
+/* sw.js 를 가짜 캐시와 가짜 통신으로 돌린다 */
+{ const src = readFileSync(at('sw.js'), 'utf8'), put = [];
+  const get = (reply, mode) => { const on = {}; let got;
+    new Function('self', 'caches', 'fetch', 'location', 'Request', src)({ addEventListener: (k, f) => on[k] = f }, { open: async () => ({ match: async () => undefined, put: async r => put.push(r.url) }) }, async () => reply, { origin: 'https://a.b' }, class {});
+    on.fetch({ request: { url: 'https://a.b/place/subway', method: 'GET', mode }, respondWith: p => got = p, waitUntil: () => {} }); return got; };
+  const moved = { ok: true, redirected: true, url: 'https://a.b/place/subway/', clone() { return this; } };
+  const page = await get(moved, 'navigate'); assert.equal(page.status, 302); assert.equal(page.headers.get('location'), moved.url); assert.deepEqual(put, []);
+  assert.equal(await get(moved, 'no-cors'), moved); assert.equal(put.length, 1);
+  ok('서버가 옮겨 준 화면은 새 주소로 다시 가게 한다. 그대로 주면 브라우저가 열지 못한다', () => {}); }
 console.log(`${n}개 모두 통과`);
