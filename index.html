@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>들락날락 시험판</title>
+<title>들락날락 | 두고 온 물건을 지도로 찾기</title>
 <meta name="claude:search" content="나갈 때 챙긴 물건을 돌아올 때 그대로 가져왔는지 확인하는 생활 앱 시험판. 현관 선반에 걸린 우산, 립밤, 보조배터리를 눌러 챙기면 빈자리가 남고, 돌아와서 다시 채운다. 내 물건을 찍으면 배경을 지우고 진짜 모습으로 선반에 놓는다. 외출 중 지나온 길을 시간 간격으로 기록하고, 두고 온 물건의 찾기 카드를 만든다. 달력에 매일의 결과가 쌓인다. 따뜻한 흰 바탕에 짙은 청록과 산호색을 쓴 소지품 체크, 분실 방지 앱.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
@@ -32,13 +32,20 @@ main{overflow-y:auto;overscroll-behavior:contain}
 #today{height:100%;min-height:500px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,2.6vh,24px) 24px 14px}
 .head{text-align:center}
 .head p{font-size:16px}#line{color:var(--mute)}
-#sky{display:flex;gap:6px;margin-top:10px}
-#sky button{flex:1 1 auto;height:44px;padding:0 6px;border-radius:12px;border:2px dashed #87a09a;color:var(--mute);font-weight:600;font-size:16px;white-space:nowrap}
-#sky [aria-pressed=true]{background:#dfe7e1;border:2px solid var(--ink);color:var(--ink);font-weight:800}
+#sky{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr);margin-top:8px;border-bottom:1.5px solid var(--line)}
+#sky button{position:relative;height:54px;display:grid;align-content:center;justify-items:center;line-height:1.25;font-size:16px;font-weight:600;color:var(--mute);white-space:nowrap;border-radius:10px 10px 0 0}
+#sky small{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+#sky .on{color:var(--ink);font-weight:800}#sky .on small{font-weight:700;color:var(--hot)}
+#sky .on::after{content:"";position:absolute;left:10%;right:10%;bottom:-3px;height:5px;border-radius:3px;background:var(--ink)}
+@media (max-width:350px){#sky button{font-size:14.5px}#sky small{font-size:12px}#sky [data-c=late]{margin-left:4px}}
+#sky [aria-expanded=true]{background:#e4e9e1}
+#sky [data-c=late]{margin-left:7px}#sky [data-c=late]::before{content:"";position:absolute;left:-4px;top:12px;bottom:10px;border-left:1.5px solid var(--line)}#sky [data-c=late] small{color:var(--ink)}
+#sky svg{width:11px;height:13px;margin-right:4px;vertical-align:-1px}
+#wxl{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding-top:6px;text-align:left;font-size:14px;line-height:1.3;color:var(--mute)}#wxl a{white-space:nowrap;color:inherit;text-underline-offset:3px}#wxl button{flex:none;min-height:36px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:14px}
 #tip{display:grid;grid-template-columns:40px minmax(0,1fr) auto 36px;align-items:center;column-gap:10px;padding:5px 4px 8px 12px;border-radius:12px;background:#e4e9e1}
 #tip svg{width:40px;height:36px}#tip b{font-size:17px;line-height:1.3}#tip .up{height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700}#tip .no{height:44px;font-size:22px;color:var(--mute)}
 #tip p{grid-column:1/-1;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--mute);padding-right:6px}#tip a,.ev a{color:inherit;text-underline-offset:3px}
-@media (max-height:760px){.out #date{display:none}}@media (max-height:600px){#line{display:none}#sky{margin-top:6px}}
+@media (max-height:760px){.out #date{display:none}}@media (max-height:600px){#line{display:none}#sky{margin-top:4px}}
 #shelf{margin-top:8px}.foot{padding-top:6px}
 .it.in{animation:drop .42s cubic-bezier(.3,1.3,.5,1)}@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
 h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
@@ -64,7 +71,7 @@ h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius
 </style>
 <section id="today">
   <div class="head"><p id="date"></p><h1><span id="title"></span></h1><p id="line">나갈 때 누르고, 없어지면 지도로 찾기</p>
-    <div id="sky" role="group" aria-label="오늘 날씨와 귀가"><button data-c="rain">비</button><button data-c="cold">추위</button><button data-c="dry">건조</button><button data-c="sun">햇볕</button><button data-c="late">늦은 귀가</button></div></div>
+    <div id="sky" role="group" aria-label="오늘 날씨와 귀가"></div><div id="wxl" role="status"></div></div>
   <svg id="shelf" viewBox="40 378 592 714" role="group" aria-label="현관 선반"></svg>
   <div class="foot"><div id="tip" hidden></div><button id="live" hidden></button><p id="hint" role="status"></p><div id="btns"></div></div>
 </section>
@@ -208,14 +215,14 @@ a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
 </div>
 <dialog id="sheet"></dialog>
 <dialog id="setd" aria-label="설정"><div class="top"><h2>설정</h2><button class="gear" data-c>닫기</button></div>
-  <div class="cond"><h2>오늘 시각</h2>
-    <label>비 오는 때<select id="c-rain"><option value="">안 옴</option><option value="8">아침 8시</option><option value="14">낮 2시</option><option value="18">저녁 6시</option><option value="21">밤 9시</option></select></label>
+  <div class="cond"><h2>날씨와 귀가</h2>
+    <label>날씨 지역<select id="c-city"></select></label>
     <label>돌아오는 시각<input type="time" id="c-home"></label></div>
   <div class="cond"><h2>지나온 길 기록</h2>
     <label>위치 기록하기<input type="checkbox" id="g-on"></label>
     <label>기록 간격<select id="g-gap"><option value="1">1분마다</option><option value="5">5분마다</option><option value="10">10분마다</option><option value="30">30분마다</option></select></label>
     <label>기록하는 동안 화면 켜 두기<input type="checkbox" id="bt-w"></label>
-    <p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 떠 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다. 지도를 열면 보이는 구역의 지도 그림을 OpenStreetMap에서, 길을 찾으면 그 둘레의 길 자료를 OpenFreeMap에서 받아 옵니다.</p>
+    <p class="sub">나간 뒤부터 돌아올 때까지만, 앱이 화면에 떠 있을 때 기록합니다. 이 기기에만 남고 30일 뒤 지워집니다. 날씨는 고른 지역의 것을 Open-Meteo에서 받습니다. 지도를 열면 보이는 구역의 지도 그림을 OpenStreetMap에서, 길을 찾으면 그 둘레의 길 자료를 OpenFreeMap에서 받아 옵니다.</p>
     <button class="lk" id="g-del">위치 기록 모두 지우기</button></div>
   <div class="cond"><h2>음성 안내</h2>
     <label>소리로 알려 주기<input type="checkbox" id="v-on"></label>
@@ -303,10 +310,10 @@ const save=()=>{try{localStorage.setItem('deullak',JSON.stringify(st))}catch{}};
 function fresh(){
   const rec={},t=now(),lost={7:'battery',31:'umbrella',38:'gloves',44:'umbrella',49:'battery',57:'umbrella'};
   for(let i=1;i<=60;i++){if(i%17===0)continue;const d=new Date(t);d.setDate(d.getDate()-i);const ks=i%3?['lipbalm','battery']:['umbrella','lipbalm','battery'];if(lost[i]&&!ks.includes(lost[i]))ks.push(lost[i]);const it=k=>({n:ART[k].n,k});rec[key(d)]={items:ks.map(it),lost:lost[i]?[it(lost[i])]:[],where:lost[i]?['카페','카페','지하철'][i%3]:'',demo:1}}
-  return{things:[{id:1,n:'우산',k:'umbrella',w:'rain'},{id:2,n:'립밤',k:'lipbalm',w:'dry'},{id:3,n:'보조배터리',k:'battery',w:'late'},{id:4,n:'장갑',k:'gloves',w:'cold'}],next:5,cond:{rain:'18',dry:true,cold:false,home:'22:00'},rec,day:null}}
+  return{things:[{id:1,n:'우산',k:'umbrella',w:'rain'},{id:2,n:'립밤',k:'lipbalm',w:'dry'},{id:3,n:'보조배터리',k:'battery',w:'late'},{id:4,n:'장갑',k:'gloves',w:'cold'}],next:5,cond:{rain:'',dry:false,cold:false,home:'22:00'},rec,day:null}}
 const hr=h=>{h=+h;const a=h<5||h>=21?'밤':h<12?'아침':h<18?'낮':'저녁';return a+' '+((h%12)||12)+'시'};
-const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,sun:st.cond.sun,late:+st.cond.home.slice(0,2)>=21||+st.cond.home.slice(0,2)<5})[t.w];
-const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+' 비',dry:'건조함',cold:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
+const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,sun:st.cond.sun,late:1})[t.w];
+const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':hr(st.cond.rain)+(st.cond.snow?' 눈':' 비'),dry:st.wx?.H&&st.cond.dry?`습도 ${st.wx.H}%`:'건조함',cold:st.cond.ap!=null&&st.cond.cold?`체감 ${st.cond.ap}°`:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
 const pickToday=()=>st.things.filter(need).slice(0,7).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
 function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],where:'',tout:0,tback:0,seen:{},trail:[]};save()}
 /* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
@@ -346,7 +353,7 @@ function paint(){
   if(back){if(D.off.length||n===1){t=n===1&&!D.off.length?'가져왔나요?':miss;h='';b=btn('b-lost','두고 왔어요')+btn('b-all','찾았어요',1)}else{t='다 가져왔나요?';h='가져온 물건을 누르면 선반에 돌아옵니다.';b=btn('b-all','다 있어요',1)}}
   if(D.ph==='done'){t=r?(r===1?'하나를':cnt(r)+'를')+' 두고 왔어요':cnt(n)+' 그대로예요';h=r?(D.where?D.where+'에 둔 것으로 적었습니다.':'찾기 카드에 시간과 지나온 곳을 모아 두었습니다.'):'오늘 기록에 남겼습니다.';b=btn('b-re','다시 하기')+(r?btn('b-card','찾기 카드',1):'')}
   $('title').textContent=t;$('btns').innerHTML=b;
-  $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);for(const b of $('sky').children)b.setAttribute('aria-pressed',!!need({w:b.dataset.c}));tip();if(offer)$('hint').textContent='';live()}
+  $('hint').textContent=h;const o=D.ph==='out';$('line').hidden=$('sky').hidden=!o;$('today').classList.toggle('out',o);$('wxl').hidden=!o;if(o)skyDraw();tip();if(offer)$('hint').textContent='';live()}
 function finish(){const D=st.day;D.ph='done';const sh=t=>({n:t.n,k:t.k});st.rec[D.date]={items:D.items.map(sh),lost:D.items.filter(t=>!D.off.includes(t.id)).map(t=>({...sh(t),id:t.id,seen:D.seen?.[t.id]||D.tout})),where:D.where,tout:D.tout,tback:D.tback,trail:D.trail||[],sim:D.sim};save();paint();if(D.off.length===D.items.length)say('모두 가져왔습니다.')}
 $('btns').onclick=e=>{const D=st.day,id=e.target.id;
   if(id==='b-go'){D.off=D.items.map(t=>t.id);paint();D.ph='away';D.tout=Date.now();D.seen={};D.trail=[];save();setTimeout(build,360);track();say(cnt(D.items.length)+' 챙겼습니다. 다녀오세요.')}
@@ -768,7 +775,7 @@ function things(){
   $('mt1').textContent=st.things.length?`내 물건 ${cnt(st.things.length)}`:'내 물건';
   const cell=t=>{const l=lostOf(t.n),seek=seekL().some(([,q])=>q.lost.some(i=>i.n===t.n));return`<button data-i="${t.id}">${thumb(t.k).replace('<svg ','<svg class="th" preserveAspectRatio="xMidYMax meet" ')}<span class="nm">${esc(t.n)}</span><span class="st${seek?' hot':''}">${seek?'찾는 중':l.length?`${l.length}번 잃어버림`:WHEN[t.w]}</span></button>`},
    all=[...st.things.map(cell),'<button data-add aria-label="물건 더하기"><span class="pl2" aria-hidden="true">+</span><span class="nm">더하기</span></button>'];let h='';for(let i=0;i<all.length;i+=3)h+=`<div class="row3">${all.slice(i,i+3).join('')}</div>`;$('things').innerHTML=h;
-  const c=st.cond;$('c-rain').value=c.rain;$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice;$('bt-w').checked=!!st.awake;bts()}
+  const c=st.cond;cityList();$('c-home').value=c.home;$('g-on').checked=st.trk.on;$('g-gap').value=st.trk.gap;$('v-on').checked=!!st.voice;$('bt-w').checked=!!st.awake;bts()}
 /* 물건 하나 */
 function item(id){
   const t=st.things.find(x=>x.id===id);if(!t)return;const l=lostOf(t.n),e=told(t.k,t.w);
@@ -796,14 +803,43 @@ const topic=w=>w==='always'?'carry':w,dot=d=>+d.slice(5,7)+'.'+ +d.slice(8),span
 let last='',offer=null;
 function pickTip(){const D=st.day;if(!ai||D.ph!=='out'||D.items.length>6)return null;const have=new Set([...st.things,...D.items].map(t=>t.k)),l=[];
   for(const t of st.things)have.add(guess(t.n));
-  for(const w in FIT)if(need({w})&&!D.asked?.includes(w))for(const k of FIT[w]){const g=ai.groups[PAIR[k]],c=g?.topics[w]||0;if(c>=10&&!have.has(k)&&!st.skip.includes(w+k))l.push({w,k,r:c/g.answers+(w===last?1:0)})}
+  for(const w in FIT)if(need({w})&&!D.asked?.includes(w))for(const k of FIT[w]){const g=ai.groups[PAIR[k]],c=g?.topics[w]||0;if(c>=10&&!have.has(k)&&!st.skip.includes(w+k))l.push({w,k,r:c/g.answers+(w===last?2:0)+(w==='late'?0:1)})}
   return l.sort((a,b)=>b.r-a.r)[0]||null}
 function tip(){const o=offer=pickTip();$('tip').hidden=!o;if(!o)return;const n=NAME[o.k]||ART[o.k].n;
   $('tip').innerHTML=`${thumb(o.k)}<b>${n}도 챙길까요?</b><button class="up">올리기</button><button class="no" aria-label="${n} 안 챙김">×</button><p>${told(o.k,o.w)}</p>`}
 $('tip').onclick=e=>{const o=offer,b=e.target.closest('button');if(!b||!o)return;(st.day.asked??=[]).push(o.w);if(b.className==='no')st.skip.push(o.w+o.k);else st.things.push({id:st.next++,n:NAME[o.k]||ART[o.k].n,k:o.k,w:o.w});save();resync();save()};
-$('sky').onclick=e=>{const w=e.target.closest('button')?.dataset.c,c=st.cond;if(!w)return;const on=!need({w});last=on?w:'';
-  if(w==='rain'){if(!on)c.rp=c.rain;c.rain=on?c.rp||'18':''}else if(w==='late'){if(!on)c.hp=c.home;c.home=on?c.hp||'22:00':'18:00'}else c[w]=on;
-  resync();save()};
+/* 실시간 날씨(Open-Meteo). 지금부터 돌아올 때까지의 예보로 탭을 켜고 끈다. 비나 눈: 확률 50% 이상이거나 시간당 0.2mm 이상, 추위: 체감 5도 이하, 건조: 습도 40% 이하, 햇볕: 자외선 지수 3 이상 */
+const CITY={서울:[37.57,126.98],인천:[37.46,126.71],수원:[37.26,127.03],춘천:[37.88,127.73],강릉:[37.75,128.88],청주:[36.64,127.49],세종:[36.48,127.29],대전:[36.35,127.38],전주:[35.82,127.15],광주:[35.16,126.85],목포:[34.81,126.39],대구:[35.87,128.6],포항:[36.02,129.34],울산:[35.54,129.31],부산:[35.18,129.08],창원:[35.23,128.68],제주:[33.5,126.53]},DRY=40,COLD=5,SUN=3,
+ EXW=()=>{const h=new Date().getHours();return{ex:1,t:Date.now(),T:3,H:32,h:Array.from({length:18},(_,i)=>{const c=(h+i)%24;return[c,c>=18&&c<23?60:10,0,0,-1,1]})}};
+let foc='',wxE='',wxB=false;
+/* 돌아올 때까지 남은 시간 칸 */
+const wxSpan=()=>{const w=st.wx;if(!w)return[];const n=(+st.cond.home.slice(0,2)-w.h[0][0]+24)%24;return w.h.slice(0,(n>0&&n<=17?n:5)+1)};
+function wxSet(){const w=st.wx,c=st.cond,m=st.man?.d===st.day.date?st.man:{};if(w){const l=wxSpan(),wet=l.find(x=>x[1]>=50||x[2]>=.2),ap=Math.min(...l.map(x=>x[4]));w.p=Math.max(...l.map(x=>x[1]));w.u=Math.max(...l.map(x=>x[5]));c.ap=Math.round(ap);c.snow=!!wet&&wet[3]>0;w.on={rain:!!wet,cold:ap<=COLD,dry:w.H<=DRY,sun:w.u>=SUN};c.rain=wet?String(wet[0]):'';for(const k of['cold','dry','sun'])c[k]=w.on[k]}else Object.assign(c,{rain:'',snow:false,cold:false,dry:false,sun:false})
+  for(const k of['rain','cold','dry','sun'])if(m[k]!=null)c[k]=k==='rain'?(m.rain?c.rain||'18':''):m[k];resync();save();if(st.day.ph==='out')paint()}
+async function wxGet(force){const c=st.city;if(wxB||!force&&st.wx&&!st.wx.ex&&st.wx.c===c.n&&Date.now()-st.wx.t<18e5)return;wxB=true;wxE='';
+  try{if(self.claude)throw 0;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.ln}&current=temperature_2m,relative_humidity_2m&hourly=precipitation_probability,precipitation,snowfall,apparent_temperature,uv_index&forecast_days=2&timezone=auto`,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw r.status;const j=await r.json(),q=j.hourly,i=Math.max(0,q.time.indexOf(j.current.time.slice(0,13)+':00'));if(c!==st.city){wxB=false;return wxGet(true)}
+    st.wx={t:Date.now(),c:c.n,T:Math.round(j.current.temperature_2m),H:Math.round(j.current.relative_humidity_2m),h:q.time.slice(i,i+18).map((t,k)=>[+t.slice(11,13),q.precipitation_probability[i+k]??0,q.precipitation[i+k]??0,q.snowfall[i+k]??0,Math.round(q.apparent_temperature[i+k]*10)/10,Math.round((q.uv_index[i+k]??0)*10)/10])}}
+  catch(e){if(self.claude)st.wx=EXW();else{wxE='날씨를 받지 못했습니다.';if(!st.wx||st.wx.ex||st.wx.c!==c.n||Date.now()-st.wx.t>6*36e5)st.wx=null}}
+  wxB=false;wxSet()}
+const deg=x=>x<0?`영하 ${-x}도`:`${x}도`,PIN='<svg viewBox="0 0 11 13" aria-hidden="true"><path d="M3 1H8L7.300 5L9.500 7.500H1.500L3.700 5ZM5.500 7.500V12" fill="#f0633e" stroke="#0f4c4a" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+function skyDraw(){const w=st.wx,c=st.cond,v=w?{rain:w.p+'%',cold:w.T+'°',dry:w.H+'%',sun:'지수 '+Math.round(w.u)}:{},nm={rain:c.snow?'눈':'비',cold:'추위',dry:'건조',sun:'햇볕'},H=hr(c.home.slice(0,2)),man=st.man?.d===st.day.date?st.man:{};
+  $('sky').innerHTML=Object.entries(nm).map(([k,n])=>`<button data-c="${k}" class="${need({w:k})?'on':''}" aria-expanded="${foc===k}"><span>${n}</span><small>${v[k]??'·'}</small></button>`).join('')+`<button data-c="late" class="on" aria-expanded="${foc==='late'}"><span>${PIN}늦은 귀가</span><small>${H}</small></button>`;
+  const on=['rain','cold','dry','sun'].filter(k=>need({w:k})),bt=(a,x)=>`<button data-a="${a}">${x}</button>`,say={rain:`${c.rain?hr(c.rain)+(c.snow?'에 눈':'에 비'):''}`,cold:'추움',dry:'건조함',sun:'햇볕 셈'};let x,b='';
+  if(foc==='late'){x=`늘 켜 둡니다. ${H}에 돌아옵니다.`;b=bt('set','시각 바꾸기')}
+  else if(foc&&w){const o=need({w:foc});x=foc==='rain'?`${H}까지 비나 눈 올 확률 ${w.p}%.`:foc==='cold'?`${H}까지 가장 추울 때 체감 ${deg(c.ap)}.`:foc==='dry'?`지금 습도 ${w.H}%. ${DRY}%부터 켜집니다.`:`자외선 지수 최고 ${w.u}. ${SUN}부터 켜집니다.`;b=man[foc]!=null?bt('auto','날씨대로'):bt('flip',o?'오늘은 빼기':'오늘은 넣기')}
+  else if(foc){x=`${wxE||'날씨를 받는 중입니다.'} 직접 켤 수 있습니다.`;b=bt('flip',need({w:foc})?'끄기':'켜기')}
+  else if(w){x=`${w.ex?'예시 날씨':esc(st.city.n)} ${deg(w.T)}. ${on.length?on.map(k=>man[k]?nm[k]+' 직접 넣음':say[k]).join(', '):'따로 챙길 날씨는 아님'}. ${w.ex?'':'<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>'}`;b=w.ex||st.city.n==='내 위치'?'':bt('me','내 위치로')}
+  else{x=wxE||'날씨를 받는 중입니다.';b=wxE?bt('again','다시 받기'):''}
+  $('wxl').innerHTML=`<span>${x}</span>${b}`}
+$('sky').onclick=e=>{const w=e.target.closest('button')?.dataset.c;if(!w)return;foc=foc===w?'':w;last=foc;paint()};
+$('wxl').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;const d=st.day.date;
+  if(a==='set'){things();$('setd').showModal()}else if(a==='again')wxGet(true);else if(a==='me')wxMe();
+  else{if(st.man?.d!==d)st.man={d};a==='auto'?delete st.man[foc]:st.man[foc]=!need({w:foc});wxSet()}};
+/* 날씨용 위치는 10km쯤으로 뭉뚱그려 보낸다 */
+function wxMe(q){if(!navigator.geolocation)return;if(!q)$('wxl').firstChild.textContent='내 위치를 찾는 중입니다.';navigator.geolocation.getCurrentPosition(p=>{st.city={n:'내 위치',la:+p.coords.latitude.toFixed(1),ln:+p.coords.longitude.toFixed(1)};save();cityList();wxGet(true)},()=>{if(!q)$('wxl').firstChild.textContent='위치를 쓸 수 없어 지금 지역의 날씨로 보여 줍니다. 설정에서 지역을 고를 수 있습니다.'},{maximumAge:36e5,timeout:12000})}
+const cityList=()=>{$('c-city').innerHTML=['내 위치',...Object.keys(CITY)].map(n=>`<option${n===st.city.n?' selected':''}>${n}</option>`).join('')};
+$('c-city').onchange=e=>{const n=e.target.value;if(n==='내 위치')return wxMe();st.city={n,la:CITY[n][0],ln:CITY[n][1],pick:1};save();wxGet(true)};
+setInterval(()=>{if(!document.hidden&&st)wxGet()},3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxGet()});
 async function load(){if(!ai){const r=await fetch('data/genrank.json',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;ai=await r.json()}return ai}
 let ai=null;const wk=d=>`${+d.slice(5,7)}월 ${+d.slice(8)}일`;
 async function facts(){
@@ -817,7 +853,7 @@ $('openset').onclick=()=>$('setd').showModal();$('setd').onclick=e=>{if(e.target
 $('g-on').onchange=e=>{st.trk.on=e.target.checked;save();track()};$('g-gap').onchange=e=>{st.trk.gap=+e.target.value;save();track()};
 $('v-on').onchange=e=>{st.voice=e.target.checked;save();say('음성 안내를 켰습니다.')};
 $('g-del').onclick=e=>{for(const k in st.rec)delete st.rec[k].trail;st.day.trail=[];st.places=[];for(const e of st.bt){e.log=[];e.gone=null}bts();save();live();e.target.textContent='지웠습니다'};
-for(const i of['rain','home'])$('c-'+i).onchange=e=>{const v=e.target.type==='checkbox'?e.target.checked:e.target.value;if(i==='home'&&!v)return;st.cond[i]=v;resync();save()};
+$('c-home').onchange=e=>{if(!e.target.value)return;st.cond.home=e.target.value;wxSet()};
 
 /* 기록 */
 function record(){
@@ -850,7 +886,7 @@ function show(t){if(t!=='mapv')navStop();tab=t;for(const x of['today','mapv','mi
 document.querySelector('.tab').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(check())build();if(tick)point()});
 
-function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.skip??=[];st.finds??=[];st.bt??=[];st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail;for(const e of st.bt)e.log=e.log.filter(p=>p[0]>Date.now()-30*864e5)}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track();load().then(()=>st.day.ph==='out'&&paint(),()=>{})}
+function start(d){st=d?.st;if(!st)try{st=JSON.parse(localStorage.getItem('deullak'))}catch{}if(!st?.things)st=fresh();st.pics??={};st.skip??=[];st.city??={n:'서울',la:37.57,ln:126.98};st.finds??=[];st.bt??=[];st.trk??={on:false,gap:10};st.places??=[];if(st.v!==2){const f=fresh().rec;for(const k in st.rec)if(st.rec[k].demo)delete st.rec[k];if(Object.keys(st.rec).length<2)st.rec={...f,...st.rec};st.v=2}{const c=key(new Date(Date.now()-30*864e5));for(const k in st.rec)if(k<c)delete st.rec[k].trail;for(const e of st.bt)e.log=e.log.filter(p=>p[0]>Date.now()-30*864e5)}check();st.day.seen??={};st.day.trail??=[];st.day.tout||=Date.now();build();show(readLink()?'mapv':d?.tab||'today');track();load().then(()=>st.day.ph==='out'&&paint(),()=>{});wxSet();wxGet();if(!st.city.pick&&st.city.n!=='내 위치')navigator.permissions?.query({name:'geolocation'}).then(p=>p.state==='granted'&&wxMe(1)).catch(()=>{})}
 addEventListener('hashchange',()=>{if(st&&readLink()){adding=pick=null;show('mapv')}});
 self.claude?.hot?.snapshot(()=>({st,tab}));
 self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.data??{});

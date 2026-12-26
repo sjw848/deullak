@@ -109,8 +109,10 @@ function turns(p, along, names, fork, kind) {
   for (let i = 1; i < p.length - 1; i++) {
     const st = kind[i] === 2 && kind[i - 1] !== 2; if (!fork(i) && !st) continue;
     const a = pos(Math.max(0, along[i] - 12)), b = pos(Math.min(end, along[i] + 12)), u = Math.atan2(p[i][1] - a[1], p[i][0] - a[0]), v = Math.atan2(b[1] - p[i][1], b[0] - p[i][0]); let d = (v - u) / RAD; d = (d + 540) % 360 - 180;
-    if (Math.abs(d) < 40 && !st) continue; const l = out.at(-1), t = Math.abs(d) < 40 ? '곧장' : Math.abs(d) > 150 ? '뒤로 돌아' : d > 0 ? '오른쪽' : '왼쪽', k = { at: along[i], turn: t, name: '', stairs: st, d };
-    for (let j = i; j < names.length && along[j] < along[i] + 40; j++) if (names[j]) { k.name = names[j]; break; }
+    if (Math.abs(d) < 40 && !st) continue;
+    /* 건널목처럼 잠깐 꺾였다 돌아오는 곳은 빼려고 앞뒤 35m로 한 번 더 본다 */
+    const a2 = pos(Math.max(0, along[i] - 35)), b2 = pos(Math.min(end, along[i] + 35)), far = Math.abs(((Math.atan2(b2[1] - p[i][1], b2[0] - p[i][0]) - Math.atan2(p[i][1] - a2[1], p[i][0] - a2[0])) / RAD + 540) % 360 - 180); if (far < 32 && !st) continue; const l = out.at(-1), t = Math.abs(d) < 40 ? '곧장' : Math.abs(d) > 150 ? '뒤로 돌아' : d > 0 ? '오른쪽' : '왼쪽', k = { at: along[i], turn: t, name: '', stairs: st, d };
+    { const len = {}; for (let j = i; j < names.length && along[j] < along[i] + 60; j++) if (names[j]) len[names[j]] = (len[names[j]] || 0) + along[j + 1] - along[j]; k.name = Object.entries(len).sort((a, b) => b[1] - a[1])[0]?.[0] || ''; }
     if (l.turn && along[i] - l.at < 18) { const s = l.d + d; if (Math.abs(s) < 40 && !l.stairs && !st) out.pop(); else { l.d = s; l.turn = Math.abs(s) < 40 ? '곧장' : s > 0 ? '오른쪽' : '왼쪽'; l.name = k.name || l.name; l.stairs ||= st; } } else out.push(k);
   }
   return out;

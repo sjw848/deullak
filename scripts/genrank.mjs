@@ -1,5 +1,5 @@
 // GenRank.com API v2에서 AI 답변을 받아 세고, 센 결과만 data/genrank.json에 남긴다.
-// 답변 원문은 공개 저장소에 올리지 않는다(.cache에만 두고, 짧은 인용과 원문 링크만 남긴다).
+// 답변 원문은 공개 저장소에 올리지 않는다(.cache에만 두고, 센 숫자와 질문 이름만 남긴다).
 // 키는 환경 변수 GENRANK_API_KEY로만 읽는다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
@@ -56,16 +56,9 @@ async function get(path, params = {}) {
 
 const read = f => readFile(f, 'utf8').then(JSON.parse).catch(() => null);
 
-// 낱말이 든 문장만 짧게 잘라 온다
-export function quote(text, re) {
-  const s = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*#>`|_]+/g, ' ').split(/(?<=[.!?。])\s+|\n+/).map(x => x.replace(/\s+/g, ' ').replace(/^[-•\d.)\s]+/, '').trim());
-  const hit = s.filter(x => re.test(x)).sort((a, b) => a.length - b.length).find(x => x.length >= 12);
-  return hit ? (hit.length > 90 ? hit.slice(0, 88) + '…' : hit) : '';
-}
-
 export function count(files, groupOf) {
   const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])) });
-  const all = blank(), groups = {}, ex = Object.fromEntries(TOPICS.map(t => [t[0], []])), qs = {};
+  const all = blank(), groups = {}, qs = {};
   for (const f of files) {
     const q = f.question, g = groupOf(q.slug); if (!g) continue;
     groups[g] ??= blank(); qs[q.slug] ??= { text: q.text, group: g };
@@ -74,14 +67,10 @@ export function count(files, groupOf) {
       all.answers++; groups[g].answers++;
       for (const [id, , re] of TOPICS) if (re.test(t)) {
         all.topics[id]++; groups[g].topics[id]++;
-        ex[id].push({ q: q.slug, g, ai: f.names?.[r.model_id] || r.model_id, week: r.week_start || f.week_start, text: quote(t, re) });
       }
     }
   }
-  for (const id in ex) {                                                  // 최근 주부터, 물건마다 고르게 몇 개만
-    const seen = {}; ex[id] = ex[id].filter(e => e.text).sort((a, b) => b.week.localeCompare(a.week)).filter(e => (seen[e.g] = (seen[e.g] || 0) + 1) <= 3).slice(0, 18);
-  }
-  return { all, groups, examples: ex, questions: qs };
+  return { all, groups, questions: qs };
 }
 
 async function main() {
