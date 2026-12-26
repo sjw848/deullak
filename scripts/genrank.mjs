@@ -52,6 +52,7 @@ export const PLACES = [
   ['bed', '침대', /침대|취침|잠들기|누워서/],
 ];
 
+const FIND = TOPICS.find(t => t[0] === 'find')[2];
 const HOME = ['desk', 'bed'];        // 집에서도 쓰는 자리. 밖에서 꺼내는 곳을 셀 때는 뺀다
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -81,7 +82,7 @@ const read = f => readFile(f, 'utf8').then(JSON.parse).catch(() => null);
 
 export function count(files, groupOf) {
   const blank = () => ({ answers: 0, topics: Object.fromEntries(TOPICS.map(t => [t[0], 0])), places: Object.fromEntries(PLACES.map(p => [p[0], { n: 0, of: 0, lost: 0 }])), outside: { n: 0, lost: 0, find: 0 } });
-  const all = blank(), groups = {}, qs = {};
+  const all = blank(), groups = {}, qs = {}, found = {};
   for (const f of files) {
     const q = f.question, g = groupOf(q.slug); if (!g) continue;
     groups[g] ??= blank(); qs[q.slug] ??= { text: q.text, group: g, ...blank() };
@@ -98,9 +99,11 @@ export function count(files, groupOf) {
         for (const x of to) { x.places[id].of++; if (on) { x.places[id].n++; if (has.lost) x.places[id].lost++; } }
       }
       if (out) for (const x of to) { x.outside.n++; if (has.lost) x.outside.lost++; if (has.find) x.outside.find++; }
+      /* 무엇에 걸려 '찾는 법'으로 셌는지 그 표현만 남긴다. 확인할 수 있게. */
+      if (out && has.find) { const w = t.match(FIND)[0].replace(/\s+/g, ' '); found[w] = (found[w] || 0) + 1; }
     }
   }
-  return { all, groups, questions: qs };
+  return { all, groups, questions: qs, found };
 }
 
 async function main() {
