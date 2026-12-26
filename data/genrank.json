@@ -1,6 +1,6 @@
 {
  "source": "GenRank.com",
- "updated": "2026-12-26T11:13:28.933Z",
+ "updated": "2026-12-26T11:15:38.294Z",
  "from": "2026-11-01",
  "to": "2026-12-20",
  "weeks": 8,
@@ -61,22 +61,91 @@
    "late": 663
   },
   "places": {
-   "subway": 106,
-   "bus": 207,
-   "train": 11,
-   "plane": 141,
-   "car": 307,
-   "cafe": 51,
-   "food": 3,
-   "office": 501,
-   "school": 127,
-   "library": 48,
-   "gym": 42,
-   "sea": 164,
-   "hill": 165,
-   "hotel": 3,
-   "desk": 121,
-   "bed": 77
+   "subway": {
+    "n": 106,
+    "of": 3296,
+    "lost": 11
+   },
+   "bus": {
+    "n": 57,
+    "of": 3296,
+    "lost": 5
+   },
+   "train": {
+    "n": 11,
+    "of": 3296,
+    "lost": 2
+   },
+   "plane": {
+    "n": 141,
+    "of": 3296,
+    "lost": 4
+   },
+   "car": {
+    "n": 249,
+    "of": 3238,
+    "lost": 7
+   },
+   "cafe": {
+    "n": 51,
+    "of": 3296,
+    "lost": 1
+   },
+   "food": {
+    "n": 3,
+    "of": 3296,
+    "lost": 0
+   },
+   "office": {
+    "n": 330,
+    "of": 3122,
+    "lost": 10
+   },
+   "school": {
+    "n": 70,
+    "of": 3239,
+    "lost": 1
+   },
+   "library": {
+    "n": 48,
+    "of": 3296,
+    "lost": 0
+   },
+   "gym": {
+    "n": 42,
+    "of": 3296,
+    "lost": 6
+   },
+   "sea": {
+    "n": 106,
+    "of": 3238,
+    "lost": 1
+   },
+   "hill": {
+    "n": 165,
+    "of": 3296,
+    "lost": 9
+   },
+   "hotel": {
+    "n": 3,
+    "of": 3296,
+    "lost": 0
+   },
+   "desk": {
+    "n": 121,
+    "of": 3296,
+    "lost": 0
+   },
+   "bed": {
+    "n": 77,
+    "of": 3296,
+    "lost": 3
+   }
+  },
+  "outside": {
+   "n": 1030,
+   "lost": 32,
+   "find": 0
   }
  },
  "groups": {
@@ -95,22 +164,91 @@
     "late": 62
    },
    "places": {
-    "subway": 1,
-    "bus": 21,
-    "train": 0,
-    "plane": 0,
-    "car": 7,
-    "cafe": 0,
-    "food": 0,
-    "office": 154,
-    "school": 11,
-    "library": 0,
-    "gym": 1,
-    "sea": 2,
-    "hill": 34,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 1,
+     "of": 463,
+     "lost": 1
+    },
+    "bus": {
+     "n": 6,
+     "of": 463,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "car": {
+     "n": 7,
+     "of": 463,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "office": {
+     "n": 96,
+     "of": 405,
+     "lost": 2
+    },
+    "school": {
+     "n": 11,
+     "of": 463,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "gym": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "sea": {
+     "n": 2,
+     "of": 463,
+     "lost": 0
+    },
+    "hill": {
+     "n": 34,
+     "of": 463,
+     "lost": 4
+    },
+    "hotel": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 132,
+    "lost": 6,
+    "find": 0
    }
   },
   "wallet": {
@@ -128,22 +266,91 @@
     "late": 128
    },
    "places": {
-    "subway": 15,
-    "bus": 143,
-    "train": 0,
-    "plane": 5,
-    "car": 2,
-    "cafe": 8,
-    "food": 2,
-    "office": 236,
-    "school": 102,
-    "library": 2,
-    "gym": 2,
-    "sea": 1,
-    "hill": 7,
-    "hotel": 2,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 15,
+     "of": 463,
+     "lost": 1
+    },
+    "bus": {
+     "n": 8,
+     "of": 463,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "plane": {
+     "n": 5,
+     "of": 463,
+     "lost": 0
+    },
+    "car": {
+     "n": 2,
+     "of": 463,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 8,
+     "of": 463,
+     "lost": 1
+    },
+    "food": {
+     "n": 2,
+     "of": 463,
+     "lost": 0
+    },
+    "office": {
+     "n": 123,
+     "of": 347,
+     "lost": 1
+    },
+    "school": {
+     "n": 45,
+     "of": 406,
+     "lost": 1
+    },
+    "library": {
+     "n": 2,
+     "of": 463,
+     "lost": 0
+    },
+    "gym": {
+     "n": 2,
+     "of": 463,
+     "lost": 1
+    },
+    "sea": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "hill": {
+     "n": 7,
+     "of": 463,
+     "lost": 1
+    },
+    "hotel": {
+     "n": 2,
+     "of": 463,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 181,
+    "lost": 2,
+    "find": 0
    }
   },
   "lipbalm": {
@@ -161,22 +368,91 @@
     "late": 16
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 1,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 10,
-    "school": 5,
-    "library": 0,
-    "gym": 0,
-    "sea": 18,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 20
+    "subway": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "office": {
+     "n": 10,
+     "of": 289,
+     "lost": 0
+    },
+    "school": {
+     "n": 5,
+     "of": 289,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "sea": {
+     "n": 18,
+     "of": 289,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "bed": {
+     "n": 20,
+     "of": 289,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 30,
+    "lost": 0,
+    "find": 0
    }
   },
   "cream": {
@@ -194,22 +470,91 @@
     "late": 42
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 1,
-    "plane": 0,
-    "car": 3,
-    "cafe": 1,
-    "food": 0,
-    "office": 6,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 117,
-    "hill": 43,
-    "hotel": 1,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "car": {
+     "n": 3,
+     "of": 463,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "office": {
+     "n": 6,
+     "of": 463,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "sea": {
+     "n": 59,
+     "of": 405,
+     "lost": 0
+    },
+    "hill": {
+     "n": 43,
+     "of": 463,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 1,
+     "of": 463,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 463,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 88,
+    "lost": 0,
+    "find": 0
    }
   },
   "book": {
@@ -227,22 +572,91 @@
     "late": 58
    },
    "places": {
-    "subway": 22,
-    "bus": 11,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 9,
-    "food": 0,
-    "office": 3,
-    "school": 1,
-    "library": 36,
-    "gym": 0,
-    "sea": 2,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 8,
-    "bed": 21
+    "subway": {
+     "n": 22,
+     "of": 229,
+     "lost": 0
+    },
+    "bus": {
+     "n": 11,
+     "of": 229,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 9,
+     "of": 229,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "office": {
+     "n": 3,
+     "of": 229,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 229,
+     "lost": 0
+    },
+    "library": {
+     "n": 36,
+     "of": 229,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "sea": {
+     "n": 2,
+     "of": 229,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 229,
+     "lost": 0
+    },
+    "desk": {
+     "n": 8,
+     "of": 229,
+     "lost": 0
+    },
+    "bed": {
+     "n": 21,
+     "of": 229,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 64,
+    "lost": 0,
+    "find": 0
    }
   },
   "battery": {
@@ -260,22 +674,91 @@
     "late": 70
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 2,
-    "plane": 80,
-    "car": 49,
-    "cafe": 5,
-    "food": 0,
-    "office": 28,
-    "school": 5,
-    "library": 1,
-    "gym": 0,
-    "sea": 0,
-    "hill": 27,
-    "hotel": 0,
-    "desk": 95,
-    "bed": 24
+    "subway": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "train": {
+     "n": 2,
+     "of": 290,
+     "lost": 0
+    },
+    "plane": {
+     "n": 80,
+     "of": 290,
+     "lost": 1
+    },
+    "car": {
+     "n": 49,
+     "of": 290,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 5,
+     "of": 290,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "office": {
+     "n": 28,
+     "of": 290,
+     "lost": 0
+    },
+    "school": {
+     "n": 5,
+     "of": 290,
+     "lost": 0
+    },
+    "library": {
+     "n": 1,
+     "of": 290,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "hill": {
+     "n": 27,
+     "of": 290,
+     "lost": 1
+    },
+    "hotel": {
+     "n": 0,
+     "of": 290,
+     "lost": 0
+    },
+    "desk": {
+     "n": 95,
+     "of": 290,
+     "lost": 0
+    },
+    "bed": {
+     "n": 24,
+     "of": 290,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 155,
+    "lost": 2,
+    "find": 0
    }
   },
   "earbuds": {
@@ -293,22 +776,91 @@
     "late": 184
    },
    "places": {
-    "subway": 68,
-    "bus": 26,
-    "train": 6,
-    "plane": 55,
-    "car": 17,
-    "cafe": 27,
-    "food": 0,
-    "office": 45,
-    "school": 2,
-    "library": 9,
-    "gym": 39,
-    "sea": 7,
-    "hill": 5,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 8
+    "subway": {
+     "n": 68,
+     "of": 346,
+     "lost": 9
+    },
+    "bus": {
+     "n": 26,
+     "of": 346,
+     "lost": 5
+    },
+    "train": {
+     "n": 6,
+     "of": 346,
+     "lost": 2
+    },
+    "plane": {
+     "n": 55,
+     "of": 346,
+     "lost": 3
+    },
+    "car": {
+     "n": 17,
+     "of": 346,
+     "lost": 4
+    },
+    "cafe": {
+     "n": 27,
+     "of": 346,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 346,
+     "lost": 0
+    },
+    "office": {
+     "n": 45,
+     "of": 346,
+     "lost": 7
+    },
+    "school": {
+     "n": 2,
+     "of": 346,
+     "lost": 0
+    },
+    "library": {
+     "n": 9,
+     "of": 346,
+     "lost": 0
+    },
+    "gym": {
+     "n": 39,
+     "of": 346,
+     "lost": 5
+    },
+    "sea": {
+     "n": 7,
+     "of": 346,
+     "lost": 1
+    },
+    "hill": {
+     "n": 5,
+     "of": 346,
+     "lost": 3
+    },
+    "hotel": {
+     "n": 0,
+     "of": 346,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 346,
+     "lost": 0
+    },
+    "bed": {
+     "n": 8,
+     "of": 346,
+     "lost": 3
+    }
+   },
+   "outside": {
+    "n": 155,
+    "lost": 21,
+    "find": 0
    }
   },
   "phone": {
@@ -326,22 +878,91 @@
     "late": 5
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 66,
-    "cafe": 1,
-    "food": 1,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 1,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 18,
-    "bed": 3
+    "subway": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "car": {
+     "n": 66,
+     "of": 289,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "food": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 289,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 289,
+     "lost": 0
+    },
+    "desk": {
+     "n": 18,
+     "of": 289,
+     "lost": 0
+    },
+    "bed": {
+     "n": 3,
+     "of": 289,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 69,
+    "lost": 0,
+    "find": 0
    }
   },
   "glasses": {
@@ -359,22 +980,91 @@
     "late": 98
    },
    "places": {
-    "subway": 0,
-    "bus": 4,
-    "train": 1,
-    "plane": 1,
-    "car": 163,
-    "cafe": 0,
-    "food": 0,
-    "office": 18,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 16,
-    "hill": 48,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 1
+    "subway": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "bus": {
+     "n": 4,
+     "of": 464,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 464,
+     "lost": 0
+    },
+    "plane": {
+     "n": 1,
+     "of": 464,
+     "lost": 0
+    },
+    "car": {
+     "n": 105,
+     "of": 406,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "office": {
+     "n": 18,
+     "of": 464,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "sea": {
+     "n": 16,
+     "of": 464,
+     "lost": 0
+    },
+    "hill": {
+     "n": 48,
+     "of": 464,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 464,
+     "lost": 0
+    },
+    "bed": {
+     "n": 1,
+     "of": 464,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 156,
+    "lost": 1,
+    "find": 0
    }
   }
  },
@@ -396,22 +1086,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 12,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 24,
-    "school": 7,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 24,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 7,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 27,
+    "lost": 0,
+    "find": 0
    }
   },
   "affordable-handbags-offer-quality-ko": {
@@ -431,22 +1190,91 @@
     "late": 5
    },
    "places": {
-    "subway": 0,
-    "bus": 6,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 44,
-    "school": 5,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 44,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 5,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 45,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-lip-best-general-2": {
@@ -466,22 +1294,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 2,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-lip-best-general-3": {
@@ -501,22 +1398,91 @@
     "late": 4
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 20
+    "subway": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 20,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 1,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-lip-best-general-4": {
@@ -536,22 +1502,91 @@
     "late": 0
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 3,
-    "school": 3,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 4,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-lip-best-general": {
@@ -571,22 +1606,91 @@
     "late": 9
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 1,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 16,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 16,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 17,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-lip-transactional-general": {
@@ -606,22 +1710,91 @@
     "late": 2
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 4,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 2,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 6,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-suncare-best-oily-skin": {
@@ -641,22 +1814,91 @@
     "late": 4
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 1,
-    "plane": 0,
-    "car": 0,
-    "cafe": 1,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 2,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 5,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-suncare-best-physical-chemical": {
@@ -676,22 +1918,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 0,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-suncare-best-sun-stick": {
@@ -711,22 +2022,91 @@
     "late": 10
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 2,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 32,
-    "hill": 34,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 32,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 34,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 44,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-suncare-best-tone-up": {
@@ -746,22 +2126,91 @@
     "late": 3
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 1,
+    "lost": 0,
+    "find": 0
    }
   },
   "beauty-suncare-best-waterproof": {
@@ -781,22 +2230,91 @@
     "late": 14
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 58,
-    "hill": 9,
-    "hotel": 1,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "hill": {
+     "n": 9,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 10,
+    "lost": 0,
+    "find": 0
    }
   },
   "budget-e-readers-ko": {
@@ -816,22 +2334,91 @@
     "late": 19
    },
    "places": {
-    "subway": 5,
-    "bus": 2,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 2,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 11,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 4
+    "subway": {
+     "n": 5,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 11,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 4,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 17,
+    "lost": 0,
+    "find": 0
    }
   },
   "chargers-laptops-multi-device-charging-ko": {
@@ -851,22 +2438,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 2,
-    "food": 0,
-    "office": 10,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 43,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 10,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 43,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 12,
+    "lost": 0,
+    "find": 0
    }
   },
   "chargers-power-banks-offer-value-ko": {
@@ -886,22 +2542,91 @@
     "late": 16
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 29,
-    "car": 2,
-    "cafe": 1,
-    "food": 0,
-    "office": 8,
-    "school": 1,
-    "library": 1,
-    "gym": 0,
-    "sea": 0,
-    "hill": 11,
-    "hotel": 0,
-    "desk": 4,
-    "bed": 1
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 29,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 8,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 11,
+     "of": 58,
+     "lost": 1
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 37,
+    "lost": 1,
+    "find": 0
    }
   },
   "e-readers-overall-ko": {
@@ -921,22 +2646,91 @@
     "late": 19
    },
    "places": {
-    "subway": 5,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 3,
-    "food": 0,
-    "office": 2,
-    "school": 0,
-    "library": 21,
-    "gym": 0,
-    "sea": 2,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 2,
-    "bed": 6
+    "subway": {
+     "n": 5,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 21,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 6,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 29,
+    "lost": 0,
+    "find": 0
    }
   },
   "e-readers-pdfs-note-taking-ko": {
@@ -956,22 +2750,91 @@
     "late": 3
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 1,
-    "library": 1,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 6,
-    "bed": 1
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 6,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 3,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-audio-best-general-2": {
@@ -991,22 +2854,91 @@
     "late": 36
    },
    "places": {
-    "subway": 13,
-    "bus": 6,
-    "train": 1,
-    "plane": 0,
-    "car": 0,
-    "cafe": 2,
-    "food": 0,
-    "office": 4,
-    "school": 2,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 13,
+     "of": 58,
+     "lost": 4
+    },
+    "bus": {
+     "n": 6,
+     "of": 58,
+     "lost": 1
+    },
+    "train": {
+     "n": 1,
+     "of": 58,
+     "lost": 1
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 4,
+     "of": 58,
+     "lost": 2
+    },
+    "school": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 20,
+    "lost": 6,
+    "find": 0
    }
   },
   "electronics-audio-best-general-3": {
@@ -1026,22 +2958,91 @@
     "late": 18
    },
    "places": {
-    "subway": 31,
-    "bus": 11,
-    "train": 0,
-    "plane": 19,
-    "car": 1,
-    "cafe": 8,
-    "food": 0,
-    "office": 11,
-    "school": 0,
-    "library": 5,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 31,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 11,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 19,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 8,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 11,
+     "of": 58,
+     "lost": 1
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 5,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 35,
+    "lost": 1,
+    "find": 0
    }
   },
   "electronics-audio-best-general-4": {
@@ -1061,22 +3062,91 @@
     "late": 23
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 1,
-    "plane": 0,
-    "car": 14,
-    "cafe": 1,
-    "food": 0,
-    "office": 5,
-    "school": 0,
-    "library": 0,
-    "gym": 38,
-    "sea": 6,
-    "hill": 4,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 6
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 14,
+     "of": 58,
+     "lost": 2
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 5,
+     "of": 58,
+     "lost": 1
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 38,
+     "of": 58,
+     "lost": 5
+    },
+    "sea": {
+     "n": 6,
+     "of": 58,
+     "lost": 1
+    },
+    "hill": {
+     "n": 4,
+     "of": 58,
+     "lost": 3
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 6,
+     "of": 58,
+     "lost": 2
+    }
+   },
+   "outside": {
+    "n": 45,
+    "lost": 6,
+    "find": 0
    }
   },
   "electronics-audio-best-general": {
@@ -1096,22 +3166,91 @@
     "late": 33
    },
    "places": {
-    "subway": 7,
-    "bus": 5,
-    "train": 1,
-    "plane": 6,
-    "car": 2,
-    "cafe": 2,
-    "food": 0,
-    "office": 4,
-    "school": 0,
-    "library": 1,
-    "gym": 0,
-    "sea": 1,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 2
+    "subway": {
+     "n": 7,
+     "of": 57,
+     "lost": 5
+    },
+    "bus": {
+     "n": 5,
+     "of": 57,
+     "lost": 4
+    },
+    "train": {
+     "n": 1,
+     "of": 57,
+     "lost": 1
+    },
+    "plane": {
+     "n": 6,
+     "of": 57,
+     "lost": 3
+    },
+    "car": {
+     "n": 2,
+     "of": 57,
+     "lost": 2
+    },
+    "cafe": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 4,
+     "of": 57,
+     "lost": 3
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 2,
+     "of": 57,
+     "lost": 1
+    }
+   },
+   "outside": {
+    "n": 15,
+    "lost": 8,
+    "find": 0
    }
   },
   "electronics-ereaders-best-general": {
@@ -1131,22 +3270,91 @@
     "late": 17
    },
    "places": {
-    "subway": 12,
-    "bus": 8,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 4,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 3,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 10
+    "subway": {
+     "n": 12,
+     "of": 56,
+     "lost": 0
+    },
+    "bus": {
+     "n": 8,
+     "of": 56,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 4,
+     "of": 56,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "library": {
+     "n": 3,
+     "of": 56,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 56,
+     "lost": 0
+    },
+    "bed": {
+     "n": 10,
+     "of": 56,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 15,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-phone-accessories-best-general-2": {
@@ -1166,22 +3374,91 @@
     "late": 4
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 14,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 14,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 14,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-phone-accessories-best-general-3": {
@@ -1201,22 +3478,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 46,
-    "cafe": 1,
-    "food": 1,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 18,
-    "bed": 3
+    "subway": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 46,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 18,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 3,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 47,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-phone-accessories-best-general-4": {
@@ -1236,22 +3582,91 @@
     "late": 0
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 0,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-phone-accessories-best-general-5": {
@@ -1271,22 +3686,91 @@
     "late": 0
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 2,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 2,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-phone-accessories-best-general": {
@@ -1306,22 +3790,91 @@
     "late": 0
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 4,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 1,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 6,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-power-best-general-2": {
@@ -1341,22 +3894,91 @@
     "late": 4
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 47,
-    "cafe": 0,
-    "food": 0,
-    "office": 7,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 44,
-    "bed": 19
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 47,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 7,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 44,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 19,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 48,
+    "lost": 0,
+    "find": 0
    }
   },
   "electronics-power-best-general": {
@@ -1376,22 +3998,91 @@
     "late": 27
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 2,
-    "plane": 15,
-    "car": 0,
-    "cafe": 1,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 3,
-    "bed": 4
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 15,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 18,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessories-best-belt": {
@@ -1411,22 +4102,91 @@
     "late": 0
    },
    "places": {
-    "subway": 0,
-    "bus": 3,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 30,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 30,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 30,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessories-best-cap-hat": {
@@ -1446,22 +4206,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 3,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 1,
-    "hill": 4,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 6,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessories-best-gloves": {
@@ -1481,22 +4310,91 @@
     "late": 43
    },
    "places": {
-    "subway": 1,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 7,
-    "cafe": 0,
-    "food": 0,
-    "office": 12,
-    "school": 1,
-    "library": 0,
-    "gym": 1,
-    "sea": 0,
-    "hill": 29,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 1,
+     "of": 58,
+     "lost": 1
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 7,
+     "of": 58,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 12,
+     "of": 58,
+     "lost": 2
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 29,
+     "of": 58,
+     "lost": 4
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 36,
+    "lost": 6,
+    "find": 0
    }
   },
   "fashion-accessories-best-necktie": {
@@ -1516,22 +4414,91 @@
     "late": 5
    },
    "places": {
-    "subway": 0,
-    "bus": 2,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 58,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 2,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessories-best-scarf-2": {
@@ -1551,22 +4518,91 @@
     "late": 2
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 8,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 1,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 8,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 9,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessories-best-scarf": {
@@ -1586,22 +4622,91 @@
     "late": 9
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 16,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 16,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 16,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-accessory-brands-overall-ko": {
@@ -1621,22 +4726,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 6,
-    "school": 2,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 6,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 6,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-backpack": {
@@ -1656,22 +4830,91 @@
     "late": 8
    },
    "places": {
-    "subway": 0,
-    "bus": 9,
-    "train": 0,
-    "plane": 1,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 13,
-    "school": 57,
-    "library": 2,
-    "gym": 0,
-    "sea": 0,
-    "hill": 2,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 13,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "library": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 16,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-canvas-bags": {
@@ -1691,22 +4934,91 @@
     "late": 12
    },
    "places": {
-    "subway": 0,
-    "bus": 58,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 1,
-    "food": 0,
-    "office": 29,
-    "school": 17,
-    "library": 0,
-    "gym": 2,
-    "sea": 0,
-    "hill": 2,
-    "hotel": 1,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 29,
+     "of": 58,
+     "lost": 1
+    },
+    "school": {
+     "n": 17,
+     "of": 58,
+     "lost": 1
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 2,
+     "of": 58,
+     "lost": 1
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 2,
+     "of": 58,
+     "lost": 1
+    },
+    "hotel": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 30,
+    "lost": 1,
+    "find": 0
    }
   },
   "fashion-bags-best-card-wallets": {
@@ -1726,22 +5038,91 @@
     "late": 5
    },
    "places": {
-    "subway": 0,
-    "bus": 13,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 7,
-    "school": 2,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 7,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 9,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-cross-bags": {
@@ -1761,22 +5142,91 @@
     "late": 16
    },
    "places": {
-    "subway": 0,
-    "bus": 2,
-    "train": 0,
-    "plane": 4,
-    "car": 0,
-    "cafe": 2,
-    "food": 1,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 1,
-    "hill": 2,
-    "hotel": 1,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 10,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-general": {
@@ -1796,22 +5246,91 @@
     "late": 8
    },
    "places": {
-    "subway": 0,
-    "bus": 31,
-    "train": 0,
-    "plane": 0,
-    "car": 1,
-    "cafe": 3,
-    "food": 0,
-    "office": 30,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 30,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 32,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-work-bags-2": {
@@ -1831,22 +5350,91 @@
     "late": 41
    },
    "places": {
-    "subway": 11,
-    "bus": 11,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 1,
-    "food": 1,
-    "office": 55,
-    "school": 12,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 1,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 11,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "school": {
+     "n": 12,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 26,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-bags-best-work-bags": {
@@ -1866,22 +5454,91 @@
     "late": 33
    },
    "places": {
-    "subway": 4,
-    "bus": 13,
-    "train": 0,
-    "plane": 0,
-    "car": 1,
-    "cafe": 1,
-    "food": 0,
-    "office": 58,
-    "school": 9,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 4,
+     "of": 58,
+     "lost": 1
+    },
+    "bus": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 1,
+     "of": 58,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 1
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "school": {
+     "n": 9,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 13,
+    "lost": 1,
+    "find": 0
    }
   },
   "fashion-eyewear-best-daily-glasses": {
@@ -1901,22 +5558,91 @@
     "late": 15
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 8,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 8,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 9,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-eyewear-best-general-2": {
@@ -1936,22 +5662,91 @@
     "late": 12
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 1,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-eyewear-best-general-3": {
@@ -1971,22 +5766,91 @@
     "late": 6
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 22,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 10,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 1
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 22,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 10,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 29,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-eyewear-best-general": {
@@ -2006,22 +5870,91 @@
     "late": 2
    },
    "places": {
-    "subway": 0,
-    "bus": 1,
-    "train": 0,
-    "plane": 0,
-    "car": 15,
-    "cafe": 0,
-    "food": 0,
-    "office": 2,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 3,
-    "hill": 9,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 15,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 9,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 24,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-eyewear-best-sports-eyewear": {
@@ -2041,22 +5974,91 @@
     "late": 14
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 13,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 13,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 13,
+    "lost": 0,
+    "find": 0
    }
   },
   "fashion-eyewear-transactional-prescription-glasses": {
@@ -2076,22 +6078,91 @@
     "late": 7
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 19,
-    "cafe": 0,
-    "food": 0,
-    "office": 5,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 19,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 5,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 22,
+    "lost": 0,
+    "find": 0
    }
   },
   "headphones-sound-quality-ko": {
@@ -2111,22 +6182,91 @@
     "late": 27
    },
    "places": {
-    "subway": 1,
-    "bus": 0,
-    "train": 1,
-    "plane": 0,
-    "car": 0,
-    "cafe": 3,
-    "food": 0,
-    "office": 2,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 3,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 2,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 5,
+    "lost": 0,
+    "find": 0
    }
   },
   "noise-cancelling-headphones-available-ko": {
@@ -2146,22 +6286,91 @@
     "late": 47
    },
    "places": {
-    "subway": 16,
-    "bus": 4,
-    "train": 2,
-    "plane": 30,
-    "car": 0,
-    "cafe": 11,
-    "food": 0,
-    "office": 19,
-    "school": 0,
-    "library": 3,
-    "gym": 1,
-    "sea": 0,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 16,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 4,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 30,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 11,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 19,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 35,
+    "lost": 0,
+    "find": 0
    }
   },
   "power-banks-ko": {
@@ -2181,22 +6390,91 @@
     "late": 22
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 36,
-    "car": 0,
-    "cafe": 1,
-    "food": 0,
-    "office": 3,
-    "school": 3,
-    "library": 0,
-    "gym": 0,
-    "sea": 0,
-    "hill": 15,
-    "hotel": 0,
-    "desk": 1,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 36,
+     "of": 58,
+     "lost": 1
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 15,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 40,
+    "lost": 1,
+    "find": 0
    }
   },
   "sunglasses-brands-driving": {
@@ -2216,22 +6494,91 @@
     "late": 23
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 1,
-    "plane": 1,
-    "car": 58,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 3,
-    "hill": 2,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 0,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 7,
+    "lost": 0,
+    "find": 0
    }
   },
   "sunglasses-offer-quality-price-ko": {
@@ -2251,22 +6598,91 @@
     "late": 19
    },
    "places": {
-    "subway": 0,
-    "bus": 2,
-    "train": 0,
-    "plane": 0,
-    "car": 49,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 10,
-    "hill": 14,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 2,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 49,
+     "of": 58,
+     "lost": 1
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 10,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 14,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 51,
+    "lost": 1,
+    "find": 0
    }
   },
   "sunscreens-ko": {
@@ -2286,22 +6702,91 @@
     "late": 7
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 3,
-    "school": 1,
-    "library": 0,
-    "gym": 0,
-    "sea": 17,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 1,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 17,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 18,
+    "lost": 0,
+    "find": 0
    }
   },
   "sunscreens-offer-value-money-ko": {
@@ -2321,22 +6806,91 @@
     "late": 1
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 1,
-    "cafe": 0,
-    "food": 0,
-    "office": 1,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 5,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "car": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "office": {
+     "n": 1,
+     "of": 57,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "sea": {
+     "n": 5,
+     "of": 57,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 57,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 7,
+    "lost": 0,
+    "find": 0
    }
   },
   "sunscreens-sensitive-skin-ko": {
@@ -2356,22 +6910,91 @@
     "late": 2
    },
    "places": {
-    "subway": 0,
-    "bus": 0,
-    "train": 0,
-    "plane": 0,
-    "car": 0,
-    "cafe": 0,
-    "food": 0,
-    "office": 0,
-    "school": 0,
-    "library": 0,
-    "gym": 0,
-    "sea": 3,
-    "hill": 0,
-    "hotel": 0,
-    "desk": 0,
-    "bed": 0
+    "subway": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bus": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "train": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "plane": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "car": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "cafe": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "food": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "office": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "school": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "library": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "gym": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "sea": {
+     "n": 3,
+     "of": 58,
+     "lost": 0
+    },
+    "hill": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "hotel": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "desk": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    },
+    "bed": {
+     "n": 0,
+     "of": 58,
+     "lost": 0
+    }
+   },
+   "outside": {
+    "n": 3,
+    "lost": 0,
+    "find": 0
    }
   }
  }
