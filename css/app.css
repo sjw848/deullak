@@ -145,3 +145,5 @@ dialog{width:100%;max-width:480px;max-height:88dvh;margin:auto auto 0;padding:0;
 #wx button.on{min-height:40px;padding:0 14px;border-radius:11px;background:var(--ink);color:var(--paper);text-decoration:none}
 .small{font-size:14px;margin-top:8px}.chips small{margin-left:5px;font-size:13px;font-weight:500;color:var(--mute)}
 #pl-l{min-height:252px;align-content:flex-start}
+
+.rh{margin-top:14px;font-size:15.5px;font-weight:700}.rep{margin-top:6px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4;user-select:text}.rep div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.rep dt{flex:0 0 58px;color:var(--mute)}.rep dd{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}#cp{margin-top:8px}

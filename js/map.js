@@ -1,6 +1,6 @@
 /* 물건 찾기 지도. 앱은 물건이 어디 있는지 모른다. 다닌 곳을 되짚으며 물어서 찾을 곳을 줄인다.
    mode: home 무엇을 찾나요 / pick 들른 곳 놓기 / hunt 묻기와 찾을 곳 / nav 찾아가기 / found 찾음 */
-import { st, save, $, esc, josa, timeSay, spanSay, durSay, farSay, TRIAL } from './store.js';
+import { st, save, $, esc, josa, timeSay, spanSay, durSay, farSay, TRIAL, mdSay, dayKey } from './store.js';
 import * as T from './trip.js';
 import * as H from './hunt.js';
 import * as N from './route.js';
@@ -10,7 +10,7 @@ import { thumb, guess } from './art.js';
 import { sheet, shut } from './sheet.js';
 import { app } from './app.js';
 
-const POLICE = 'https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201';
+const POLICE = 'https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201', REPORT = 'https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-001';
 const RIDE = /버스|지하철|전철|택시|기차|차$/, QUICK = ['카페', '식당', '학교', '회사', '마트', '버스', '지하철'];
 let mode = 'home', h = null, P = null, map = null, layer = null, pic = null, note = '', done = null, me = null;
 
@@ -63,6 +63,11 @@ function strip(i) {
 /* ---------- 화면마다 그리기 */
 const lk = (a, x) => `<button class="lk" data-m="${a}">${x}</button>`, bt = (a, x, on) => `<button class="b${on ? ' on' : ''}" data-m="${a}">${x}</button>`;
 const police = on => `<a class="b${on ? ' on' : ''}" href="${POLICE}" target="_blank" rel="noopener">주운 물건 검색</a>`;
+/* 다닌 곳에 없을 때 분실 신고에 적을 것. 기록에 있는 것만 쓴다 */
+const report = () => {
+  const l = h.stops.filter((s, i) => i >= h.lo && i < h.hi), a = l[0], z = l.at(-1), memo = st.things.find(x => x.n === h.item.n)?.memo;
+  return [['물건', h.item.n], memo && ['특징', memo], !h.plain && a && ['때', `${mdSay(dayKey(a.t0))} ${spanSay(a.t0, z.t1)}`], l.length && ['들른 곳', l.map(s => s.n).join(', ')]].filter(Boolean);
+};
 /* 찾을 만한 물건: 못 찾은 것, 들고 나간 것, 내 물건 */
 function wants() {
   const o = [], add = (i, trip, hot) => o.some(x => x.i.n === i.n) || o.push({ i, trip, hot });
@@ -114,7 +119,9 @@ const draw = {
         <p class="sub">${h.auto && !h.log.length ? `${timeSay(h.seen)}에 다 있다고 확인해서 앞의 ${h.auto}곳은 뺐어요.` : h.plain ? '기억나는 만큼만 답하세요.' : `${timeSay(s.t1)}쯤이에요. 기억나는 만큼만 답하세요.`}</p>
         <div class="two">${bt('yes', '있었어요', 1)}${bt('no', '없었어요', 1)}</div><div class="lks">${lk('dunno', '모르겠어요')}${un}${h.log.length ? '' : edit}${nick(s)}</div>` };
     }
-    if (!B) return { top, count, fit: h.stops.map(s => [s.la, s.ln]), html: `${strip(0)}<h2>들른 곳에는 없었어요</h2><p class="sub">누가 주워서 맡겼을 수 있어요. 경찰민원24에서 주운 물건을 찾아보세요.</p><div class="two">${bt('restart', '처음부터 다시')}${police(1)}</div><div class="lks">${un}</div>` };
+    if (!B) return { top, count, fit: h.stops.map(s => [s.la, s.ln]), html: `${strip(0)}<h2>들른 곳에는 없었어요</h2><p class="sub">누가 주워서 맡겼을 수 있어요. 주운 물건에도 없으면 분실 신고를 해 두세요.</p>
+      <div class="two">${police()}<a class="b on" href="${REPORT}" target="_blank" rel="noopener" data-rep>분실 신고</a></div><div class="lks">${lk('copy', '적을 것 복사')}${un}${lk('restart', '처음부터 다시')}</div><p class="sub" id="cp" role="status">신고는 경찰민원24에서 로그인하고 해요.</p>
+      <h3 class="rh">신고할 때 적을 것</h3><dl class="rep">${report().map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` };
     const f = H.rest(h).slice(1), g = T.foundAt(B.n, h.item.n), why = g.same ? `전에도 여기서 ${josa(it, '을', '를')} ${g.same}번 찾았어요.` : g.other ? '전에 다른 물건을 여기서 찾은 적이 있어요.' : n === 1 ? '남은 곳이 여기뿐이에요.' : '';
     return {
       top, count, fit: where, html: `${strip(0)}<h2>${esc(B.n)}부터 찾아보세요</h2><p class="sub">${h.plain || B.way ? '' : `${spanSay(B.t0, B.t1)}, ${durSay(B.t1 - B.t0)}${B.ride ? ' 동안 탐' : ' 머묾'}. `}${why}${f.length ? ` 다음은 ${esc(f.map(s => s.n).join(', '))}.` : ''}${B.ride ? ' 내린 뒤라면 유실물센터에 먼저 물어보세요.' : ''}</p>
@@ -202,6 +209,7 @@ const acts = {
   },
   edit: () => { const o = h; pick(o.item, o.trip, o.trip?.stops || o.stops.map(({ n, la, ln, ride, stay }) => ({ n, la, ln, ride, stay }))); render(false); fit(P.list.map(q => [q.la, q.ln])); },
   already: () => { T.found(P.trip, P.item, null); done = { item: P.item, at: null }; save(); mode = 'found'; P = null; render(); },
+  copy: () => { const no = () => { $('cp').textContent = '복사하지 못했어요. 글을 길게 눌러 복사하세요.'; }; navigator.clipboard ? navigator.clipboard.writeText(report().map(r => r.join(': ')).join('\n')).then(() => { $('cp').textContent = '복사했어요. 신고 화면에 붙여 넣으세요.'; }, no) : no(); },
   restart: () => { while (h.log.length) H.undo(h); render(); },
   go: () => { mode = 'nav'; N.go(H.best(h), h.ex ? h.home : null); },
   from: () => { const c = map.containerPointToLatLng(middle()); N.startAt([c.lat, c.lng]); },

@@ -57,7 +57,7 @@ ${BASE === '/' ? '' : `<link rel="canonical" href="${abs(`find/${k}/`)}">\n`}<li
 <h2>먼저 볼 자리</h2>
 <ul class="tips">${spots.map(s => `<li>${s}</li>`).join('')}</ul>
 <h2>그래도 없으면</h2>
-<p>누가 주워서 맡겼을 수 있습니다. <a href="https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201">경찰민원24에서 주운 물건 검색</a>을 해 보고, 버스나 지하철이라면 그 회사의 유실물센터에 물어보세요.</p>
+<p>누가 주워서 맡겼을 수 있습니다. <a href="https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201">경찰민원24에서 주운 물건 검색</a>을 해 보고, 거기에도 없으면 <a href="https://minwon24.police.go.kr/cvlcpt/cvlcptGdInfo.do?cvlcptId=MW-001">분실물 신고</a>를 해 두세요. 버스나 지하철이라면 그 회사의 유실물센터에 물어보세요.</p>
 ${x ? `${mine.length ? '<h2>AI에게 물은 질문</h2>' : ''}
 <ul class="asks">${mine.map(([s, q]) => `<li><a href="../../ask/${s}/">${esc(q.text)}</a></li>`).join('')}</ul>
 <h2>AI는 분실을 얼마나 말할까요?</h2>
