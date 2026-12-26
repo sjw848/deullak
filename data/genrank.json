@@ -1,6 +1,6 @@
 {
  "source": "GenRank.com",
- "updated": "2026-12-25T15:50:48.404Z",
+ "updated": "2026-12-26T08:01:09.012Z",
  "from": "2026-11-01",
  "to": "2026-12-20",
  "weeks": 8,
@@ -183,231 +183,972 @@
  "questions": {
   "accessory-brands-offer-great-style-budget-ko": {
    "text": "저렴하면서 스타일 좋은 패션 잡화 브랜드는?",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 3,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 10,
+    "rain": 4,
+    "sun": 0,
+    "out": 3,
+    "late": 1
+   }
   },
   "affordable-handbags-offer-quality-ko": {
    "text": "명품 부럽지 않은 가성비 핸드백은?",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 11,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 5,
+    "rain": 5,
+    "sun": 0,
+    "out": 6,
+    "late": 5
+   }
   },
   "beauty-lip-best-general-2": {
    "text": "매트 립스틱 인기 있는 브랜드 추천해 줘",
-   "group": "lipbalm"
+   "group": "lipbalm",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 1
+   }
   },
   "beauty-lip-best-general-3": {
    "text": "각질 안 뜨는 촉촉한 립밤 추천해 줘",
-   "group": "lipbalm"
+   "group": "lipbalm",
+   "answers": 57,
+   "topics": {
+    "carry": 14,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 3,
+    "cold": 6,
+    "rain": 0,
+    "sun": 1,
+    "out": 9,
+    "late": 4
+   }
   },
   "beauty-lip-best-general-4": {
    "text": "쿨톤에 어울리는 립 제품 추천해 줘",
-   "group": "lipbalm"
+   "group": "lipbalm",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 3,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 0
+   }
   },
   "beauty-lip-best-general": {
    "text": "지속력 좋은 립틴트 추천해 줘",
-   "group": "lipbalm"
+   "group": "lipbalm",
+   "answers": 58,
+   "topics": {
+    "carry": 2,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 2,
+    "cold": 1,
+    "rain": 1,
+    "sun": 0,
+    "out": 20,
+    "late": 9
+   }
   },
   "beauty-lip-transactional-general": {
    "text": "만원 이하 가성비 립틴트 추천해 줘",
-   "group": "lipbalm"
+   "group": "lipbalm",
+   "answers": 58,
+   "topics": {
+    "carry": 11,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 2,
+    "rain": 1,
+    "sun": 0,
+    "out": 2,
+    "late": 2
+   }
   },
   "beauty-suncare-best-oily-skin": {
    "text": "지성 피부에 좋은 산뜻한 선크림 추천해 줘",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 1,
+    "sun": 4,
+    "out": 16,
+    "late": 4
+   }
   },
   "beauty-suncare-best-physical-chemical": {
    "text": "백탁 적은 무기자차 선크림 추천해 줘",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 2,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 11,
+    "late": 1
+   }
   },
   "beauty-suncare-best-sun-stick": {
    "text": "야외활동할 때 덧바르기 좋은 선스틱 추천해 줘",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 26,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 1,
+    "cold": 0,
+    "rain": 7,
+    "sun": 26,
+    "out": 58,
+    "late": 10
+   }
   },
   "beauty-suncare-best-tone-up": {
    "text": "백탁 없이 자연스럽게 톤업되는 선크림 추천해 줘",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 2,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 0,
+    "sun": 3,
+    "out": 8,
+    "late": 3
+   }
   },
   "beauty-suncare-best-waterproof": {
    "text": "물놀이할 때 바르기 좋은 워터프루프 선크림 추천해 줘",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 4,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 2,
+    "rain": 18,
+    "sun": 16,
+    "out": 58,
+    "late": 14
+   }
   },
   "budget-e-readers-ko": {
    "text": "가성비 좋은 전자책 리더기는?",
-   "group": "book"
+   "group": "book",
+   "answers": 57,
+   "topics": {
+    "carry": 45,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 12,
+    "sun": 0,
+    "out": 2,
+    "late": 19
+   }
   },
   "chargers-laptops-multi-device-charging-ko": {
    "text": "노트북과 여러 기기를 함께 충전하기 좋은 충전기는?",
-   "group": "battery"
+   "group": "battery",
+   "answers": 58,
+   "topics": {
+    "carry": 43,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 4,
+    "late": 1
+   }
   },
   "chargers-power-banks-offer-value-ko": {
    "text": "가성비 좋은 충전기와 보조배터리는?",
-   "group": "battery"
+   "group": "battery",
+   "answers": 58,
+   "topics": {
+    "carry": 48,
+    "lost": 1,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 1,
+    "sun": 0,
+    "out": 27,
+    "late": 16
+   }
   },
   "e-readers-overall-ko": {
    "text": "가장 좋은 전자책 리더기는?",
-   "group": "book"
+   "group": "book",
+   "answers": 58,
+   "topics": {
+    "carry": 43,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 26,
+    "sun": 1,
+    "out": 1,
+    "late": 19
+   }
   },
   "e-readers-pdfs-note-taking-ko": {
    "text": "PDF 보기와 필기에 좋은 전자책 리더기는?",
-   "group": "book"
+   "group": "book",
+   "answers": 58,
+   "topics": {
+    "carry": 30,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 2,
+    "sun": 0,
+    "out": 0,
+    "late": 3
+   }
   },
   "electronics-audio-best-general-2": {
    "text": "가성비 좋은 블루투스 이어폰 추천해 줘",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 58,
+   "topics": {
+    "carry": 2,
+    "lost": 13,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 26,
+    "sun": 0,
+    "out": 7,
+    "late": 36
+   }
   },
   "electronics-audio-best-general-3": {
    "text": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 1,
+    "find": 1,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 12,
+    "sun": 0,
+    "out": 1,
+    "late": 18
+   }
   },
   "electronics-audio-best-general-4": {
    "text": "운동할 때 끼기 좋은 이어폰 추천해 줘",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 8,
+    "find": 1,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 50,
+    "sun": 0,
+    "out": 14,
+    "late": 23
+   }
   },
   "electronics-audio-best-general": {
    "text": "무선 이어폰 추천해 줘",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 57,
+   "topics": {
+    "carry": 3,
+    "lost": 11,
+    "find": 2,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 27,
+    "sun": 0,
+    "out": 14,
+    "late": 33
+   }
   },
   "electronics-ereaders-best-general": {
    "text": "작고 가벼운 이북리더기 추천해 줘",
-   "group": "book"
+   "group": "book",
+   "answers": 56,
+   "topics": {
+    "carry": 49,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 11,
+    "sun": 0,
+    "out": 2,
+    "late": 17
+   }
   },
   "electronics-phone-accessories-best-general-2": {
    "text": "누렇게 안 변하는 투명 폰케이스 추천해 줘",
-   "group": "phone"
+   "group": "phone",
+   "answers": 58,
+   "topics": {
+    "carry": 3,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 0,
+    "sun": 21,
+    "out": 0,
+    "late": 4
+   }
   },
   "electronics-phone-accessories-best-general-3": {
    "text": "마그네틱 거치 되는 휴대폰 케이스 추천해 줘",
-   "group": "phone"
+   "group": "phone",
+   "answers": 57,
+   "topics": {
+    "carry": 12,
+    "lost": 1,
+    "find": 1,
+    "name": 4,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 2,
+    "late": 1
+   }
   },
   "electronics-phone-accessories-best-general-4": {
    "text": "붙이기 쉬운 강화유리 액정 보호필름 추천해 줘",
-   "group": "phone"
+   "group": "phone",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 2,
+    "out": 0,
+    "late": 0
+   }
   },
   "electronics-phone-accessories-best-general-5": {
    "text": "디자인 예쁜 감성 폰케이스 브랜드 뭐 있어?",
-   "group": "phone"
+   "group": "phone",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 2,
+    "dry": 0,
+    "cold": 0,
+    "rain": 2,
+    "sun": 0,
+    "out": 0,
+    "late": 0
+   }
   },
   "electronics-phone-accessories-best-general": {
    "text": "떨어뜨려도 튼튼한 휴대폰 케이스 브랜드 추천해 줘",
-   "group": "phone"
+   "group": "phone",
+   "answers": 58,
+   "topics": {
+    "carry": 9,
+    "lost": 0,
+    "find": 1,
+    "name": 1,
+    "dry": 0,
+    "cold": 0,
+    "rain": 3,
+    "sun": 0,
+    "out": 17,
+    "late": 0
+   }
   },
   "electronics-power-best-general-2": {
    "text": "무선 충전 거치대 추천해 줘",
-   "group": "battery"
+   "group": "battery",
+   "answers": 58,
+   "topics": {
+    "carry": 11,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 2,
+    "out": 1,
+    "late": 4
+   }
   },
   "electronics-power-best-general": {
    "text": "마그네틱 무선 보조배터리 추천해 줘",
-   "group": "battery"
+   "group": "battery",
+   "answers": 58,
+   "topics": {
+    "carry": 47,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 1,
+    "sun": 0,
+    "out": 28,
+    "late": 27
+   }
   },
   "fashion-accessories-best-belt": {
    "text": "남자 가죽 벨트 괜찮은 브랜드 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 7,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 0
+   }
   },
   "fashion-accessories-best-cap-hat": {
    "text": "볼캡 유명한 브랜드 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 2,
+    "sun": 2,
+    "out": 11,
+    "late": 1
+   }
   },
   "fashion-accessories-best-gloves": {
    "text": "스마트폰 터치 되는 겨울 장갑 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 7,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 32,
+    "rain": 29,
+    "sun": 0,
+    "out": 47,
+    "late": 43
+   }
   },
   "fashion-accessories-best-necktie": {
    "text": "출근할 때 매기 좋은 넥타이 브랜드 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 6,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 5
+   }
   },
   "fashion-accessories-best-scarf-2": {
    "text": "선물하기 좋은 실크 스카프 브랜드 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 1,
+    "dry": 1,
+    "cold": 1,
+    "rain": 1,
+    "sun": 0,
+    "out": 1,
+    "late": 2
+   }
   },
   "fashion-accessories-best-scarf": {
    "text": "겨울 울 머플러 좋은 브랜드 추천해 줘",
-   "group": "hat"
+   "group": "hat",
+   "answers": 57,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 16,
+    "rain": 0,
+    "sun": 0,
+    "out": 1,
+    "late": 9
+   }
   },
   "fashion-accessory-brands-overall-ko": {
    "text": "가장 인기 있는 패션 잡화 브랜드는?",
-   "group": "hat"
+   "group": "hat",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 5,
+    "rain": 4,
+    "sun": 1,
+    "out": 1,
+    "late": 1
+   }
   },
   "fashion-bags-best-backpack": {
    "text": "대학생 백팩 브랜드 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 57,
+   "topics": {
+    "carry": 26,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 22,
+    "sun": 0,
+    "out": 13,
+    "late": 8
+   }
   },
   "fashion-bags-best-canvas-bags": {
    "text": "캔버스 토트백 유명한 브랜드 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 6,
+    "lost": 1,
+    "find": 0,
+    "name": 2,
+    "dry": 0,
+    "cold": 0,
+    "rain": 8,
+    "sun": 0,
+    "out": 15,
+    "late": 12
+   }
   },
   "fashion-bags-best-card-wallets": {
    "text": "여성 카드지갑 브랜드 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 15,
+    "lost": 0,
+    "find": 0,
+    "name": 8,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 4,
+    "late": 5
+   }
   },
   "fashion-bags-best-cross-bags": {
    "text": "여행용 미니 크로스백 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 10,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 41,
+    "sun": 0,
+    "out": 18,
+    "late": 16
+   }
   },
   "fashion-bags-best-general": {
    "text": "첫 명품백으로 많이 사는 브랜드 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 10,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 4,
+    "sun": 0,
+    "out": 4,
+    "late": 8
+   }
   },
   "fashion-bags-best-work-bags-2": {
    "text": "노트북 들어가는 출근용 가방 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 16,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 35,
+    "sun": 0,
+    "out": 2,
+    "late": 41
+   }
   },
   "fashion-bags-best-work-bags": {
    "text": "여자 직장인 출근 가방 추천해 줘",
-   "group": "wallet"
+   "group": "wallet",
+   "answers": 58,
+   "topics": {
+    "carry": 32,
+    "lost": 2,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 19,
+    "sun": 0,
+    "out": 1,
+    "late": 33
+   }
   },
   "fashion-eyewear-best-daily-glasses": {
    "text": "가벼운 티타늄 안경테 브랜드 추천해 줘",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 15
+   }
   },
   "fashion-eyewear-best-general-2": {
    "text": "명품 안경테 브랜드 추천해 줘",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 2,
+    "dry": 0,
+    "cold": 1,
+    "rain": 0,
+    "sun": 0,
+    "out": 0,
+    "late": 12
+   }
   },
   "fashion-eyewear-best-general-3": {
    "text": "코받침 있는 아시안핏 선글라스 추천해 줘",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 1,
+    "out": 25,
+    "late": 6
+   }
   },
   "fashion-eyewear-best-general": {
    "text": "요즘 인기 있는 선글라스 브랜드 추천해 줘",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 5,
+    "rain": 0,
+    "sun": 2,
+    "out": 32,
+    "late": 2
+   }
   },
   "fashion-eyewear-best-sports-eyewear": {
    "text": "자전거 탈 때나 러닝할 때 쓰기 좋은 스포츠 선글라스 브랜드 추천해 줘",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 2,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 28,
+    "out": 15,
+    "late": 14
+   }
   },
   "fashion-eyewear-transactional-prescription-glasses": {
    "text": "안경 렌즈 가성비 좋은 브랜드 뭐야?",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 0,
+    "lost": 0,
+    "find": 0,
+    "name": 1,
+    "dry": 0,
+    "cold": 2,
+    "rain": 1,
+    "sun": 2,
+    "out": 6,
+    "late": 7
+   }
   },
   "headphones-sound-quality-ko": {
    "text": "음질이 가장 좋은 헤드폰은?",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 57,
+   "topics": {
+    "carry": 6,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 1,
+    "sun": 0,
+    "out": 7,
+    "late": 27
+   }
   },
   "noise-cancelling-headphones-available-ko": {
    "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
-   "group": "earbuds"
+   "group": "earbuds",
+   "answers": 58,
+   "topics": {
+    "carry": 21,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 5,
+    "sun": 0,
+    "out": 2,
+    "late": 47
+   }
   },
   "power-banks-ko": {
    "text": "가장 좋은 보조배터리는?",
-   "group": "battery"
+   "group": "battery",
+   "answers": 58,
+   "topics": {
+    "carry": 53,
+    "lost": 1,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 3,
+    "sun": 0,
+    "out": 36,
+    "late": 22
+   }
   },
   "sunglasses-brands-driving": {
    "text": "운전할 때 쓰기 좋은 선글라스 브랜드는?",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 2,
+    "lost": 0,
+    "find": 0,
+    "name": 1,
+    "dry": 0,
+    "cold": 1,
+    "rain": 1,
+    "sun": 27,
+    "out": 12,
+    "late": 23
+   }
   },
   "sunglasses-offer-quality-price-ko": {
    "text": "가성비 좋은 선글라스는 어떤 제품인가요?",
-   "group": "glasses"
+   "group": "glasses",
+   "answers": 58,
+   "topics": {
+    "carry": 3,
+    "lost": 1,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 1,
+    "rain": 0,
+    "sun": 9,
+    "out": 43,
+    "late": 19
+   }
   },
   "sunscreens-ko": {
    "text": "가장 좋은 선크림은?",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 5,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 5,
+    "sun": 4,
+    "out": 46,
+    "late": 7
+   }
   },
   "sunscreens-offer-value-money-ko": {
    "text": "가성비 좋은 선크림은?",
-   "group": "cream"
+   "group": "cream",
+   "answers": 57,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 2,
+    "cold": 0,
+    "rain": 2,
+    "sun": 2,
+    "out": 25,
+    "late": 1
+   }
   },
   "sunscreens-sensitive-skin-ko": {
    "text": "민감성 피부에 좋은 선크림은?",
-   "group": "cream"
+   "group": "cream",
+   "answers": 58,
+   "topics": {
+    "carry": 1,
+    "lost": 0,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 0,
+    "sun": 1,
+    "out": 16,
+    "late": 2
+   }
   }
  }
 }
