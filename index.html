@@ -52,6 +52,8 @@ main{overflow-y:auto;overscroll-behavior:contain}
 h1{font-weight:800;letter-spacing:-.03em;line-height:1.2;font-size:clamp(33px,10vw,42px)}
 h1 span{position:relative}
 h1 span::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#f0633e;right:-13px;top:-1px}
+#toast{position:fixed;z-index:5;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));width:min(100% - 32px,448px);display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#f6f4ee;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgb(15 76 74/.35)}#toast.low{top:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px))}#toast[hidden]{display:none}#toast span{flex:1}#toast button{flex:none;min-height:40px;font-weight:800;text-decoration:underline;text-underline-offset:4px;color:#ffd9b8}
+.it.fresh .hit{animation:fr 1.1s ease-in-out 3}@keyframes fr{50%{fill:rgb(63 127 120/.38)}}
 #stand{position:relative;margin:4px -6px 0}#shelf{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
 .it{cursor:pointer;outline:none}.it:focus-visible .hit{stroke:var(--hot);stroke-width:4}
 .it .art,.it .gap{transition:opacity .28s,transform .34s cubic-bezier(.3,1.3,.5,1)}
@@ -208,6 +210,7 @@ a.b{color:inherit;text-decoration:none}a.b.on{color:var(--bg)}
 .prog{height:10px;border-radius:5px;background:var(--line);margin:18px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
 .chg{position:relative;cursor:pointer;border-radius:10px}.chg::after{content:"";position:absolute;right:-3px;bottom:0;width:18px;height:18px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 6.5h2l1-1.5h4l1 1.5h2v6.500H4z' fill='none' stroke='%23f6f4ee' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='9.500' r='1.700' fill='%23f6f4ee'/%3E%3C/svg%3E") center/18px}
 </style>
+<div id="toast" role="status" hidden></div>
 <nav class="tab" aria-label="메뉴"><button data-t="today">오늘</button><button data-t="mapv">지도</button><button data-t="mine">내 물건</button><button data-t="log">기록</button></nav>
 </div>
 <dialog id="sheet"></dialog>
@@ -312,7 +315,7 @@ function fresh(){
 const hr=h=>{h=+h;const a=h<5||h>=21?'밤':h<12?'아침':h<18?'낮':'저녁';return a+' '+((h%12)||12)+'시'};
 const need=t=>({always:1,rain:st.cond.rain!=='',dry:st.cond.dry,cold:st.cond.cold,sun:st.cond.sun,late:1})[t.w];
 const why=t=>({always:'매일',rain:st.cond.rain===''?'비 올 때':(st.wx&&+st.cond.rain===st.wx.h[0][0]?'지금':hr(st.cond.rain))+(st.cond.snow?' 눈':' 비'),dry:st.wx?.H&&st.cond.dry?`습도 ${st.wx.H}%`:'건조함',cold:st.cond.ap!=null&&st.cond.cold?`체감 ${st.cond.ap}°`:'추움',sun:'햇볕',late:hr(st.cond.home.slice(0,2))+' 귀가'})[t.w];
-const pickToday=()=>st.things.filter(need).slice(0,7).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
+const pickToday=()=>st.things.filter(need).map(t=>({id:t.id,n:t.n,k:t.k,y:why(t)}));
 function newDay(){st.day={date:key(now()),ph:'out',items:pickToday(),off:[],where:'',tout:0,tback:0,seen:{},trail:[]};save()}
 /* 아직 돌아오지 않았으면 날이 바뀌어도 그대로 둔다 */
 function check(){const k=key(now());if(!st.day||(st.day.date!==k&&!['away','back'].includes(st.day.ph))){newDay();return true}}
@@ -343,7 +346,7 @@ function cabinet(cells,W,H,o={}){
 let shW=0,shH=0;
 let came=[];
 function build(){
-  const D=st.day,e=$('stand'),W=shW=e.clientWidth||354,H=shH=e.clientHeight||240;
+  const D=st.day,e=$('stand'),many=D.items.length+(D.ph==='out'?1:0);e.style.minHeight=many>8?Math.ceil(many/4)*98+40+'px':'';const W=shW=e.clientWidth||354,H=shH=e.clientHeight||240;
   $('shelf').setAttribute('viewBox',`0 0 ${W} ${H}`);$('shelf').innerHTML=cabinet([...D.items,...(D.ph==='out'?[{plus:1}]:[])],W,H,{air,top:air==='snow'?30:16,foot:air==='cold'?25:15});
   for(const i of came)$('shelf').querySelector(`[data-id="${i}"]`)?.classList.add('in');came=[];paint()}
 new ResizeObserver(()=>{const e=$('stand');if(st&&e.clientWidth&&(Math.abs(e.clientWidth-shW)>1||Math.abs(e.clientHeight-shH)>1))build()}).observe($('stand'));
@@ -694,19 +697,23 @@ function habit(D){const w=dow(D.date),c={};for(const[k,r]of Object.entries(st.re
 
 function choose(today){
   const have=new Set(today?st.day.items.map(t=>t.id):[]),mine=today?st.things.filter(t=>!have.has(t.id)):[],used=new Set(st.things.map(t=>t.k)),neu=Object.keys(ART).filter(k=>k!=='tag'&&!used.has(k));
-  sheet.innerHTML=`<h2>${today?'오늘 하나 더':'물건 더하기'}</h2>
+  sheet.innerHTML=`<h2>${today?'오늘 하나 더':'물건 더하기'}</h2>${today&&mine.length?'<p class="sub">내 물건에 있는 것을 누르면 오늘만 올라옵니다.</p>':''}
   ${mine.length?`<div class="pickg">${mine.map(t=>`<button data-i="${t.id}">${thumb(t.k)}${esc(t.n)}</button>`).join('')}</div>`:''}
   <div class="newr"><div id="pv">${thumb('tag')}</div><input type="text" id="nn" maxlength="10" placeholder="물건 이름" aria-label="물건 이름" autocomplete="off"></div>
   <p class="sub" id="pvt" role="status">이름을 쓰면 그림이 바뀝니다. 내 물건을 찍으면 진짜 모습 그대로 놓입니다.</p>
   <div class="two"><label class="b on">내 물건 찍기<input type="file" id="shot" accept="image/*"></label><button class="b" data-n>그림으로 넣기</button></div>
-  <h2 class="sm">그림에서 고르기</h2><div class="pickg four">${neu.map(k=>`<button data-k="${k}">${thumb(k)}${ART[k].n}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
+  <h2 class="sm">그림에서 고르기</h2><p class="sub" style="font-size:15px">새로 넣은 것은 내 물건에도 남고, 매일 진열장에 나옵니다.</p><div class="pickg four">${neu.map(k=>`<button data-k="${k}">${thumb(k)}${ART[k].n}</button>`).join('')}</div><button class="lk" data-c>닫기</button>`;
   $('nn').oninput=()=>{const v=$('nn').value.trim(),k=guess(v);$('pv').innerHTML=thumb(k);$('pvt').textContent=!v?'이름을 쓰면 그림이 바뀝니다. 내 물건을 찍으면 진짜 모습 그대로 놓입니다.':k==='tag'?'맞는 그림이 아직 없습니다. 찍으면 진짜 모습으로 놓입니다.':'이 그림으로 놓입니다. 내 것과 똑같이 하려면 찍어 주세요.'};
   $('shot').onchange=e=>photo(e.target.files[0],{n:$('nn').value.trim(),today});
   sheet.onclick=e=>{const b=e.target.closest('button');if(e.target===sheet)return sheet.close();if(!b)return;
     if(b.dataset.i)put(st.things.find(t=>t.id===+b.dataset.i),today);else if(b.dataset.k)make(ART[b.dataset.k].n,b.dataset.k,today);
     else if('n'in b.dataset){const v=$('nn').value.trim();v?make(v,guess(v),today):$('nn').focus()}else sheet.close()};
   if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
-function put(t,today){if(today){const D=st.day;if(D.items.length<7)came=[t.id],D.items.push({id:t.id,n:t.n,k:t.k,y:need(t)?why(t):'오늘만',own:1})}else resync();save();build();things();sheet.close()}
+function put(t,today){const D=st.day;if(today){came=[t.id];D.items.push({id:t.id,n:t.n,k:t.k,y:need(t)?why(t):'오늘만',own:1})}else resync();const now=D.items.some(x=>x.id===t.id);came=now?[t.id]:[];save();build();things();sheet.close();
+  toast(t,`${ro(t.n,'을','를')} 넣었습니다. ${D.ph!=='out'?'내 물건에 있고, 다음에 나갈 때부터 진열장에 나옵니다.':!now?`내 물건에 있고, ${WHEN[t.w]} 진열장에 나옵니다.`:need(t)?'오늘 진열장과 내 물건에 있습니다.':'오늘 진열장에만 올렸습니다.'}`);
+  const g=document.querySelector(tab==='mine'?`#things [data-i="${t.id}"]`:`#shelf [data-id="${t.id}"]`);g?.classList.add('fresh');g?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+/* 넣은 뒤 어디로 갔는지 알려 준다 */
+let tot=0;function toast(t,x){const e=$('toast');e.innerHTML=`<span>${esc(x)}</span><button>언제 챙길지</button>`;e.className=tab==='mine'?'low':'';e.hidden=false;e.onclick=()=>e.hidden=true;clearTimeout(tot);tot=setTimeout(()=>e.hidden=true,6000);e.querySelector('button').onclick=()=>{e.hidden=true;item(t.id)}}
 function make(n,k,today){const t={id:st.next++,n,k,w:'always'};st.things.push(t);put(t,today)}
 
 /* 사진에서 물건만 오려 내기. 모두 이 기기 안에서 한다. */
@@ -774,7 +781,7 @@ async function photo(f,o){
 /* 아직 나가기 전이면 바뀐 설정을 오늘 선반에 바로 반영 */
 function resync(){const D=st.day;if(D.ph!=='out')return;const old=D.items,ids=new Set(old.map(t=>t.id)),own=old.filter(t=>t.own&&st.things.some(x=>x.id===t.id)),p=pickToday(),
     keep=old.filter(t=>p.some(x=>x.id===t.id)||own.includes(t)).map(t=>p.find(x=>x.id===t.id)?{...p.find(x=>x.id===t.id),own:t.own}:{...t,y:'오늘만'});
-  D.items=[...keep,...p.filter(t=>!ids.has(t.id))].slice(0,7);came=D.items.filter(t=>!ids.has(t.id)).map(t=>t.id);D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
+  D.items=[...keep,...p.filter(t=>!ids.has(t.id))];came=D.items.filter(t=>!ids.has(t.id)).map(t=>t.id);D.off=D.off.filter(i=>D.items.some(t=>t.id===i));build()}
 
 /* 그 물건을 잃어버린 날들. 최근 것부터 */
 const lostOf=n=>[...Object.entries(st.rec).filter(([,q])=>q.lost.some(i=>i.n===n)).map(([d,q])=>({d,w:q.where,ok:q.found,rec:1})),...st.finds.filter(h=>h.t===n).map(h=>({d:h.d,w:h.n,ok:1}))].sort((a,b)=>b.d.localeCompare(a.d)),
@@ -809,7 +816,7 @@ const FIT={rain:['bag'],cold:['gloves','scarf','hat'],dry:['lipbalm','cream'],su
 const topic=w=>w==='always'?'carry':w,dot=d=>+d.slice(5,7)+'.'+ +d.slice(8),span=()=>`${dot(ai.from)}~${dot(ai.to)} 주`,
  told=(k,w)=>{const g=ai?.groups[PAIR[k]],c=g?.topics[topic(w)];return c?`AI의 ${GN[PAIR[k]]} 답변 ${g.answers}편 중 ${c}편에 ‘${TOLD[w]}’ 이야기. 출처 <a href="${G}c/${ai.categories[PAIR[k]]}" target="_blank" rel="noopener">GenRank.com</a>, ${span()}`:''};
 let last='',offer=null;
-function pickTip(){const D=st.day;if(!ai||D.ph!=='out'||D.items.length>6)return null;const have=new Set([...st.things,...D.items].map(t=>t.k)),l=[];
+function pickTip(){const D=st.day;if(!ai||D.ph!=='out'||D.items.length>14)return null;const have=new Set([...st.things,...D.items].map(t=>t.k)),l=[];
   for(const t of st.things)have.add(guess(t.n));
   for(const w in FIT)if(need({w})&&!D.asked?.includes(w))for(const k of FIT[w]){const g=ai.groups[PAIR[k]],c=g?.topics[w]||0;if(c>=10&&!have.has(k)&&!st.skip.includes(w+k))l.push({w,k,r:c/g.answers+(w===last?2:0)+(w==='late'?0:1)})}
   return l.sort((a,b)=>b.r-a.r)[0]||null}
