@@ -2,7 +2,7 @@
 import { st, save, $, esc } from './store.js';
 import { sheet } from './sheet.js';
 import * as G from './genrank.js';
-import { SUBWAY, POLICE, compare, headline } from './real.js';
+import { SUBWAY, POLICE, compare, headline, walletAsk } from './real.js';
 import { ics, gcal, tag } from './make.js';
 
 const close = '<button class="b on" data-a="x">닫기</button>';
@@ -14,12 +14,12 @@ export function teaser(plan) {
   const a = G.data && G.tb.wallet?.at.subway; if (!a?.of) return '';
   const out = plan.includes('subway');
   const head = out ? '지하철에선 지갑도 확인.' : '지하철 분실 1위는 지갑.';
-  const more = a.n ? `AI의 지갑 답변 ${a.of}편 중 ${a.n}편만 지하철을 말해요.` : out ? `분실 1위인데 AI 답변 ${a.of}편엔 지하철이 없어요.` : `AI의 지갑 답변 ${a.of}편엔 지하철이 없어요.`;
+  const w = walletAsk(G.tb).noun, more = a.n ? `AI의 ${w} 답변 ${a.of}편 중 ${a.n}편만 지하철을 말해요.` : out ? `분실 1위인데 AI의 ${w} 답변 ${a.of}편엔 지하철이 없어요.` : `AI의 ${w} 답변 ${a.of}편엔 지하철이 없어요.`;
   return `<button class="real" data-cmp><span><b>${head}</b> ${more}</span><em>비교</em></button>`;
 }
 export function compareSheet() {
   const o = G.data?.all.outside; if (!o) return;
-  sheet(`<h2>지하철에서 제일 많이 잃는 건 지갑이에요</h2><p class="sub">${headline(G.tb)}</p>${compare(G.tb)}
+  sheet(`<h2>지하철에서 제일 많이 잃는 건 지갑이에요</h2><p class="sub">${headline(G.tb)}${walletAsk(G.tb).slug ? ` ${G.askLink(walletAsk(G.tb).slug, '이 질문 보기')}` : ''}</p>${compare(G.tb)}
     <p class="found">밖에서 쓰는 곳을 말한 AI 답변 <b>${G.num(o.n)}편</b> 가운데, 잃어버렸을 때 찾는 법까지 말한 답은 <b>${G.num(o.find)}편</b>이에요.</p>
     <div class="two"><button class="b" data-a="metro">두고 내렸다면</button>${close}</div><p class="sub src">${sources()}</p>`, { metro: centerSheet });
 }

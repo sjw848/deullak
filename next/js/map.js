@@ -136,7 +136,7 @@ const draw = {
     line(h.line.map(xy), '#fff', 9); line(h.line.map(xy), '#9fb0a9', 4); if (n) line(h.line.filter(p => p[0] >= a && p[0] <= z).map(xy), '#d94c28', 6);
     const flat = !pts(h.stops).length;                    // 자리를 하나도 안 찍었으면 지도 대신 창을 크게
     h.stops.forEach((s, x) => { if (s.la == null) return; if (i ? i === x + 1 : s === B) return drop(s, h.item.k, s.n, i ? 'q' : ''); tag(s, H.alive(h, x) ? '' : 'off'); });
-    const edit = h.plain && !h.ex ? lk('edit', '들른 곳 고치기') : '', nick = s => /^머문 곳 \d+$/.test(s?.n) ? lk('name', '이름 붙이기') : '', top = `${it} 찾기`, count = n, un = h.log.length ? lk('undo', '한 번 되돌리기') : '', where = pts(H.rest(h));
+    const edit = h.plain && !h.ex ? lk('edit', '들른 곳 고치기') : '', nick = s => s?.la != null && /^머문 곳 \d+$/.test(s.n) ? lk('name', '이름 붙이기') : '', top = `${it} 찾기`, count = n, un = h.log.length ? lk('undo', '한 번 되돌리기') : '', where = pts(H.rest(h));
     if (i) {
       const s = h.stops[i - 1], w = !s.ride ? `${s.n}에서 나올 때` : s.stay === undefined ? '차에서 내릴 때' : `${s.n}에서 내릴 때`;
       return { top, count, list: flat, fit: where, html: `${strip(i)}<h2 class="q">${esc(w)}, ${josa(it, '이', '가')} 있었나요?</h2>

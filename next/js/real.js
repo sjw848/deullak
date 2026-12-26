@@ -14,9 +14,15 @@ export const SUBWAY = {
 };
 const at = (tb, k) => tb[k]?.at.subway || null;          // 0편도 값이다. 묻지 않은 물건만 null
 export const rows = tb => [...SUBWAY.top.map(([k, n, real]) => ({ k, n, real, ai: at(tb, k) })), { k: 'earbuds', n: '이어폰', real: null, ai: at(tb, 'earbuds') }];
+/* 지갑 답이 어느 질문에서 나왔는지. 질문이 하나면 그 말과 주소를, 여럿이면 주소 없이 개수를 말한다 */
+export function walletAsk(tb) {
+  const w = tb.wallet, n = w?.qs?.length || 0, said = n === 1 && w.asks ? w.asks[0].replace(/\s*추천해\s*줘[?.]?$/, '') : '';
+  return { n, said, slug: n === 1 ? w.qs[0] : '', noun: said.match(/\S*지갑/)?.[0] || '지갑' };
+}
 export function headline(tb) {
   const a = at(tb, 'wallet'); if (!a?.of) return '';
-  return a.n ? `AI가 지갑을 추천한 답 ${a.of}편 중 지하철 얘기는 ${a.n}편${a.n * 10 < a.of ? '뿐' : ''}이에요.` : `AI가 지갑을 추천한 답 ${a.of}편에는 지하철 얘기가 한 번도 없어요.`;
+  const q = walletAsk(tb), from = q.said ? `AI에게 ‘${q.said}’${josa(q.said, '을', '를').slice(q.said.length)} 물은 답 ${a.of}편` : q.n > 1 ? `AI에게 지갑을 물은 질문 ${q.n}개의 답 ${a.of}편` : `AI가 지갑을 추천한 답 ${a.of}편`;
+  return a.n ? `${from} 중 지하철 얘기는 ${a.n}편${a.n * 10 < a.of ? '뿐' : ''}이에요.` : `${from}에는 지하철 얘기가 한 번도 없어요.`;
 }
 /* 경찰민원24의 주운 물건 검색 */
 export const POLICE = 'https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcptId=MW-201';
@@ -24,7 +30,9 @@ export const POLICE = 'https://minwon24.police.go.kr/cvlcpt/cvlcptAply.do?cvlcpt
 export function compare(tb) {
   const r = rows(tb), mr = Math.max(...r.map(x => x.real || 0)), ma = Math.max(...r.map(x => x.ai ? x.ai.n / x.ai.of : 0)), num = n => n.toLocaleString('ko');
   const bar = v => `<i aria-hidden="true"><u style="width:${(v * 100).toFixed(1)}%"></u></i>`;
-  return `<table class="cmp"><thead><tr><td></td><th scope="col">실제 접수<small>${SUBWAY.year}년 서울 지하철</small></th><th scope="col">AI 답변<small>‘지하철’을 말한 답</small></th></tr></thead><tbody>${r.map(x => `<tr${x.k === 'wallet' ? ' class="hot"' : ''}><th scope="row">${x.n}</th><td>${x.real ? `<b>${num(x.real)}건</b>${bar(x.real / mr)}` : '<span>발표에 없음</span>'}</td><td>${x.ai ? `<b>${num(x.ai.of)}편 중 ${num(x.ai.n)}편</b>${bar(ma ? x.ai.n / x.ai.of / ma : 0)}` : '<span>묻지 않음</span>'}</td></tr>`).join('')}</tbody></table>`;
+  /* 센 숫자를 누르면 GenRank.com의 그 질문이 열린다. 질문이 여럿이면 가장 많이 말한 질문 */
+  const asked = (x, say) => { const s = (x.k === 'wallet' && walletAsk(tb).slug) || x.ai.slug; return s ? `<a href="https://www.genrank.com/ko-kr/q/${s}" target="_blank" rel="noopener">${say}</a>` : say; };
+  return `<table class="cmp"><thead><tr><td></td><th scope="col">실제 접수<small>${SUBWAY.year}년 서울 지하철</small></th><th scope="col">AI 답변<small>‘지하철’을 말한 답</small></th></tr></thead><tbody>${r.map(x => `<tr${x.k === 'wallet' ? ' class="hot"' : ''}><th scope="row">${x.n}</th><td>${x.real ? `<b>${num(x.real)}건</b>${bar(x.real / mr)}` : '<span>발표에 없음</span>'}</td><td>${x.ai ? `<b>${asked(x, `${num(x.ai.of)}편 중 ${num(x.ai.n)}편`)}</b>${bar(ma ? x.ai.n / x.ai.of / ma : 0)}` : '<span>묻지 않음</span>'}</td></tr>`).join('')}</tbody></table>`;
 }
 
 /* ---------- 버스·택시에 두고 내렸을 때. 서울 것만 확인했다. 다른 지역 번호는 확인하지 못해 적지 않는다. */

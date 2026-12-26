@@ -87,6 +87,14 @@ export function finish(t, all) { t.kept = taken(t).filter(i => i.home).map(i => 
 /* 누르기 전으로. 하나씩 확인해 둔 것은 남긴다. 다 확인해서 저절로 끝났으면 처음부터 */
 export function unfinish(t) { const k = t.kept || [], all = k.length === taken(t).length; t.ph = 'back'; for (const i of t.items) { delete i.home; delete i.found; if (!all && k.includes(i.id)) i.home = true; } }
 
+/* 위치 기록 지우기: 지나온 길, 저장한 장소, 기록에 남은 곳의 좌표까지. 곳 이름은 기록으로 남긴다 */
+export function forgetPlaces() {
+  const blind = o => { if (o) { delete o.la; delete o.ln; } };
+  for (const t of [...st.trips, ...(st.trip ? [st.trip] : [])]) { t.trail = []; for (const s of t.stops || []) blind(s); for (const i of t.items) blind(i.found); }
+  for (const f of st.finds) blind(f);
+  st.places = [];
+}
+
 /* 찾음: 그 외출의 그 물건 하나만 */
 export function found(trip, item, place) {
   const at = place ? { n: place.n, la: place.la, ln: place.ln, t: Date.now() } : { n: '', t: Date.now() };
