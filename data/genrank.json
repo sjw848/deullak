@@ -1,9 +1,9 @@
 {
  "source": "GenRank.com",
- "updated": "2026-12-26T11:36:41.980Z",
+ "updated": "2026-12-28T01:08:40.043Z",
  "from": "2026-11-01",
- "to": "2026-12-20",
- "weeks": 8,
+ "to": "2026-12-27",
+ "weeks": 9,
  "complete": true,
  "categories": {
   "battery": "products-electronics-power",
@@ -47,203 +47,203 @@
   "bed": "침대"
  },
  "all": {
-  "answers": 3296,
+  "answers": 3638,
   "topics": {
-   "carry": 634,
-   "lost": 49,
+   "carry": 696,
+   "lost": 52,
    "find": 6,
-   "name": 29,
+   "name": 30,
    "dry": 9,
-   "cold": 106,
-   "rain": 393,
-   "sun": 155,
-   "out": 694,
-   "late": 663
+   "cold": 114,
+   "rain": 426,
+   "sun": 166,
+   "out": 755,
+   "late": 725
   },
   "places": {
-   "subway": [106, 3296, 11],
-   "bus": [57, 3296, 5],
-   "train": [11, 3296, 2],
-   "plane": [141, 3296, 4],
-   "car": [249, 3238, 7],
-   "cafe": [51, 3296, 1],
-   "food": [3, 3296, 0],
-   "office": [330, 3122, 10],
-   "school": [70, 3239, 1],
-   "library": [48, 3296, 0],
-   "gym": [42, 3296, 6],
-   "sea": [106, 3238, 1],
-   "hill": [165, 3296, 9],
-   "hotel": [3, 3296, 0],
-   "desk": [121, 3296, 0],
-   "bed": [77, 3296, 3]
+   "subway": [117, 3638, 11],
+   "bus": [58, 3638, 5],
+   "train": [11, 3638, 2],
+   "plane": [161, 3638, 4],
+   "car": [281, 3574, 7],
+   "cafe": [55, 3638, 1],
+   "food": [3, 3638, 0],
+   "office": [357, 3446, 10],
+   "school": [77, 3575, 1],
+   "library": [53, 3638, 0],
+   "gym": [46, 3638, 7],
+   "sea": [116, 3574, 1],
+   "hill": [175, 3638, 9],
+   "hotel": [4, 3638, 0],
+   "desk": [131, 3638, 0],
+   "bed": [81, 3638, 3]
   },
   "outside": {
-   "n": 1030,
-   "lost": 32,
+   "n": 1138,
+   "lost": 33,
    "find": 0
   }
  },
  "groups": {
   "hat": {
-   "answers": 463,
+   "answers": 511,
    "topics": {
     "carry": 7,
     "lost": 7,
     "find": 0,
-    "name": 8,
+    "name": 9,
     "dry": 1,
-    "cold": 71,
-    "rain": 40,
+    "cold": 77,
+    "rain": 43,
     "sun": 3,
-    "out": 64,
-    "late": 62
+    "out": 70,
+    "late": 71
    },
    "places": {
-    "subway": [1, 463, 1],
-    "bus": [6, 463, 0],
-    "car": [7, 463, 1],
-    "office": [96, 405, 2],
-    "school": [11, 463, 0],
-    "gym": [1, 463, 0],
-    "sea": [2, 463, 0],
-    "hill": [34, 463, 4]
+    "subway": [1, 511, 1],
+    "bus": [7, 511, 0],
+    "car": [10, 511, 1],
+    "office": [105, 447, 2],
+    "school": [14, 511, 0],
+    "gym": [1, 511, 0],
+    "sea": [2, 511, 0],
+    "hill": [38, 511, 4]
    },
    "outside": {
-    "n": 132,
+    "n": 148,
     "lost": 6,
     "find": 0
    }
   },
   "wallet": {
-   "answers": 463,
+   "answers": 511,
    "topics": {
-    "carry": 126,
-    "lost": 3,
+    "carry": 138,
+    "lost": 4,
     "find": 0,
     "name": 10,
     "dry": 0,
-    "cold": 5,
-    "rain": 134,
+    "cold": 6,
+    "rain": 147,
     "sun": 0,
-    "out": 63,
-    "late": 128
+    "out": 70,
+    "late": 139
    },
    "places": {
-    "subway": [15, 463, 1],
-    "bus": [8, 463, 0],
-    "plane": [5, 463, 0],
-    "car": [2, 463, 1],
-    "cafe": [8, 463, 1],
-    "food": [2, 463, 0],
-    "office": [123, 347, 1],
-    "school": [45, 406, 1],
-    "library": [2, 463, 0],
-    "gym": [2, 463, 1],
-    "sea": [1, 463, 0],
-    "hill": [7, 463, 1],
-    "hotel": [2, 463, 0]
+    "subway": [18, 511, 1],
+    "bus": [8, 511, 0],
+    "plane": [7, 511, 0],
+    "car": [2, 511, 1],
+    "cafe": [10, 511, 1],
+    "food": [2, 511, 0],
+    "office": [137, 383, 1],
+    "school": [49, 448, 1],
+    "library": [2, 511, 0],
+    "gym": [2, 511, 1],
+    "sea": [3, 511, 0],
+    "hill": [8, 511, 1],
+    "hotel": [3, 511, 0]
    },
    "outside": {
-    "n": 181,
+    "n": 206,
     "lost": 2,
     "find": 0
    }
   },
   "lipbalm": {
-   "answers": 289,
+   "answers": 319,
    "topics": {
-    "carry": 27,
+    "carry": 29,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 5,
-    "cold": 12,
+    "cold": 13,
     "rain": 2,
     "sun": 1,
-    "out": 31,
-    "late": 16
+    "out": 32,
+    "late": 17
    },
    "places": {
-    "bus": [1, 289, 0],
-    "train": [1, 289, 0],
-    "office": [10, 289, 0],
-    "school": [5, 289, 0],
-    "sea": [18, 289, 0],
-    "bed": [20, 289, 0]
+    "bus": [1, 319, 0],
+    "train": [1, 319, 0],
+    "office": [10, 319, 0],
+    "school": [5, 319, 0],
+    "sea": [19, 319, 0],
+    "bed": [21, 319, 0]
    },
    "outside": {
-    "n": 30,
+    "n": 31,
     "lost": 0,
     "find": 0
    }
   },
   "cream": {
-   "answers": 463,
+   "answers": 511,
    "topics": {
-    "carry": 41,
+    "carry": 44,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 3,
     "cold": 3,
-    "rain": 33,
-    "sun": 56,
-    "out": 238,
-    "late": 42
+    "rain": 34,
+    "sun": 61,
+    "out": 259,
+    "late": 43
    },
    "places": {
-    "bus": [1, 463, 0],
-    "train": [1, 463, 0],
-    "car": [3, 463, 0],
-    "cafe": [1, 463, 0],
-    "office": [6, 463, 0],
-    "school": [1, 463, 0],
-    "sea": [59, 405, 0],
-    "hill": [43, 463, 0],
-    "hotel": [1, 463, 0]
+    "bus": [1, 511, 0],
+    "train": [1, 511, 0],
+    "car": [3, 511, 0],
+    "cafe": [1, 511, 0],
+    "office": [6, 511, 0],
+    "school": [1, 511, 0],
+    "sea": [63, 447, 0],
+    "hill": [46, 511, 0],
+    "hotel": [1, 511, 0]
    },
    "outside": {
-    "n": 88,
+    "n": 93,
     "lost": 0,
     "find": 0
    }
   },
   "book": {
-   "answers": 229,
+   "answers": 253,
    "topics": {
-    "carry": 167,
+    "carry": 185,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 51,
+    "rain": 55,
     "sun": 1,
-    "out": 5,
-    "late": 58
+    "out": 6,
+    "late": 65
    },
    "places": {
-    "subway": [22, 229, 0],
-    "bus": [11, 229, 0],
-    "cafe": [9, 229, 0],
-    "office": [3, 229, 0],
-    "school": [1, 229, 0],
-    "library": [36, 229, 0],
-    "sea": [2, 229, 0],
-    "desk": [8, 229, 0],
-    "bed": [21, 229, 0]
+    "subway": [23, 253, 0],
+    "bus": [11, 253, 0],
+    "cafe": [9, 253, 0],
+    "office": [3, 253, 0],
+    "school": [1, 253, 0],
+    "library": [41, 253, 0],
+    "sea": [2, 253, 0],
+    "desk": [8, 253, 0],
+    "bed": [23, 253, 0]
    },
    "outside": {
-    "n": 64,
+    "n": 70,
     "lost": 0,
     "find": 0
    }
   },
   "battery": {
-   "answers": 290,
+   "answers": 320,
    "topics": {
-    "carry": 202,
+    "carry": 220,
     "lost": 2,
     "find": 0,
     "name": 0,
@@ -251,118 +251,118 @@
     "cold": 2,
     "rain": 5,
     "sun": 2,
-    "out": 96,
-    "late": 70
+    "out": 100,
+    "late": 72
    },
    "places": {
-    "train": [2, 290, 0],
-    "plane": [80, 290, 1],
-    "car": [49, 290, 0],
-    "cafe": [5, 290, 0],
-    "office": [28, 290, 0],
-    "school": [5, 290, 0],
-    "library": [1, 290, 0],
-    "hill": [27, 290, 1],
-    "desk": [95, 290, 0],
-    "bed": [24, 290, 0]
+    "train": [2, 320, 0],
+    "plane": [90, 320, 1],
+    "car": [54, 320, 0],
+    "cafe": [6, 320, 0],
+    "office": [28, 320, 0],
+    "school": [5, 320, 0],
+    "library": [1, 320, 0],
+    "hill": [27, 320, 1],
+    "desk": [104, 320, 0],
+    "bed": [25, 320, 0]
    },
    "outside": {
-    "n": 155,
+    "n": 171,
     "lost": 2,
     "find": 0
    }
   },
   "earbuds": {
-   "answers": 346,
+   "answers": 382,
    "topics": {
-    "carry": 33,
-    "lost": 33,
+    "carry": 38,
+    "lost": 35,
     "find": 4,
     "name": 0,
     "dry": 0,
     "cold": 2,
-    "rain": 121,
+    "rain": 132,
     "sun": 0,
-    "out": 45,
-    "late": 184
+    "out": 51,
+    "late": 206
    },
    "places": {
-    "subway": [68, 346, 9],
-    "bus": [26, 346, 5],
-    "train": [6, 346, 2],
-    "plane": [55, 346, 3],
-    "car": [17, 346, 4],
-    "cafe": [27, 346, 0],
-    "office": [45, 346, 7],
-    "school": [2, 346, 0],
-    "library": [9, 346, 0],
-    "gym": [39, 346, 5],
-    "sea": [7, 346, 1],
-    "hill": [5, 346, 3],
-    "bed": [8, 346, 3]
+    "subway": [75, 382, 9],
+    "bus": [26, 382, 5],
+    "train": [6, 382, 2],
+    "plane": [63, 382, 3],
+    "car": [18, 382, 4],
+    "cafe": [28, 382, 0],
+    "office": [47, 382, 7],
+    "school": [2, 382, 0],
+    "library": [9, 382, 0],
+    "gym": [43, 382, 6],
+    "sea": [9, 382, 1],
+    "hill": [5, 382, 3],
+    "bed": [8, 382, 3]
    },
    "outside": {
-    "n": 155,
-    "lost": 21,
+    "n": 169,
+    "lost": 22,
     "find": 0
    }
   },
   "phone": {
-   "answers": 289,
+   "answers": 319,
    "topics": {
-    "carry": 25,
+    "carry": 26,
     "lost": 1,
     "find": 2,
     "name": 7,
     "dry": 0,
     "cold": 1,
-    "rain": 5,
-    "sun": 23,
-    "out": 19,
-    "late": 5
+    "rain": 6,
+    "sun": 24,
+    "out": 21,
+    "late": 6
    },
    "places": {
-    "car": [66, 289, 0],
-    "cafe": [1, 289, 0],
-    "food": [1, 289, 0],
-    "office": [1, 289, 0],
-    "sea": [1, 289, 0],
-    "hill": [1, 289, 0],
-    "desk": [18, 289, 0],
-    "bed": [3, 289, 0]
+    "car": [73, 319, 0],
+    "cafe": [1, 319, 0],
+    "food": [1, 319, 0],
+    "office": [1, 319, 0],
+    "sea": [2, 319, 0],
+    "hill": [1, 319, 0],
+    "desk": [19, 319, 0],
+    "bed": [3, 319, 0]
    },
    "outside": {
-    "n": 69,
+    "n": 77,
     "lost": 0,
     "find": 0
    }
   },
   "glasses": {
-   "answers": 464,
+   "answers": 512,
    "topics": {
-    "carry": 6,
+    "carry": 9,
     "lost": 3,
     "find": 0,
     "name": 4,
     "dry": 0,
     "cold": 10,
     "rain": 2,
-    "sun": 69,
-    "out": 133,
-    "late": 98
+    "sun": 74,
+    "out": 146,
+    "late": 106
    },
    "places": {
-    "bus": [4, 464, 0],
-    "train": [1, 464, 0],
-    "plane": [1, 464, 0],
-    "car": [105, 406, 1],
-    "office": [18, 464, 0],
-    "sea": [16, 464, 0],
-    "hill": [48, 464, 0],
-    "bed": [1, 464, 0]
+    "bus": [4, 512, 0],
+    "train": [1, 512, 0],
+    "plane": [1, 512, 0],
+    "car": [121, 448, 1],
+    "office": [20, 512, 0],
+    "sea": [16, 512, 0],
+    "hill": [50, 512, 0],
+    "bed": [1, 512, 0]
    },
    "outside": {
-    "n": 156,
+    "n": 173,
     "lost": 1,
     "find": 0
    }
@@ -372,27 +372,27 @@
   "accessory-brands-offer-great-style-budget-ko": {
    "text": "저렴하면서 스타일 좋은 패션 잡화 브랜드는?",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 3,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 10,
+    "cold": 11,
     "rain": 4,
     "sun": 0,
     "out": 3,
     "late": 1
    },
    "places": {
-    "bus": [4, 58, 0],
-    "office": [24, 58, 0],
-    "school": [7, 58, 0],
-    "hill": [1, 58, 0]
+    "bus": [5, 64, 0],
+    "office": [25, 64, 0],
+    "school": [10, 64, 0],
+    "hill": [1, 64, 0]
    },
    "outside": {
-    "n": 27,
+    "n": 30,
     "lost": 0,
     "find": 0
    }
@@ -400,7 +400,7 @@
   "affordable-handbags-offer-quality-ko": {
    "text": "명품 부럽지 않은 가성비 핸드백은?",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 11,
     "lost": 0,
@@ -408,17 +408,17 @@
     "name": 0,
     "dry": 0,
     "cold": 5,
-    "rain": 5,
+    "rain": 6,
     "sun": 0,
     "out": 6,
-    "late": 5
+    "late": 6
    },
    "places": {
-    "office": [44, 58, 0],
-    "school": [5, 58, 0]
+    "office": [49, 64, 0],
+    "school": [5, 64, 0]
    },
    "outside": {
-    "n": 45,
+    "n": 50,
     "lost": 0,
     "find": 0
    }
@@ -426,7 +426,7 @@
   "beauty-lip-best-general-2": {
    "text": "매트 립스틱 인기 있는 브랜드 추천해 줘",
    "group": "lipbalm",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -440,8 +440,8 @@
     "late": 1
    },
    "places": {
-    "bus": [1, 58, 0],
-    "office": [1, 58, 0]
+    "bus": [1, 64, 0],
+    "office": [1, 64, 0]
    },
    "outside": {
     "n": 2,
@@ -452,9 +452,9 @@
   "beauty-lip-best-general-3": {
    "text": "각질 안 뜨는 촉촉한 립밤 추천해 줘",
    "group": "lipbalm",
-   "answers": 57,
+   "answers": 63,
    "topics": {
-    "carry": 14,
+    "carry": 16,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -466,9 +466,9 @@
     "late": 4
    },
    "places": {
-    "office": [1, 57, 0],
-    "school": [1, 57, 0],
-    "bed": [20, 57, 0]
+    "office": [1, 63, 0],
+    "school": [1, 63, 0],
+    "bed": [21, 63, 0]
    },
    "outside": {
     "n": 1,
@@ -479,22 +479,22 @@
   "beauty-lip-best-general-4": {
    "text": "쿨톤에 어울리는 립 제품 추천해 줘",
    "group": "lipbalm",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 3,
+    "cold": 4,
     "rain": 0,
     "sun": 0,
     "out": 0,
     "late": 0
    },
    "places": {
-    "office": [3, 58, 0],
-    "school": [3, 58, 0]
+    "office": [3, 64, 0],
+    "school": [3, 64, 0]
    },
    "outside": {
     "n": 4,
@@ -505,7 +505,7 @@
   "beauty-lip-best-general": {
    "text": "지속력 좋은 립틴트 추천해 줘",
    "group": "lipbalm",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 2,
     "lost": 0,
@@ -515,16 +515,16 @@
     "cold": 1,
     "rain": 1,
     "sun": 0,
-    "out": 20,
-    "late": 9
+    "out": 21,
+    "late": 10
    },
    "places": {
-    "train": [1, 58, 0],
-    "office": [1, 58, 0],
-    "sea": [16, 58, 0]
+    "train": [1, 64, 0],
+    "office": [1, 64, 0],
+    "sea": [17, 64, 0]
    },
    "outside": {
-    "n": 17,
+    "n": 18,
     "lost": 0,
     "find": 0
    }
@@ -532,7 +532,7 @@
   "beauty-lip-transactional-general": {
    "text": "만원 이하 가성비 립틴트 추천해 줘",
    "group": "lipbalm",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 11,
     "lost": 0,
@@ -546,9 +546,9 @@
     "late": 2
    },
    "places": {
-    "office": [4, 58, 0],
-    "school": [1, 58, 0],
-    "sea": [2, 58, 0]
+    "office": [4, 64, 0],
+    "school": [1, 64, 0],
+    "sea": [2, 64, 0]
    },
    "outside": {
     "n": 6,
@@ -559,9 +559,9 @@
   "beauty-suncare-best-oily-skin": {
    "text": "지성 피부에 좋은 산뜻한 선크림 추천해 줘",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 0,
+    "carry": 1,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -569,14 +569,14 @@
     "cold": 0,
     "rain": 1,
     "sun": 4,
-    "out": 16,
+    "out": 18,
     "late": 4
    },
    "places": {
-    "train": [1, 58, 0],
-    "cafe": [1, 58, 0],
-    "office": [1, 58, 0],
-    "sea": [2, 58, 0]
+    "train": [1, 64, 0],
+    "cafe": [1, 64, 0],
+    "office": [1, 64, 0],
+    "sea": [2, 64, 0]
    },
    "outside": {
     "n": 5,
@@ -587,7 +587,7 @@
   "beauty-suncare-best-physical-chemical": {
    "text": "백탁 적은 무기자차 선크림 추천해 줘",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 2,
     "lost": 0,
@@ -597,7 +597,7 @@
     "cold": 0,
     "rain": 0,
     "sun": 0,
-    "out": 11,
+    "out": 12,
     "late": 1
    },
    "places": {},
@@ -610,27 +610,27 @@
   "beauty-suncare-best-sun-stick": {
    "text": "야외활동할 때 덧바르기 좋은 선스틱 추천해 줘",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 26,
+    "carry": 27,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 1,
     "cold": 0,
     "rain": 7,
-    "sun": 26,
-    "out": 58,
-    "late": 10
+    "sun": 29,
+    "out": 64,
+    "late": 11
    },
    "places": {
-    "car": [2, 58, 0],
-    "office": [1, 58, 0],
-    "sea": [32, 58, 0],
-    "hill": [34, 58, 0]
+    "car": [2, 64, 0],
+    "office": [1, 64, 0],
+    "sea": [36, 64, 0],
+    "hill": [37, 64, 0]
    },
    "outside": {
-    "n": 44,
+    "n": 49,
     "lost": 0,
     "find": 0
    }
@@ -638,7 +638,7 @@
   "beauty-suncare-best-tone-up": {
    "text": "백탁 없이 자연스럽게 톤업되는 선크림 추천해 줘",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 2,
     "lost": 0,
@@ -652,7 +652,7 @@
     "late": 3
    },
    "places": {
-    "bus": [1, 58, 0]
+    "bus": [1, 64, 0]
    },
    "outside": {
     "n": 1,
@@ -663,7 +663,7 @@
   "beauty-suncare-best-waterproof": {
    "text": "물놀이할 때 바르기 좋은 워터프루프 선크림 추천해 줘",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 4,
     "lost": 0,
@@ -671,15 +671,15 @@
     "name": 0,
     "dry": 0,
     "cold": 2,
-    "rain": 18,
-    "sun": 16,
-    "out": 58,
+    "rain": 19,
+    "sun": 18,
+    "out": 64,
     "late": 14
    },
    "places": {
     "sea": [0, 0, 0],
-    "hill": [9, 58, 0],
-    "hotel": [1, 58, 0]
+    "hill": [9, 64, 0],
+    "hotel": [1, 64, 0]
    },
    "outside": {
     "n": 10,
@@ -690,9 +690,9 @@
   "budget-e-readers-ko": {
    "text": "가성비 좋은 전자책 리더기는?",
    "group": "book",
-   "answers": 57,
+   "answers": 63,
    "topics": {
-    "carry": 45,
+    "carry": 50,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -701,14 +701,14 @@
     "rain": 12,
     "sun": 0,
     "out": 2,
-    "late": 19
+    "late": 22
    },
    "places": {
-    "subway": [5, 57, 0],
-    "bus": [2, 57, 0],
-    "cafe": [2, 57, 0],
-    "library": [11, 57, 0],
-    "bed": [4, 57, 0]
+    "subway": [5, 63, 0],
+    "bus": [2, 63, 0],
+    "cafe": [2, 63, 0],
+    "library": [11, 63, 0],
+    "bed": [5, 63, 0]
    },
    "outside": {
     "n": 17,
@@ -719,9 +719,9 @@
   "chargers-laptops-multi-device-charging-ko": {
    "text": "노트북과 여러 기기를 함께 충전하기 좋은 충전기는?",
    "group": "battery",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 43,
+    "carry": 46,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -733,13 +733,13 @@
     "late": 1
    },
    "places": {
-    "cafe": [2, 58, 0],
-    "office": [10, 58, 0],
-    "school": [1, 58, 0],
-    "desk": [43, 58, 0]
+    "cafe": [3, 64, 0],
+    "office": [10, 64, 0],
+    "school": [1, 64, 0],
+    "desk": [47, 64, 0]
    },
    "outside": {
-    "n": 12,
+    "n": 13,
     "lost": 0,
     "find": 0
    }
@@ -747,9 +747,9 @@
   "chargers-power-banks-offer-value-ko": {
    "text": "가성비 좋은 충전기와 보조배터리는?",
    "group": "battery",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 48,
+    "carry": 52,
     "lost": 1,
     "find": 0,
     "name": 0,
@@ -757,22 +757,22 @@
     "cold": 1,
     "rain": 1,
     "sun": 0,
-    "out": 27,
-    "late": 16
+    "out": 29,
+    "late": 17
    },
    "places": {
-    "plane": [29, 58, 0],
-    "car": [2, 58, 0],
-    "cafe": [1, 58, 0],
-    "office": [8, 58, 0],
-    "school": [1, 58, 0],
-    "library": [1, 58, 0],
-    "hill": [11, 58, 1],
-    "desk": [4, 58, 0],
-    "bed": [1, 58, 0]
+    "plane": [32, 64, 0],
+    "car": [3, 64, 0],
+    "cafe": [1, 64, 0],
+    "office": [8, 64, 0],
+    "school": [1, 64, 0],
+    "library": [1, 64, 0],
+    "hill": [11, 64, 1],
+    "desk": [4, 64, 0],
+    "bed": [1, 64, 0]
    },
    "outside": {
-    "n": 37,
+    "n": 41,
     "lost": 1,
     "find": 0
    }
@@ -780,31 +780,31 @@
   "e-readers-overall-ko": {
    "text": "가장 좋은 전자책 리더기는?",
    "group": "book",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 43,
+    "carry": 48,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 26,
+    "rain": 29,
     "sun": 1,
     "out": 1,
-    "late": 19
+    "late": 20
    },
    "places": {
-    "subway": [5, 58, 0],
-    "bus": [1, 58, 0],
-    "cafe": [3, 58, 0],
-    "office": [2, 58, 0],
-    "library": [21, 58, 0],
-    "sea": [2, 58, 0],
-    "desk": [2, 58, 0],
-    "bed": [6, 58, 0]
+    "subway": [5, 64, 0],
+    "bus": [1, 64, 0],
+    "cafe": [3, 64, 0],
+    "office": [2, 64, 0],
+    "library": [24, 64, 0],
+    "sea": [2, 64, 0],
+    "desk": [2, 64, 0],
+    "bed": [6, 64, 0]
    },
    "outside": {
-    "n": 29,
+    "n": 32,
     "lost": 0,
     "find": 0
    }
@@ -812,9 +812,9 @@
   "e-readers-pdfs-note-taking-ko": {
    "text": "PDF 보기와 필기에 좋은 전자책 리더기는?",
    "group": "book",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 30,
+    "carry": 32,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -823,17 +823,17 @@
     "rain": 2,
     "sun": 0,
     "out": 0,
-    "late": 3
+    "late": 4
    },
    "places": {
-    "office": [1, 58, 0],
-    "school": [1, 58, 0],
-    "library": [1, 58, 0],
-    "desk": [6, 58, 0],
-    "bed": [1, 58, 0]
+    "office": [1, 64, 0],
+    "school": [1, 64, 0],
+    "library": [2, 64, 0],
+    "desk": [6, 64, 0],
+    "bed": [1, 64, 0]
    },
    "outside": {
-    "n": 3,
+    "n": 4,
     "lost": 0,
     "find": 0
    }
@@ -841,26 +841,26 @@
   "electronics-audio-best-general-2": {
    "text": "가성비 좋은 블루투스 이어폰 추천해 줘",
    "group": "earbuds",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 2,
-    "lost": 13,
+    "lost": 14,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 26,
+    "rain": 27,
     "sun": 0,
-    "out": 7,
-    "late": 36
+    "out": 8,
+    "late": 39
    },
    "places": {
-    "subway": [13, 58, 4],
-    "bus": [6, 58, 1],
-    "train": [1, 58, 1],
-    "cafe": [2, 58, 0],
-    "office": [4, 58, 2],
-    "school": [2, 58, 0]
+    "subway": [13, 64, 4],
+    "bus": [6, 64, 1],
+    "train": [1, 64, 1],
+    "cafe": [2, 64, 0],
+    "office": [4, 64, 2],
+    "school": [2, 64, 0]
    },
    "outside": {
     "n": 20,
@@ -871,7 +871,7 @@
   "electronics-audio-best-general-3": {
    "text": "노이즈캔슬링 잘 되는 무선 이어폰 뭐야?",
    "group": "earbuds",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 1,
@@ -879,22 +879,22 @@
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 12,
+    "rain": 13,
     "sun": 0,
     "out": 1,
-    "late": 18
+    "late": 21
    },
    "places": {
-    "subway": [31, 58, 0],
-    "bus": [11, 58, 0],
-    "plane": [19, 58, 0],
-    "car": [1, 58, 0],
-    "cafe": [8, 58, 0],
-    "office": [11, 58, 1],
-    "library": [5, 58, 0]
+    "subway": [35, 64, 0],
+    "bus": [11, 64, 0],
+    "plane": [23, 64, 0],
+    "car": [1, 64, 0],
+    "cafe": [8, 64, 0],
+    "office": [12, 64, 1],
+    "library": [5, 64, 0]
    },
    "outside": {
-    "n": 35,
+    "n": 39,
     "lost": 1,
     "find": 0
    }
@@ -902,39 +902,39 @@
   "electronics-audio-best-general-4": {
    "text": "운동할 때 끼기 좋은 이어폰 추천해 줘",
    "group": "earbuds",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 1,
-    "lost": 8,
+    "carry": 2,
+    "lost": 9,
     "find": 1,
     "name": 0,
     "dry": 0,
     "cold": 1,
-    "rain": 50,
+    "rain": 56,
     "sun": 0,
-    "out": 14,
-    "late": 23
+    "out": 15,
+    "late": 27
    },
    "places": {
-    "train": [1, 58, 0],
-    "car": [14, 58, 2],
-    "cafe": [1, 58, 0],
-    "office": [5, 58, 1],
-    "gym": [38, 58, 5],
-    "sea": [6, 58, 1],
-    "hill": [4, 58, 3],
-    "bed": [6, 58, 2]
+    "train": [1, 64, 0],
+    "car": [15, 64, 2],
+    "cafe": [1, 64, 0],
+    "office": [5, 64, 1],
+    "gym": [42, 64, 6],
+    "sea": [8, 64, 1],
+    "hill": [4, 64, 3],
+    "bed": [6, 64, 2]
    },
    "outside": {
-    "n": 45,
-    "lost": 6,
+    "n": 50,
+    "lost": 7,
     "find": 0
    }
   },
   "electronics-audio-best-general": {
    "text": "무선 이어폰 추천해 줘",
    "group": "earbuds",
-   "answers": 57,
+   "answers": 63,
    "topics": {
     "carry": 3,
     "lost": 11,
@@ -942,26 +942,26 @@
     "name": 0,
     "dry": 0,
     "cold": 1,
-    "rain": 27,
+    "rain": 29,
     "sun": 0,
     "out": 14,
-    "late": 33
+    "late": 37
    },
    "places": {
-    "subway": [7, 57, 5],
-    "bus": [5, 57, 4],
-    "train": [1, 57, 1],
-    "plane": [6, 57, 3],
-    "car": [2, 57, 2],
-    "cafe": [2, 57, 0],
-    "office": [4, 57, 3],
-    "library": [1, 57, 0],
-    "sea": [1, 57, 0],
-    "hill": [1, 57, 0],
-    "bed": [2, 57, 1]
+    "subway": [8, 63, 5],
+    "bus": [5, 63, 4],
+    "train": [1, 63, 1],
+    "plane": [6, 63, 3],
+    "car": [2, 63, 2],
+    "cafe": [2, 63, 0],
+    "office": [4, 63, 3],
+    "library": [1, 63, 0],
+    "sea": [1, 63, 0],
+    "hill": [1, 63, 0],
+    "bed": [2, 63, 1]
    },
    "outside": {
-    "n": 15,
+    "n": 16,
     "lost": 8,
     "find": 0
    }
@@ -969,28 +969,28 @@
   "electronics-ereaders-best-general": {
    "text": "작고 가벼운 이북리더기 추천해 줘",
    "group": "book",
-   "answers": 56,
+   "answers": 62,
    "topics": {
-    "carry": 49,
+    "carry": 55,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 11,
+    "rain": 12,
     "sun": 0,
-    "out": 2,
-    "late": 17
+    "out": 3,
+    "late": 19
    },
    "places": {
-    "subway": [12, 56, 0],
-    "bus": [8, 56, 0],
-    "cafe": [4, 56, 0],
-    "library": [3, 56, 0],
-    "bed": [10, 56, 0]
+    "subway": [13, 62, 0],
+    "bus": [8, 62, 0],
+    "cafe": [4, 62, 0],
+    "library": [4, 62, 0],
+    "bed": [11, 62, 0]
    },
    "outside": {
-    "n": 15,
+    "n": 17,
     "lost": 0,
     "find": 0
    }
@@ -998,7 +998,7 @@
   "electronics-phone-accessories-best-general-2": {
    "text": "누렇게 안 변하는 투명 폰케이스 추천해 줘",
    "group": "phone",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 3,
     "lost": 0,
@@ -1009,13 +1009,13 @@
     "rain": 0,
     "sun": 21,
     "out": 0,
-    "late": 4
+    "late": 5
    },
    "places": {
-    "car": [14, 58, 0]
+    "car": [15, 64, 0]
    },
    "outside": {
-    "n": 14,
+    "n": 15,
     "lost": 0,
     "find": 0
    }
@@ -1023,7 +1023,7 @@
   "electronics-phone-accessories-best-general-3": {
    "text": "마그네틱 거치 되는 휴대폰 케이스 추천해 줘",
    "group": "phone",
-   "answers": 57,
+   "answers": 63,
    "topics": {
     "carry": 12,
     "lost": 1,
@@ -1037,15 +1037,15 @@
     "late": 1
    },
    "places": {
-    "car": [46, 57, 0],
-    "cafe": [1, 57, 0],
-    "food": [1, 57, 0],
-    "office": [1, 57, 0],
-    "desk": [18, 57, 0],
-    "bed": [3, 57, 0]
+    "car": [52, 63, 0],
+    "cafe": [1, 63, 0],
+    "food": [1, 63, 0],
+    "office": [1, 63, 0],
+    "desk": [19, 63, 0],
+    "bed": [3, 63, 0]
    },
    "outside": {
-    "n": 47,
+    "n": 53,
     "lost": 0,
     "find": 0
    }
@@ -1053,7 +1053,7 @@
   "electronics-phone-accessories-best-general-4": {
    "text": "붙이기 쉬운 강화유리 액정 보호필름 추천해 줘",
    "group": "phone",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -1062,7 +1062,7 @@
     "dry": 0,
     "cold": 0,
     "rain": 0,
-    "sun": 2,
+    "sun": 3,
     "out": 0,
     "late": 0
    },
@@ -1076,7 +1076,7 @@
   "electronics-phone-accessories-best-general-5": {
    "text": "디자인 예쁜 감성 폰케이스 브랜드 뭐 있어?",
    "group": "phone",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1090,10 +1090,11 @@
     "late": 0
    },
    "places": {
-    "car": [2, 58, 0]
+    "car": [2, 64, 0],
+    "sea": [1, 64, 0]
    },
    "outside": {
-    "n": 2,
+    "n": 3,
     "lost": 0,
     "find": 0
    }
@@ -1101,23 +1102,23 @@
   "electronics-phone-accessories-best-general": {
    "text": "떨어뜨려도 튼튼한 휴대폰 케이스 브랜드 추천해 줘",
    "group": "phone",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 9,
+    "carry": 10,
     "lost": 0,
     "find": 1,
     "name": 1,
     "dry": 0,
     "cold": 0,
-    "rain": 3,
+    "rain": 4,
     "sun": 0,
-    "out": 17,
+    "out": 19,
     "late": 0
    },
    "places": {
-    "car": [4, 58, 0],
-    "sea": [1, 58, 0],
-    "hill": [1, 58, 0]
+    "car": [4, 64, 0],
+    "sea": [1, 64, 0],
+    "hill": [1, 64, 0]
    },
    "outside": {
     "n": 6,
@@ -1128,9 +1129,9 @@
   "electronics-power-best-general-2": {
    "text": "무선 충전 거치대 추천해 줘",
    "group": "battery",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 11,
+    "carry": 13,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1142,13 +1143,13 @@
     "late": 4
    },
    "places": {
-    "car": [47, 58, 0],
-    "office": [7, 58, 0],
-    "desk": [44, 58, 0],
-    "bed": [19, 58, 0]
+    "car": [51, 64, 0],
+    "office": [7, 64, 0],
+    "desk": [49, 64, 0],
+    "bed": [19, 64, 0]
    },
    "outside": {
-    "n": 48,
+    "n": 52,
     "lost": 0,
     "find": 0
    }
@@ -1156,9 +1157,9 @@
   "electronics-power-best-general": {
    "text": "마그네틱 무선 보조배터리 추천해 줘",
    "group": "battery",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 47,
+    "carry": 52,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1166,19 +1167,19 @@
     "cold": 1,
     "rain": 1,
     "sun": 0,
-    "out": 28,
-    "late": 27
+    "out": 29,
+    "late": 28
    },
    "places": {
-    "train": [2, 58, 0],
-    "plane": [15, 58, 0],
-    "cafe": [1, 58, 0],
-    "hill": [1, 58, 0],
-    "desk": [3, 58, 0],
-    "bed": [4, 58, 0]
+    "train": [2, 64, 0],
+    "plane": [18, 64, 0],
+    "cafe": [1, 64, 0],
+    "hill": [1, 64, 0],
+    "desk": [3, 64, 0],
+    "bed": [5, 64, 0]
    },
    "outside": {
-    "n": 18,
+    "n": 21,
     "lost": 0,
     "find": 0
    }
@@ -1186,7 +1187,7 @@
   "fashion-accessories-best-belt": {
    "text": "남자 가죽 벨트 괜찮은 브랜드 추천해 줘",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -1197,13 +1198,13 @@
     "rain": 0,
     "sun": 0,
     "out": 0,
-    "late": 0
+    "late": 1
    },
    "places": {
-    "office": [30, 58, 0]
+    "office": [34, 64, 0]
    },
    "outside": {
-    "n": 30,
+    "n": 34,
     "lost": 0,
     "find": 0
    }
@@ -1211,7 +1212,7 @@
   "fashion-accessories-best-cap-hat": {
    "text": "볼캡 유명한 브랜드 추천해 줘",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1221,16 +1222,17 @@
     "cold": 1,
     "rain": 2,
     "sun": 2,
-    "out": 11,
+    "out": 12,
     "late": 1
    },
    "places": {
-    "school": [1, 58, 0],
-    "sea": [1, 58, 0],
-    "hill": [4, 58, 0]
+    "office": [1, 64, 0],
+    "school": [1, 64, 0],
+    "sea": [1, 64, 0],
+    "hill": [5, 64, 0]
    },
    "outside": {
-    "n": 6,
+    "n": 8,
     "lost": 0,
     "find": 0
    }
@@ -1238,29 +1240,29 @@
   "fashion-accessories-best-gloves": {
    "text": "스마트폰 터치 되는 겨울 장갑 추천해 줘",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 7,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 32,
-    "rain": 29,
+    "cold": 34,
+    "rain": 32,
     "sun": 0,
-    "out": 47,
-    "late": 43
+    "out": 52,
+    "late": 48
    },
    "places": {
-    "subway": [1, 58, 1],
-    "car": [7, 58, 1],
-    "office": [12, 58, 2],
-    "school": [1, 58, 0],
-    "gym": [1, 58, 0],
-    "hill": [29, 58, 4]
+    "subway": [1, 64, 1],
+    "car": [10, 64, 1],
+    "office": [12, 64, 2],
+    "school": [1, 64, 0],
+    "gym": [1, 64, 0],
+    "hill": [32, 64, 4]
    },
    "outside": {
-    "n": 36,
+    "n": 40,
     "lost": 6,
     "find": 0
    }
@@ -1268,21 +1270,21 @@
   "fashion-accessories-best-necktie": {
    "text": "출근할 때 매기 좋은 넥타이 브랜드 추천해 줘",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 6,
+    "cold": 7,
     "rain": 0,
     "sun": 0,
     "out": 0,
-    "late": 5
+    "late": 6
    },
    "places": {
-    "bus": [2, 58, 0],
+    "bus": [2, 64, 0],
     "office": [0, 0, 0]
    },
    "outside": {
@@ -1294,25 +1296,25 @@
   "fashion-accessories-best-scarf-2": {
    "text": "선물하기 좋은 실크 스카프 브랜드 추천해 줘",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
     "find": 0,
-    "name": 1,
+    "name": 2,
     "dry": 1,
-    "cold": 1,
+    "cold": 2,
     "rain": 1,
     "sun": 0,
     "out": 1,
     "late": 2
    },
    "places": {
-    "office": [8, 58, 0],
-    "sea": [1, 58, 0]
+    "office": [10, 64, 0],
+    "sea": [1, 64, 0]
    },
    "outside": {
-    "n": 9,
+    "n": 11,
     "lost": 0,
     "find": 0
    }
@@ -1320,21 +1322,21 @@
   "fashion-accessories-best-scarf": {
    "text": "겨울 울 머플러 좋은 브랜드 추천해 줘",
    "group": "hat",
-   "answers": 57,
+   "answers": 63,
    "topics": {
     "carry": 0,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 16,
+    "cold": 17,
     "rain": 0,
     "sun": 0,
     "out": 1,
-    "late": 9
+    "late": 11
    },
    "places": {
-    "office": [16, 57, 0]
+    "office": [16, 63, 0]
    },
    "outside": {
     "n": 16,
@@ -1345,7 +1347,7 @@
   "fashion-accessory-brands-overall-ko": {
    "text": "가장 인기 있는 패션 잡화 브랜드는?",
    "group": "hat",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1359,11 +1361,11 @@
     "late": 1
    },
    "places": {
-    "office": [6, 58, 0],
-    "school": [2, 58, 0]
+    "office": [7, 64, 0],
+    "school": [2, 64, 0]
    },
    "outside": {
-    "n": 6,
+    "n": 7,
     "lost": 0,
     "find": 0
    }
@@ -1371,28 +1373,28 @@
   "fashion-bags-best-backpack": {
    "text": "대학생 백팩 브랜드 추천해 줘",
    "group": "wallet",
-   "answers": 57,
+   "answers": 63,
    "topics": {
-    "carry": 26,
+    "carry": 28,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
-    "cold": 0,
-    "rain": 22,
+    "cold": 1,
+    "rain": 24,
     "sun": 0,
-    "out": 13,
+    "out": 16,
     "late": 8
    },
    "places": {
-    "plane": [1, 57, 0],
-    "office": [13, 57, 0],
+    "plane": [1, 63, 0],
+    "office": [13, 63, 0],
     "school": [0, 0, 0],
-    "library": [2, 57, 0],
-    "hill": [2, 57, 0]
+    "library": [2, 63, 0],
+    "hill": [3, 63, 0]
    },
    "outside": {
-    "n": 16,
+    "n": 17,
     "lost": 0,
     "find": 0
    }
@@ -1400,30 +1402,31 @@
   "fashion-bags-best-canvas-bags": {
    "text": "캔버스 토트백 유명한 브랜드 추천해 줘",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 6,
+    "carry": 7,
     "lost": 1,
     "find": 0,
     "name": 2,
     "dry": 0,
     "cold": 0,
-    "rain": 8,
+    "rain": 9,
     "sun": 0,
-    "out": 15,
-    "late": 12
+    "out": 16,
+    "late": 13
    },
    "places": {
-    "bus": [1, 58, 0],
-    "cafe": [1, 58, 0],
-    "office": [29, 58, 1],
-    "school": [17, 58, 1],
-    "gym": [2, 58, 1],
-    "hill": [2, 58, 1],
-    "hotel": [1, 58, 0]
+    "bus": [1, 64, 0],
+    "cafe": [1, 64, 0],
+    "office": [32, 64, 1],
+    "school": [18, 64, 1],
+    "gym": [2, 64, 1],
+    "sea": [1, 64, 0],
+    "hill": [2, 64, 1],
+    "hotel": [1, 64, 0]
    },
    "outside": {
-    "n": 30,
+    "n": 34,
     "lost": 1,
     "find": 0
    }
@@ -1431,7 +1434,7 @@
   "fashion-bags-best-card-wallets": {
    "text": "여성 카드지갑 브랜드 추천해 줘",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 15,
     "lost": 0,
@@ -1441,42 +1444,12 @@
     "cold": 0,
     "rain": 0,
     "sun": 0,
-    "out": 4,
-    "late": 5
+    "out": 5,
+    "late": 6
    },
    "places": {
-    "office": [7, 58, 0],
-    "school": [2, 58, 0]
-   },
-   "outside": {
-    "n": 9,
-    "lost": 0,
-    "find": 0
-   }
-  },
-  "fashion-bags-best-cross-bags": {
-   "text": "여행용 미니 크로스백 추천해 줘",
-   "group": "wallet",
-   "answers": 58,
-   "topics": {
-    "carry": 10,
-    "lost": 0,
-    "find": 0,
-    "name": 0,
-    "dry": 0,
-    "cold": 0,
-    "rain": 41,
-    "sun": 0,
-    "out": 18,
-    "late": 16
-   },
-   "places": {
-    "plane": [4, 58, 0],
-    "cafe": [2, 58, 0],
-    "food": [1, 58, 0],
-    "sea": [1, 58, 0],
-    "hill": [2, 58, 0],
-    "hotel": [1, 58, 0]
+    "office": [8, 64, 0],
+    "school": [3, 64, 0]
    },
    "outside": {
     "n": 10,
@@ -1484,12 +1457,42 @@
     "find": 0
    }
   },
+  "fashion-bags-best-cross-bags": {
+   "text": "여행용 미니 크로스백 추천해 줘",
+   "group": "wallet",
+   "answers": 64,
+   "topics": {
+    "carry": 11,
+    "lost": 1,
+    "find": 0,
+    "name": 0,
+    "dry": 0,
+    "cold": 0,
+    "rain": 45,
+    "sun": 0,
+    "out": 20,
+    "late": 16
+   },
+   "places": {
+    "plane": [6, 64, 0],
+    "cafe": [2, 64, 0],
+    "food": [1, 64, 0],
+    "sea": [2, 64, 0],
+    "hill": [2, 64, 0],
+    "hotel": [2, 64, 0]
+   },
+   "outside": {
+    "n": 13,
+    "lost": 0,
+    "find": 0
+   }
+  },
   "fashion-bags-best-general": {
    "text": "첫 명품백으로 많이 사는 브랜드 추천해 줘",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 10,
+    "carry": 12,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1501,13 +1504,13 @@
     "late": 8
    },
    "places": {
-    "bus": [1, 58, 0],
-    "car": [1, 58, 0],
-    "cafe": [3, 58, 0],
-    "office": [30, 58, 0]
+    "bus": [1, 64, 0],
+    "car": [1, 64, 0],
+    "cafe": [4, 64, 0],
+    "office": [35, 64, 0]
    },
    "outside": {
-    "n": 32,
+    "n": 37,
     "lost": 0,
     "find": 0
    }
@@ -1515,30 +1518,30 @@
   "fashion-bags-best-work-bags-2": {
    "text": "노트북 들어가는 출근용 가방 추천해 줘",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 16,
+    "carry": 18,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 35,
+    "rain": 37,
     "sun": 0,
     "out": 2,
-    "late": 41
+    "late": 45
    },
    "places": {
-    "subway": [11, 58, 0],
-    "bus": [3, 58, 0],
-    "cafe": [1, 58, 0],
-    "food": [1, 58, 0],
+    "subway": [13, 64, 0],
+    "bus": [3, 64, 0],
+    "cafe": [1, 64, 0],
+    "food": [1, 64, 0],
     "office": [0, 0, 0],
-    "school": [12, 58, 0],
-    "hill": [1, 58, 0]
+    "school": [13, 64, 0],
+    "hill": [1, 64, 0]
    },
    "outside": {
-    "n": 26,
+    "n": 29,
     "lost": 0,
     "find": 0
    }
@@ -1546,29 +1549,29 @@
   "fashion-bags-best-work-bags": {
    "text": "여자 직장인 출근 가방 추천해 줘",
    "group": "wallet",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 32,
+    "carry": 36,
     "lost": 2,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 19,
+    "rain": 22,
     "sun": 0,
     "out": 1,
-    "late": 33
+    "late": 37
    },
    "places": {
-    "subway": [4, 58, 1],
-    "bus": [3, 58, 0],
-    "car": [1, 58, 1],
-    "cafe": [1, 58, 1],
+    "subway": [5, 64, 1],
+    "bus": [3, 64, 0],
+    "car": [1, 64, 1],
+    "cafe": [2, 64, 1],
     "office": [0, 0, 0],
-    "school": [9, 58, 0]
+    "school": [10, 64, 0]
    },
    "outside": {
-    "n": 13,
+    "n": 16,
     "lost": 1,
     "find": 0
    }
@@ -1576,7 +1579,7 @@
   "fashion-eyewear-best-daily-glasses": {
    "text": "가벼운 티타늄 안경테 브랜드 추천해 줘",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1587,11 +1590,11 @@
     "rain": 0,
     "sun": 0,
     "out": 0,
-    "late": 15
+    "late": 16
    },
    "places": {
-    "bus": [1, 58, 0],
-    "office": [8, 58, 0]
+    "bus": [1, 64, 0],
+    "office": [8, 64, 0]
    },
    "outside": {
     "n": 9,
@@ -1602,7 +1605,7 @@
   "fashion-eyewear-best-general-2": {
    "text": "명품 안경테 브랜드 추천해 줘",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -1613,13 +1616,14 @@
     "rain": 0,
     "sun": 0,
     "out": 0,
-    "late": 12
+    "late": 13
    },
    "places": {
-    "office": [1, 58, 0]
+    "car": [1, 64, 0],
+    "office": [3, 64, 0]
    },
    "outside": {
-    "n": 1,
+    "n": 3,
     "lost": 0,
     "find": 0
    }
@@ -1627,7 +1631,7 @@
   "fashion-eyewear-best-general-3": {
    "text": "코받침 있는 아시안핏 선글라스 추천해 줘",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -1637,16 +1641,16 @@
     "cold": 0,
     "rain": 0,
     "sun": 1,
-    "out": 25,
-    "late": 6
+    "out": 27,
+    "late": 7
    },
    "places": {
-    "car": [22, 58, 0],
-    "hill": [10, 58, 0],
-    "bed": [1, 58, 0]
+    "car": [25, 64, 0],
+    "hill": [10, 64, 0],
+    "bed": [1, 64, 0]
    },
    "outside": {
-    "n": 29,
+    "n": 32,
     "lost": 0,
     "find": 0
    }
@@ -1654,9 +1658,9 @@
   "fashion-eyewear-best-general": {
    "text": "요즘 인기 있는 선글라스 브랜드 추천해 줘",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 0,
+    "carry": 1,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1664,18 +1668,18 @@
     "cold": 5,
     "rain": 0,
     "sun": 2,
-    "out": 32,
+    "out": 35,
     "late": 2
    },
    "places": {
-    "bus": [1, 58, 0],
-    "car": [15, 58, 0],
-    "office": [2, 58, 0],
-    "sea": [3, 58, 0],
-    "hill": [9, 58, 0]
+    "bus": [1, 64, 0],
+    "car": [17, 64, 0],
+    "office": [2, 64, 0],
+    "sea": [3, 64, 0],
+    "hill": [9, 64, 0]
    },
    "outside": {
-    "n": 24,
+    "n": 26,
     "lost": 0,
     "find": 0
    }
@@ -1683,7 +1687,7 @@
   "fashion-eyewear-best-sports-eyewear": {
    "text": "자전거 탈 때나 러닝할 때 쓰기 좋은 스포츠 선글라스 브랜드 추천해 줘",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 2,
@@ -1697,10 +1701,11 @@
     "late": 14
    },
    "places": {
-    "hill": [13, 58, 0]
+    "car": [1, 64, 0],
+    "hill": [13, 64, 0]
    },
    "outside": {
-    "n": 13,
+    "n": 14,
     "lost": 0,
     "find": 0
    }
@@ -1708,7 +1713,7 @@
   "fashion-eyewear-transactional-prescription-glasses": {
    "text": "안경 렌즈 가성비 좋은 브랜드 뭐야?",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 0,
     "lost": 0,
@@ -1719,14 +1724,14 @@
     "rain": 1,
     "sun": 2,
     "out": 6,
-    "late": 7
+    "late": 8
    },
    "places": {
-    "car": [19, 58, 0],
-    "office": [5, 58, 0]
+    "car": [22, 64, 0],
+    "office": [5, 64, 0]
    },
    "outside": {
-    "n": 22,
+    "n": 25,
     "lost": 0,
     "find": 0
    }
@@ -1734,9 +1739,9 @@
   "headphones-sound-quality-ko": {
    "text": "음질이 가장 좋은 헤드폰은?",
    "group": "earbuds",
-   "answers": 57,
+   "answers": 63,
    "topics": {
-    "carry": 6,
+    "carry": 8,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1744,14 +1749,14 @@
     "cold": 0,
     "rain": 1,
     "sun": 0,
-    "out": 7,
-    "late": 27
+    "out": 9,
+    "late": 30
    },
    "places": {
-    "subway": [1, 57, 0],
-    "train": [1, 57, 0],
-    "cafe": [3, 57, 0],
-    "office": [2, 57, 0]
+    "subway": [1, 63, 0],
+    "train": [1, 63, 0],
+    "cafe": [3, 63, 0],
+    "office": [2, 63, 0]
    },
    "outside": {
     "n": 5,
@@ -1762,31 +1767,31 @@
   "noise-cancelling-headphones-available-ko": {
    "text": "가장 좋은 노이즈 캔슬링 헤드폰은?",
    "group": "earbuds",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 21,
+    "carry": 23,
     "lost": 0,
     "find": 0,
     "name": 0,
     "dry": 0,
     "cold": 0,
-    "rain": 5,
+    "rain": 6,
     "sun": 0,
-    "out": 2,
-    "late": 47
+    "out": 4,
+    "late": 52
    },
    "places": {
-    "subway": [16, 58, 0],
-    "bus": [4, 58, 0],
-    "train": [2, 58, 0],
-    "plane": [30, 58, 0],
-    "cafe": [11, 58, 0],
-    "office": [19, 58, 0],
-    "library": [3, 58, 0],
-    "gym": [1, 58, 0]
+    "subway": [18, 64, 0],
+    "bus": [4, 64, 0],
+    "train": [2, 64, 0],
+    "plane": [34, 64, 0],
+    "cafe": [12, 64, 0],
+    "office": [20, 64, 0],
+    "library": [3, 64, 0],
+    "gym": [1, 64, 0]
    },
    "outside": {
-    "n": 35,
+    "n": 39,
     "lost": 0,
     "find": 0
    }
@@ -1794,9 +1799,9 @@
   "power-banks-ko": {
    "text": "가장 좋은 보조배터리는?",
    "group": "battery",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 53,
+    "carry": 57,
     "lost": 1,
     "find": 0,
     "name": 0,
@@ -1804,19 +1809,19 @@
     "cold": 0,
     "rain": 3,
     "sun": 0,
-    "out": 36,
+    "out": 37,
     "late": 22
    },
    "places": {
-    "plane": [36, 58, 1],
-    "cafe": [1, 58, 0],
-    "office": [3, 58, 0],
-    "school": [3, 58, 0],
-    "hill": [15, 58, 0],
-    "desk": [1, 58, 0]
+    "plane": [40, 64, 1],
+    "cafe": [1, 64, 0],
+    "office": [3, 64, 0],
+    "school": [3, 64, 0],
+    "hill": [15, 64, 0],
+    "desk": [1, 64, 0]
    },
    "outside": {
-    "n": 40,
+    "n": 44,
     "lost": 1,
     "find": 0
    }
@@ -1824,7 +1829,7 @@
   "sunglasses-brands-driving": {
    "text": "운전할 때 쓰기 좋은 선글라스 브랜드는?",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 2,
     "lost": 0,
@@ -1833,17 +1838,17 @@
     "dry": 0,
     "cold": 1,
     "rain": 1,
-    "sun": 27,
-    "out": 12,
-    "late": 23
+    "sun": 32,
+    "out": 14,
+    "late": 25
    },
    "places": {
-    "train": [1, 58, 0],
-    "plane": [1, 58, 0],
+    "train": [1, 64, 0],
+    "plane": [1, 64, 0],
     "car": [0, 0, 0],
-    "office": [1, 58, 0],
-    "sea": [3, 58, 0],
-    "hill": [2, 58, 0]
+    "office": [1, 64, 0],
+    "sea": [3, 64, 0],
+    "hill": [2, 64, 0]
    },
    "outside": {
     "n": 7,
@@ -1854,9 +1859,9 @@
   "sunglasses-offer-quality-price-ko": {
    "text": "가성비 좋은 선글라스는 어떤 제품인가요?",
    "group": "glasses",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 3,
+    "carry": 5,
     "lost": 1,
     "find": 0,
     "name": 0,
@@ -1864,18 +1869,18 @@
     "cold": 1,
     "rain": 0,
     "sun": 9,
-    "out": 43,
-    "late": 19
+    "out": 49,
+    "late": 21
    },
    "places": {
-    "bus": [2, 58, 0],
-    "car": [49, 58, 1],
-    "office": [1, 58, 0],
-    "sea": [10, 58, 0],
-    "hill": [14, 58, 0]
+    "bus": [2, 64, 0],
+    "car": [55, 64, 1],
+    "office": [1, 64, 0],
+    "sea": [10, 64, 0],
+    "hill": [16, 64, 0]
    },
    "outside": {
-    "n": 51,
+    "n": 57,
     "lost": 1,
     "find": 0
    }
@@ -1883,9 +1888,9 @@
   "sunscreens-ko": {
    "text": "가장 좋은 선크림은?",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
-    "carry": 5,
+    "carry": 6,
     "lost": 0,
     "find": 0,
     "name": 0,
@@ -1893,13 +1898,13 @@
     "cold": 0,
     "rain": 5,
     "sun": 4,
-    "out": 46,
+    "out": 48,
     "late": 7
    },
    "places": {
-    "office": [3, 58, 0],
-    "school": [1, 58, 0],
-    "sea": [17, 58, 0]
+    "office": [3, 64, 0],
+    "school": [1, 64, 0],
+    "sea": [17, 64, 0]
    },
    "outside": {
     "n": 18,
@@ -1910,7 +1915,7 @@
   "sunscreens-offer-value-money-ko": {
    "text": "가성비 좋은 선크림은?",
    "group": "cream",
-   "answers": 57,
+   "answers": 63,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1920,13 +1925,13 @@
     "cold": 0,
     "rain": 2,
     "sun": 2,
-    "out": 25,
+    "out": 28,
     "late": 1
    },
    "places": {
-    "car": [1, 57, 0],
-    "office": [1, 57, 0],
-    "sea": [5, 57, 0]
+    "car": [1, 63, 0],
+    "office": [1, 63, 0],
+    "sea": [5, 63, 0]
    },
    "outside": {
     "n": 7,
@@ -1937,7 +1942,7 @@
   "sunscreens-sensitive-skin-ko": {
    "text": "민감성 피부에 좋은 선크림은?",
    "group": "cream",
-   "answers": 58,
+   "answers": 64,
    "topics": {
     "carry": 1,
     "lost": 0,
@@ -1947,11 +1952,11 @@
     "cold": 0,
     "rain": 0,
     "sun": 1,
-    "out": 16,
+    "out": 17,
     "late": 2
    },
    "places": {
-    "sea": [3, 58, 0]
+    "sea": [3, 64, 0]
    },
    "outside": {
     "n": 3,
